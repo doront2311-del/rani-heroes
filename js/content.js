@@ -59,7 +59,40 @@ export const ECONOMY = { taskCoins: 10, starBonus: 5, newItemBonus: 20, reps: 5 
 export const HEROES = {
   zik:   { name: 'זִיק',   power: 'מְהִירוּת עַל', suit: '#1f6bff', boot: '#e8243c', belt: '#ffd23f', emblem: '#ffd23f', hair: '#1a3aa8' },
   barkan:{ name: 'בָּרְקָן', power: 'חַשְׁמַל וּבְרָקִים', suit: '#e8243c', boot: '#ffd23f', belt: '#ffd23f', emblem: '#e8243c', hair: '#7a2b10' },
+  turbo: { name: 'טוּרְבּוֹ', power: 'רוּחַ סְעָרָה', suit: '#19b36b', boot: '#ffd23f', belt: '#10183a', emblem: '#19b36b', hair: '#0b5d3b', price: 150, priceWord: 'מֵאָה וַחֲמִשִּׁים' },
+  shavit:{ name: 'שָׁבִיט', power: 'אוֹר כּוֹכָבִים', suit: '#8a3ffc', boot: '#7df9ff', belt: '#ffd23f', emblem: '#7df9ff', hair: '#3b1a6e', price: 150, priceWord: 'מֵאָה וַחֲמִשִּׁים' },
 };
+export const START_HEROES = ['zik', 'barkan'];
+
+// Shop gear: layered onto any hero (see hero.js). Prices in bolts.
+export const GEAR = [
+  { id: 'cape',    name: 'גְּלִימַת גִּבּוֹר',   price: 30,  priceWord: 'שְׁלוֹשִׁים' },
+  { id: 'mask',    name: 'מַסֵּכַת גִּבּוֹר',    price: 40,  priceWord: 'אַרְבָּעִים' },
+  { id: 'goggles', name: 'מִשְׁקְפֵי מְהִירוּת', price: 50,  priceWord: 'חֲמִשִּׁים' },
+  { id: 'shoes',   name: 'נַעֲלֵי טוּרְבּוֹ',    price: 60,  priceWord: 'שִׁשִּׁים' },
+  { id: 'sparks',  name: 'נִיצוֹצוֹת בָּרָק',    price: 70,  priceWord: 'שִׁבְעִים' },
+  { id: 'wings',   name: 'כַּנְפֵי בָּרָק',      price: 100, priceWord: 'מֵאָה' },
+  { id: 'crown',   name: 'כֶּתֶר שֶׁל מֶלֶךְ',   price: 120, priceWord: 'מֵאָה וְעֶשְׂרִים' },
+];
+
+// A picture (emoji) for each letter's word, for "letter like what?".
+export const LETTER_PICS = { 'א':'🦁','ב':'🎈','ג':'🐫','ד':'🐟','ה':'⛰️','ו':'🌹','ז':'🦓','ח':'🐱','ט':'🦚','י':'✋','כ':'⚽','ל':'🍋','מ':'💧','נ':'🐍','ס':'🐴','ע':'🌳','פ':'🐘','צ':'🐢','ק':'🐒','ר':'🚂','ש':'☀️','ת':'🍎' };
+
+// English: hear and say words. he = Hebrew word, where = the English question.
+export const EN_WORDS = [
+  { w: 'dog',    pic: '🐶', he: 'כֶּלֶב',   where: 'Where is the dog?' },
+  { w: 'cat',    pic: '🐱', he: 'חָתוּל',   where: 'Where is the cat?' },
+  { w: 'apple',  pic: '🍎', he: 'תַּפּוּחַ', where: 'Where is the apple?' },
+  { w: 'ball',   pic: '⚽', he: 'כַּדּוּר',  where: 'Where is the ball?' },
+  { w: 'sun', f: 1,    pic: '☀️', he: 'שֶׁמֶשׁ',  where: 'Where is the sun?' },
+  { w: 'car', f: 1,    pic: '🚗', he: 'מְכוֹנִית', where: 'Where is the car?' },
+  { w: 'fish',   pic: '🐟', he: 'דָּג',     where: 'Where is the fish?' },
+  { w: 'bird', f: 1,   pic: '🐦', he: 'צִפּוֹר',  where: 'Where is the bird?' },
+  { w: 'banana', f: 1, pic: '🍌', he: 'בָּנָנָה', where: 'Where is the banana?' },
+  { w: 'red',    pic: '🔴', he: 'אָדֹם',    where: 'Where is red?' },
+  { w: 'blue',   pic: '🔵', he: 'כָּחֹל',   where: 'Where is blue?' },
+  { w: 'yellow', pic: '🟡', he: 'צָהֹב',    where: 'Where is yellow?' },
+];
 
 export const PRAISE = [
   'וָאוּ {n}, זֶה הָיָה מָהִיר כְּמוֹ בָּרָק!',

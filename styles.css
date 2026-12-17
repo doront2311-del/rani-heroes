@@ -79,3 +79,60 @@ h1{font:900 clamp(40px,8vw,84px)/1 Rubik;margin:0;text-shadow:0 5px 0 var(--deep
 .flash{position:absolute;inset:0;background:#fff;pointer-events:none;animation:flash .35s forwards;z-index:6}
 @keyframes flash{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.bob,.aura,.station.next,.seg.on,.choice.wiggle{animation:none}}
+
+/* phase 2: hub, worlds, shop, new games */
+.hero-btn{width:72px;height:72px;overflow:hidden;background:rgba(255,255,255,.2)}
+.hero-btn .hero{width:64px;height:74px;margin-top:8px}
+.shop-btn{width:72px;height:72px;background:var(--deep)}
+.shop-btn svg{width:46px;height:46px}
+.worlds{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5vw;padding:2vw 3vw 4vw;align-items:center}
+.world,.act{aspect-ratio:3/4;border-radius:36px;border:8px solid var(--deep);box-shadow:0 10px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative}
+.world:active,.act:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.w-he{background:#ffd23f;color:var(--deep)} .w-en{background:#ff5d8f} .w-num{background:#19b36b} .w-trip{background:#7df9ff;color:var(--deep)}
+.w-ico{font:900 clamp(60px,11vw,140px)/1 Rubik}
+.w-tag{direction:ltr;position:absolute;top:10%;left:10%;background:#fff;color:var(--deep);font:900 clamp(20px,3vw,34px) Rubik;padding:4px 14px;border-radius:20px}
+.acts{flex:1;display:flex;gap:3vw;justify-content:center;align-items:center;padding:2vw 3vw 4vw}
+.act{width:min(22vw,40vh);color:var(--deep)}
+.act b{font:900 clamp(60px,10vw,130px)/1 Rubik}
+.act i{font-style:normal;font-size:clamp(36px,5vw,64px)}
+.ltr{direction:ltr}
+.mini-bolts{display:flex;gap:4px}.mini-bolts .bolt-ico{width:clamp(22px,3vw,36px);height:auto}
+.row{display:flex;gap:20px;align-items:center}
+.big-ico{width:84px;height:84px}
+.big-ico svg{width:44px;height:44px}
+/* shop */
+.shop{flex:1;display:flex;gap:2vw;padding:0 2vw 2vw;min-height:0}
+.shop-hero{width:clamp(180px,26vw,320px);display:flex;align-items:center}
+.shop-hero .hero{height:auto;aspect-ratio:400/460}
+.shelf{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(110px,14vw,160px),1fr));gap:14px;overflow-y:auto;align-content:start;padding:6px;touch-action:pan-y}
+.item{position:relative;aspect-ratio:1;background:#fff;border-radius:24px;border:6px solid var(--deep);padding:6px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.item .hero{width:100%;height:100%}
+.item.own{background:#e9fff3}
+.item.on{background:var(--yellow)}
+.item.sel{outline:6px solid var(--yellow);animation:wiggle .5s}
+.price{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);direction:ltr;background:var(--deep);color:var(--yellow);font:900 22px Rubik;border-radius:999px;padding:2px 10px 2px 6px;display:flex;align-items:center;gap:2px;white-space:nowrap}
+.price .bolt-ico{width:16px;height:24px}
+.tag{position:absolute;top:-10px;right:-10px;background:var(--green);color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font:900 24px Rubik;border:4px solid var(--deep)}
+.sparks{animation:pulse .8s ease-in-out infinite alternate;transform-origin:200px 230px}
+/* new games */
+.like,.group-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3vw;padding:2vw}
+.big-letter{font:900 clamp(120px,22vw,260px)/1 Rubik;color:var(--deep);min-width:1.1em;text-align:center}
+.big-letter.num{color:var(--green)}
+.like .choices,.group-wrap .groups{position:static;flex:1}
+.choice.pic{font-size:clamp(70px,11vw,130px)}
+.groups{display:flex;flex-direction:column;gap:2vh;align-items:stretch}
+.grp-btn{width:auto;aspect-ratio:auto;min-height:clamp(70px,13vh,120px);padding:8px 16px}
+.grp{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;direction:ltr}
+.grp .bolt-ico{width:clamp(26px,3.6vw,44px);height:auto;transition:transform .2s}
+.grp .bolt-ico.counted{transform:scale(1.25) rotate(-8deg);filter:drop-shadow(0 0 8px #ffb700)}
+.sum{flex:1;display:flex;align-items:center;justify-content:center;gap:2vw;padding:12px}
+.sum .grp{max-width:28vw}
+.op{font:900 clamp(50px,8vw,100px)/1 Rubik;color:var(--deep)}
+.ensay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh}
+.big-pic{font-size:clamp(120px,24vh,240px);line-height:1}
+.dad-row{display:flex;gap:4vw}
+.dad-btn{width:clamp(90px,13vw,140px);aspect-ratio:1;border-radius:50%;border:6px solid var(--deep);font:900 clamp(44px,6vw,70px)/1 Rubik;box-shadow:0 8px 0 var(--deep)}
+.dad-btn.ok{background:var(--green);color:#fff}
+.dad-btn.hear{background:#eef3ff}
+@media (max-aspect-ratio:1/1){.worlds{grid-template-columns:repeat(2,1fr)}}
+.like .choices{flex-wrap:nowrap;gap:2vw}.like .choice{width:clamp(100px,14vw,170px)}.sum .grp .bolt-ico{width:clamp(34px,5vw,60px)}
