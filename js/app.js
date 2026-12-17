@@ -2,6 +2,7 @@ import { LETTERS, NUMBERS, LETTER_ORDER, NUMBER_ORDER, CHILD_NAME, ECONOMY, HERO
 import { say, sfx, stopVoice } from './audio.js';
 import { heroSVG, BOLT_SVG } from './hero.js';
 import { createTracer } from './trace.js';
+import { lk } from './lines.js';
 
 const KEY = 'rani-heroes-v1';
 const STAR = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#ffd23f" stroke="#10183a" stroke-width="1.5" stroke-linejoin="round"/></svg>';
@@ -52,7 +53,7 @@ function pickHero() {
   const el = screen(`<div class="center">
     <div class="pick">${Object.entries(HEROES).map(([k, h]) =>
       `<button data-k="${k}">${heroSVG(h, { face: 'happy', arm: 'down' })}<span>${h.name}</span></button>`).join('')}</div></div>`);
-  say('pick_hero', `${CHILD_NAME}, אֵיזֶה גִּבּוֹר אַתָּה רוֹצֶה?`);
+  say('pick_hero');
   el.querySelectorAll('[data-k]').forEach(b => b.onclick = async () => {
     const h = HEROES[b.dataset.k];
     if (b.dataset.sel) {
@@ -60,14 +61,14 @@ function pickHero() {
     }
     el.querySelectorAll('[data-k]').forEach(x => { x.style.borderColor = 'transparent'; delete x.dataset.sel; });
     b.style.borderColor = '#ffd23f'; b.dataset.sel = 1;
-    say(`hero_${b.dataset.k}`, `זֶה ${h.name}! הַכֹּחַ שֶׁלּוֹ: ${h.power}. לִבְחֹר בּוֹ? תִּלְחַץ עוֹד פַּעַם!`);
+    say(`hero_${b.dataset.k}`);
   });
 }
 
 async function greet() {
   session = buildSession();
   showMap();
-  await say(`hello_${S.hero}`, `הַיי ${CHILD_NAME}! זֶה ${hero().name}. בּוֹא נִתְאַמֵּן בְּיַחַד!`);
+  await say(`hello_${S.hero}`);
 }
 
 // ---------- Session ----------
@@ -154,8 +155,8 @@ function ladder({ onHint, onDemo }) {
     async miss() {
       misses++;
       sfx.soft();
-      if (misses === 1) await say('try_again', 'כִּמְעַט! בּוֹא נְנַסֶּה שׁוּב');
-      else if (misses === 2) { onHint(); await say('hint', 'תִּסְתַּכֵּל, אֲנִי מַרְאֶה לְךָ אֶת הַדֶּרֶךְ'); }
+      if (misses === 1) await say('try_again');
+      else if (misses === 2) { onHint(); await say('hint'); }
       else await onDemo();
     },
   };
@@ -164,7 +165,7 @@ function ladder({ onHint, onDemo }) {
 async function repSuccess(t, n, item) {
   sfx.rep(n); t.seg(n); t.face('win');
   const flash = document.createElement('div'); flash.className = 'flash'; t.el.appendChild(flash); setTimeout(() => flash.remove(), 400);
-  await say(`praise_${n % PRAISE.length}`, fill(PRAISE[n % PRAISE.length]));
+  await say(`praise_${(n + Math.floor(Math.random() * 3)) % PRAISE.length}`);
   t.face('think');
 }
 
@@ -186,7 +187,7 @@ async function finishTask(s, { star, newItem }) {
   const num = el.querySelector('#coinNum');
   for (let k = 0; k < gain; k++) { S.coins++; num.textContent = S.coins; if (k % 3 === 0) sfx.coin(); await wait(45); }
   save();
-  say('task_done', star ? `וָאוּ! עָשִׂיתָ אֶת זֶה לְבַד! קִבַּלְתָּ כּוֹכָב וְ-${gain} בְּרָקִים!` : `כׇּל הַכָּבוֹד! קִבַּלְתָּ ${gain} בְּרָקִים!`);
+  say(star ? 'task_done_star' : 'task_done');
   ov.querySelector('#cont').onclick = () => {
     session.i++;
     session.justMoved = true;
@@ -210,19 +211,16 @@ function traceTask(s) {
   const newItem = st.done === 0;
   st.seen++;
   let rep = 0, helpedAny = false, tracer = null;
-  const intro = isL ? `בּוֹא נְצַיֵּר אֶת הָאוֹת ${g.name}! ${g.name}, כְּמוֹ ${g.word}. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה` :
-                      `בּוֹא נְצַיֵּר אֶת הַמִּסְפָּר ${g.name}! מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה`;
-  const again = isL ? `עוֹד פַּעַם ${g.name}!` : `עוֹד פַּעַם ${g.name}!`;
-  const keyBase = `${s.kind}_${s.item}`;
+  const keyBase = isL ? lk(s.item) : `n${s.item}`;
 
   const L = ladder({
     onHint: () => { tracer.setHint(1); helpedAny = true; },
     onDemo: async () => {
       helpedAny = true;
-      say('demo', `תִּרְאֶה אֵיךְ ${hero().name} עוֹשֶׂה אֶת זֶה`);
+      say(`demo_${S.hero || 'zik'}`);
       await tracer.demo();
       tracer.setHint(2); tracer.widen(1.6);
-      await say('your_turn', 'עַכְשָׁיו אַתָּה!');
+      await say('your_turn');
     },
   });
 
@@ -243,13 +241,13 @@ function traceTask(s) {
           return finishTask(s, { star: !helpedAny, newItem });
         }
         mount();
-        say(`${keyBase}_again`, again);
+        say(`${keyBase}_again`);
       },
     });
   }
   mount();
-  say(`${keyBase}_intro`, intro);
-  t.onAgain(() => say(`${keyBase}_intro`, intro));
+  say(`${keyBase}_intro`);
+  t.onAgain(() => say(`${keyBase}_intro`));
   t.onSkip(() => { tracer.destroy(); skipTask(s); });
 }
 
@@ -278,10 +276,10 @@ function findTask(s) {
         helpedAny = true;
         t.board.querySelectorAll('.choice').forEach(b => b.classList.toggle('dim', b.dataset.v !== target));
         t.board.querySelector(`[data-v="${target}"]`).classList.add('glow');
-        await say(`this_is_${target}`, `הִנֵּה הָאוֹת ${LETTERS[target].name}! תִּלְחַץ עָלֶיהָ`);
+        await say(`${lk(target)}_show`);
       },
     });
-    ask = () => say(`find_${target}`, `אֵיפֹה הָאוֹת ${LETTERS[target].name}?`);
+    ask = () => say(`${lk(target)}_find`);
     ask();
     t.board.querySelectorAll('.choice').forEach(b => b.onclick = async () => {
       const v = b.dataset.v;
@@ -296,7 +294,7 @@ function findTask(s) {
         round();
       } else {
         logEvent('attempt', { type: 'find', item: target, ok: false, n: L.misses + 1 });
-        await say(`this_is_${v}_short`, `זֹאת ${LETTERS[v].name}`);
+        await say(`${lk(v)}_name`);
         L.miss();
       }
     });
@@ -324,7 +322,7 @@ function countTask(s) {
       if (b.classList.contains('counted')) return;
       b.classList.add('counted'); counted++;
       sfx.tick(counted);
-      say(`num_${counted}`, NUMBERS[counted].name);
+      say(`n${counted}_say`);
     });
     L = ladder({
       onHint: () => { helpedAny = true; countAloud(false); },
@@ -340,11 +338,11 @@ function countTask(s) {
       bs.forEach(b => b.classList.remove('counted'));
       for (let i = 0; i < bs.length; i++) {
         bs[i].classList.add('counted'); sfx.tick(i);
-        await say(`num_${i + 1}`, NUMBERS[i + 1].name);
+        await say(`n${i + 1}_say`);
       }
-      if (all) await say(`there_are_${n}`, `יֵשׁ ${NUMBERS[n].name}!`);
+      if (all) await say(`n${n}_there_are`);
     }
-    ask = () => say('how_many', 'כַּמָּה בְּרָקִים יֵשׁ? בּוֹא נִסְפֹּר! תִּגַּע בְּכׇל בָּרָק');
+    ask = () => say('how_many');
     ask();
     t.board.querySelectorAll('.choice').forEach(b => b.onclick = async () => {
       const v = +b.dataset.v;
@@ -378,7 +376,7 @@ function endSession() {
     ${coinsHTML()}
     <button class="big" id="more">עוֹד סִבּוּב!</button></div>`);
   sfx.win();
-  say('session_end', `${CHILD_NAME}, אַתָּה גִּבּוֹר-עַל! נִתְרָאֶה מָחָר!`);
+  say('session_end');
   el.querySelector('#more').onclick = () => { sfx.zap(); session = buildSession(); showMap(); };
 }
 

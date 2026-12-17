@@ -1,5 +1,6 @@
 // Voice: plays audio/<key>.mp3 when it exists (Doron's cloned voice, generated ahead of time),
 // otherwise falls back to the device's text-to-speech.
+import { LINES } from './lines.js';
 const available = new Set();
 let manifestLoaded = fetch('audio/manifest.json')
   .then(r => (r.ok ? r.json() : []))
@@ -35,7 +36,7 @@ function tts(text, lang) {
 }
 
 // say(key, text): key names the pre-generated file, text is the fallback.
-export async function say(key, text, lang = 'he') {
+export async function say(key, text = LINES[key] || '', lang = 'he') {
   stopVoice();
   await manifestLoaded;
   if (key && available.has(key)) {
