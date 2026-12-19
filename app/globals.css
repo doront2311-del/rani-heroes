@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Tablet game shell: no scrolling, no zoom, no text selection, no browser gestures. */
+html,
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+/* Shown only when the tablet is held in portrait. */
+.rotate-hint {
+  display: none;
+}
+@media (orientation: portrait) {
+  .rotate-hint {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

@@ -22,7 +22,7 @@
 ## איך מריצים מסלול
 - worktree: `git worktree add ../rani-heroes-a track/a-worlds` (ובדומה ל־B)
 - להעתיק `.env.local` (לא ב־git); `pnpm install`; פורט dev: A=3001, B=3002
-- בסיס נתונים: פרויקט Supabase אחד. בדיקות e2e של מסלול אחד בכל פעם.
+- אין בסיס נתונים (הכול בטאבלט). בדיקות e2e של מסלול אחד בכל פעם.
 - סשן בשם (`/rename track-a`, `/rename track-b`) או סוכן ב־worktree.
 
 ## שילוב
