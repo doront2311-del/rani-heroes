@@ -11,6 +11,10 @@ export interface AudioBackend {
   stopAll(): void;
 }
 
+/** A "key" that is spoken text, for lines that have no recording (parent-added words). */
+export const TTS_PREFIX = "tts:";
+export const ttsLine = (text: string) => TTS_PREFIX + text;
+
 export interface VoiceError {
   key: string;
   reason: "file_failed" | "unknown_key";
@@ -55,6 +59,11 @@ export function createVoiceQueue(o: QueueOptions): VoiceQueue {
   }
 
   async function playKey(key: string, signal: AbortSignal) {
+    // Parent-added words (S19) have no recording yet: spoken straight with TTS.
+    if (key.startsWith(TTS_PREFIX)) {
+      await o.backend.speak(key.slice(TTS_PREFIX.length), signal);
+      return;
+    }
     const text = o.textFor(key);
     if (text === undefined) {
       report(key, "unknown_key");

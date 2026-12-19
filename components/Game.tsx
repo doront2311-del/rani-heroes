@@ -11,7 +11,7 @@ import type { Place } from "@/config/voice";
 import { getVoice } from "@/lib/audio";
 import { levelProgress } from "@/lib/economy";
 import { newId, track } from "@/lib/events";
-import { dayOf, pickCategory, pickToday, recommendWriting, type ItemProgress } from "@/lib/learning";
+import { dayOf, pickCategory, pickToday, recommendWriting, unlocked, withOverrides, type ItemProgress } from "@/lib/learning";
 import { seeded } from "@/lib/mission";
 import { isGolden, overSoftLimit, tick } from "@/lib/session";
 import type { SavedState } from "@/lib/store/schema";
@@ -21,6 +21,8 @@ import { GameDataProvider, useGameData } from "./data";
 import { gamesForVisit, type AnyGame, type World } from "./games";
 import { nextTrack } from "./games/TrackGames";
 import MissionFrame from "./mission/MissionFrame";
+import { GateDialog, GearButton } from "./parent/Gate";
+import ParentScreen from "./parent/ParentScreen";
 import City from "./screens/City";
 import Intro from "./screens/Intro";
 import Start from "./screens/Start";
@@ -39,9 +41,17 @@ type Screen =
   | { name: "summary"; coins: number; stickers: string[] }
   | { name: "shop" }
   | { name: "dressing" }
-  | { name: "album" };
+  | { name: "album" }
+  | { name: "parent"; back: "start" | "city"; sessionActive: boolean };
 
 const WORLDS: readonly World[] = ["letters", "numbers", "english", "track"];
+
+/** Learning order of a world after the parent's overrides (letters opened early or closed). */
+function orderFor(world: "letters" | "numbers", state: SavedState): string[] {
+  return world === "letters"
+    ? withOverrides(LETTER_ORDER, state.parent.openLetters, state.parent.closedLetters)
+    : NUMBER_ORDER.map(String);
+}
 
 /** What a world teaches today (S10): review > weak > next new; tracks in order. */
 function pickFor(world: World, progress: Record<string, ItemProgress>, state: SavedState, today: string): string {
@@ -49,7 +59,15 @@ function pickFor(world: World, progress: Record<string, ItemProgress>, state: Sa
     return pickCategory(EN_CATEGORIES.map((c) => ({ id: c.id, words: c.words.map((w) => w.id) })), world, progress, today);
   }
   if (world === "track") return nextTrack(state.trackCleared);
-  return pickToday(world === "letters" ? LETTER_ORDER : NUMBER_ORDER.map(String), world, progress, today);
+  return pickToday(orderFor(world, state), world, progress, today);
+}
+
+/** Another item for a golden mission the parent wants replaced (S11). */
+function otherGolden(world: World, current: string | undefined, progress: Record<string, ItemProgress>, state: SavedState, rand: () => number): string | undefined {
+  const pool =
+    world === "english" ? EN_CATEGORIES.map((c) => c.id) : world === "track" ? [] : unlocked(orderFor(world, state), world, progress);
+  const others = pool.filter((x) => x !== current);
+  return others.length ? others[Math.floor(rand() * others.length)] : undefined;
 }
 
 const param = (k: string) => (typeof location === "undefined" ? null : new URLSearchParams(location.search).get(k));
@@ -73,6 +91,8 @@ interface SessionInfo {
   last: boolean;
   /** Missions done when "one more mission" was said; the next finished mission ends the session. */
   announcedAt: number | null;
+  /** Minutes the parent added to this session. */
+  extraMin: number;
 }
 
 function GameScreens() {
@@ -113,6 +133,11 @@ function GameScreens() {
     window.addEventListener("pagehide", close);
     const id = setInterval(() => {
       if (!session.current) return;
+      // Time on the parent screen is not Rani's play time and never ends his session.
+      if (screenRef.current.name === "parent") {
+        clock.current.lastInputAt = now();
+        return;
+      }
       const t = tick(clock.current, now(), 1000, document.visibilityState === "visible");
       clock.current = { activeMs: t.activeMs, lastInputAt: clock.current.lastInputAt };
       if (t.idle) {
@@ -121,7 +146,7 @@ function GameScreens() {
         setScreen({ name: "start" });
         return;
       }
-      const limitMin = Number(param("sessionsec")) / 60 || stateRef.current.settings.sessionMin;
+      const limitMin = (Number(param("sessionsec")) / 60 || stateRef.current.settings.sessionMin) + session.current.extraMin;
       if (!session.current.last && overSoftLimit(t.activeMs, limitMin)) {
         session.current.last = true;
         // Announce now unless a mission is running; then it's announced when that mission ends.
@@ -150,13 +175,33 @@ function GameScreens() {
 
   const start = () => {
     const id = newId();
-    session.current = { id, startedAt: now(), missions: 0, coins: 0, stickers: [], last: false, announcedAt: null };
+    session.current = { id, startedAt: now(), missions: 0, coins: 0, stickers: [], last: false, announcedAt: null, extraMin: 0 };
     clock.current = { activeMs: 0, lastInputAt: now() };
     nearSaid.current = false;
     track("session_started", { session_id: id, hero_id: heroId });
     // Golden missions for today (S1), one per world.
-    void data.ensureGolden(dayOf(now()), (w) => pickFor(w as World, progress, state, dayOf(now())), WORLDS);
+    void data.ensureGolden(dayOf(now()), (w) => pickFor(w as World, progress, state, dayOf(now())), openWorlds);
     setScreen({ name: "intro" });
+  };
+
+  const openWorlds = WORLDS.filter((w) => !state.parent.closedWorlds.includes(w));
+  const [gateFor, setGateFor] = useState<"start" | "city" | null>(null);
+
+  const extendSession = () => {
+    const s = session.current;
+    if (!s) return;
+    s.extraMin += GAME.session.extendMin;
+    // Not "last" any more unless the new limit is also reached; a said "one more mission" is taken back.
+    s.last = false;
+    s.announcedAt = null;
+  };
+
+  const replaceGolden = (world: string) => {
+    void data.change((s) => {
+      const item = otherGolden(world as World, s.golden.items[world], progress, s, rand);
+      if (!item || !s.golden.day) return null;
+      return { state: { ...s, golden: { ...s.golden, items: { ...s.golden.items, [world]: item }, done: s.golden.done.filter((w) => w !== world) } } };
+    });
   };
 
   const goldenPending = (w: World) => !!state.golden.items[w] && !state.golden.done.includes(w) && state.golden.day !== "";
@@ -193,7 +238,30 @@ function GameScreens() {
     >
       {screen.name === "start" && <Start onStart={start} />}
       {screen.name === "intro" && <Intro heroId={heroId} onDone={toCity} />}
-      {screen.name === "city" && <City coins={state.coins} golden={golden} onEnter={enterPlace} />}
+      {screen.name === "city" && <City coins={state.coins} golden={golden} closed={state.parent.closedWorlds} onEnter={enterPlace} />}
+      {(screen.name === "start" || screen.name === "city") && !gateFor && <GearButton onOpen={() => setGateFor(screen.name as "start" | "city")} />}
+      {gateFor && (
+        <GateDialog
+          onCancel={() => setGateFor(null)}
+          onPass={() => {
+            getVoice().stop();
+            setScreen({ name: "parent", back: gateFor, sessionActive: session.current !== null });
+            setGateFor(null);
+          }}
+        />
+      )}
+      {screen.name === "parent" && (
+        <ParentScreen
+          sessionActive={screen.sessionActive}
+          onClose={() => setScreen(screen.back === "city" && session.current ? { name: "city" } : { name: "start" })}
+          onExtend={extendSession}
+          onReplaceGolden={replaceGolden}
+          onCleared={() => {
+            session.current = null;
+            setScreen({ name: "start" });
+          }}
+        />
+      )}
       {screen.name === "world" && (
         <WorldScreen
           world={screen.world}

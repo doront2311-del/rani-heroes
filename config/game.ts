@@ -54,6 +54,25 @@ export const GAME = {
   levels: { first: 30, step: 90, visualEvery: 5, nearHintAt: 0.8, celebrateMs: 2500 },
   economy: { coinsByStars: [1, 2, 3] as [number, number, number] },
   backup: { remindAfterDays: 14 },
+  parent: {
+    /** Long press on the gear before the exercise shows. */
+    holdMs: 3000,
+    /** Multiplication factors for the gate exercise. */
+    gateFactors: [3, 9] as [number, number],
+    /** The gate stays open this long after the last parent action. */
+    gateOpenMin: 10,
+    sessionOptions: [10, 15, 20, 25, 30],
+    /** Manual grant buttons. */
+    grantCoins: 10,
+    grantStars: 10,
+    /** Photo for an added word: longest side in px and JPEG quality. */
+    photoPx: 240,
+    photoQuality: 0.7,
+    /** Target values for the KPI table (SPEC 2.2). */
+    targets: { letters: 22, numbers: 10, addAccuracy: 0.8, playDays: 5, sessionMin: [15, 20] as [number, number] },
+    /** Writing gallery: compare the first week with this many weeks later. */
+    galleryWeeksApart: 3,
+  },
 } as const;
 
 export type GameConfig = typeof GAME;

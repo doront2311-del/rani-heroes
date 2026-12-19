@@ -26,4 +26,17 @@ describe("migrate", () => {
   it("falls back to the free hero if the active one is gone", () => {
     expect(migrate({ activeHero: "nobody" }).activeHero).toBe("sufa");
   });
+
+  it("adds parent overrides and custom words to older saves without losing progress", () => {
+    const old = { coins: 40, owned: ["cape"], heroes: { sufa: { stars: 70 } } };
+    const m = migrate(old);
+    expect(m.parent).toEqual({ closedWorlds: [], openLetters: [], closedLetters: [] });
+    expect(m.customWords).toEqual([]);
+    expect(m.coins).toBe(40);
+    expect(m.heroes.sufa.stars).toBe(70);
+    const kept = migrate({ ...old, parent: { closedWorlds: ["english"] }, customWords: [{ id: "w1", letter: "ס", say: "סבתא", pic: "👵" }, null] });
+    expect(kept.parent.closedWorlds).toEqual(["english"]);
+    expect(kept.parent.openLetters).toEqual([]);
+    expect(kept.customWords).toHaveLength(1);
+  });
 });

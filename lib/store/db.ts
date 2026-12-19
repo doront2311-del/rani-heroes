@@ -140,6 +140,14 @@ export async function updateState(fn: (s: SavedState) => (Commit & { state: Save
   return next?.state ?? cur;
 }
 
+/** One writing sample per item per week (S20): a newer attempt that week replaces the older one. */
+export async function putSample(sample: TraceSample): Promise<void> {
+  const db = await openDb();
+  const tx = db.transaction("samples", "readwrite");
+  tx.objectStore("samples").put(sample);
+  await done(tx);
+}
+
 export async function getAll<T>(store: Exclude<StoreName, "kv">): Promise<T[]> {
   const db = await openDb();
   return req(db.transaction(store, "readonly").objectStore(store).getAll() as IDBRequest<T[]>);

@@ -109,3 +109,13 @@ export function selectHero<W extends Wallet>(w: W, heroId: string): W {
 
 /** Price shown as bolt icons up to this many, then number + icon. */
 export const ICON_PRICE_MAX = 30;
+
+/** Parent's manual grant (S11): adds bolts and/or stars to the active hero. Never goes below zero. */
+export function grant<W extends Wallet>(w: W, coins: number, stars: number): W {
+  const hero = w.heroes[w.activeHero] ?? { stars: 0 };
+  return {
+    ...w,
+    coins: Math.max(0, Math.floor(w.coins + coins)),
+    heroes: { ...w.heroes, [w.activeHero]: { ...hero, stars: Math.max(0, Math.floor(hero.stars + stars)) } },
+  };
+}

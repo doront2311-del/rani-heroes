@@ -11,6 +11,7 @@ import { goldenForDay } from "@/lib/session";
 import { applyMission, applySessionEnd, type FinishedMission } from "@/lib/store/apply";
 import { loadAll, putEvent, requestPersist, updateState, type Commit } from "@/lib/store/db";
 import { defaultState, type SavedState } from "@/lib/store/schema";
+import { setCustomWords } from "./games/words";
 import { SettingsContext } from "./settings";
 
 export interface GameData {
@@ -87,6 +88,8 @@ export function GameDataProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     stateRef.current = state;
   }, [state]);
+
+  useEffect(() => setCustomWords(state.customWords), [state.customWords]);
 
   const change = useCallback<GameData["change"]>(async (fn) => {
     try {

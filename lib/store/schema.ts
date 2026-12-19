@@ -13,6 +13,23 @@ export interface SavedSettings {
   sessionMin: number;
 }
 
+/** Parent's manual overrides (S11): closed worlds, letters opened early or closed. */
+export interface ParentOverrides {
+  closedWorlds: string[];
+  openLetters: string[];
+  closedLetters: string[];
+}
+
+/** A word the parent added for a letter (S19). Spoken with device TTS until recorded. */
+export interface CustomWord {
+  id: string;
+  letter: string;
+  /** The word as typed (said by TTS). */
+  say: string;
+  /** Emoji, or a small JPEG data URL for a photo. */
+  pic: string;
+}
+
 export interface HeroState {
   stars: number;
 }
@@ -38,6 +55,8 @@ export interface SavedState {
   lastBackupAt?: number;
   /** Recent finished mission ids, so a mission is never credited twice. */
   creditedMissions: string[];
+  parent: ParentOverrides;
+  customWords: CustomWord[];
 }
 
 export const DEFAULT_SETTINGS: SavedSettings = {
@@ -62,6 +81,8 @@ export function defaultState(): SavedState {
     stickers: [],
     trackCleared: 0,
     creditedMissions: [],
+    parent: { closedWorlds: [], openLetters: [], closedLetters: [] },
+    customWords: [],
   };
 }
 
@@ -87,6 +108,8 @@ export function migrate(raw: unknown): SavedState {
     stickers: Array.isArray(s.stickers) ? s.stickers : [],
     trackCleared: typeof s.trackCleared === "number" ? s.trackCleared : 0,
     creditedMissions: Array.isArray(s.creditedMissions) ? s.creditedMissions : [],
+    parent: { ...base.parent, ...(isObj(s.parent) ? (s.parent as Partial<ParentOverrides>) : {}) },
+    customWords: Array.isArray(s.customWords) ? s.customWords.filter((w) => isObj(w) && typeof w.letter === "string") : [],
   };
   if (!out.heroes[out.activeHero]) out.activeHero = FREE_HERO;
   return out;

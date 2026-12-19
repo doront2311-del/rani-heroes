@@ -17,15 +17,18 @@ export const PLACE_ICONS: Record<Place, string> = {
 export default function City({
   coins,
   golden,
+  closed = [],
   onEnter,
 }: {
   coins: number;
   /** Places that still have today's golden mission. */
   golden: Partial<Record<Place, boolean>>;
+  /** Worlds the parent closed (S11): not shown. */
+  closed?: readonly string[];
   onEnter: (p: Place) => void;
 }) {
-  const left = PLACES.slice(0, 3);
-  const right = PLACES.slice(3);
+  const left = PLACES.slice(0, 3).filter((p) => !closed.includes(p));
+  const right = PLACES.slice(3).filter((p) => !closed.includes(p));
   const icon = (p: Place) => (
     <TapIcon key={p} voiceKey={V.place(p)} onEnter={() => onEnter(p)} glow={!!golden[p]} size={140} testId={`place-${p}`}>
       {PLACE_ICONS[p]}

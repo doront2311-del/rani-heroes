@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SHOP } from "@/config/shop";
 import {
-  buy, canBuy, coinsFor, isUnlocked, levelFromStars, levelProgress, lookTier, maxHeroLevel,
+  buy, canBuy, grant, coinsFor, isUnlocked, levelFromStars, levelProgress, lookTier, maxHeroLevel,
   missionStars, selectHero, starsForLevel, toggleGear, type Wallet,
 } from ".";
 
@@ -102,5 +102,19 @@ describe("gear", () => {
     w = toggleGear(w, "sufa", "mask");
     expect(w.equipped.sufa).toEqual(["gold_cape"]);
     expect(toggleGear(w, "sufa", "wings")).toBe(w); // not owned
+  });
+});
+
+describe("grant (parent)", () => {
+  const w = { coins: 5, heroes: { sufa: { stars: 3 } }, owned: [], activeHero: "sufa", equipped: {} };
+  it("adds bolts and stars to the active hero only", () => {
+    const g = grant(w, 10, 20);
+    expect(g.coins).toBe(15);
+    expect(g.heroes.sufa.stars).toBe(23);
+  });
+  it("never goes below zero", () => {
+    const g = grant(w, -50, -50);
+    expect(g.coins).toBe(0);
+    expect(g.heroes.sufa.stars).toBe(0);
   });
 });

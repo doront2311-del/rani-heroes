@@ -218,3 +218,15 @@ export function pickCategory(
   const fresh = categories.find((c) => c.words.some((w) => !get(w) || get(w).state === "new"));
   return (fresh ?? categories[0]).id;
 }
+
+/**
+ * Parent overrides on a learning order (S11): closed items are removed; items the parent
+ * opened move to the front so they're playable now (the first item is always open).
+ */
+export function withOverrides(order: readonly string[], open: readonly string[], closed: readonly string[]): string[] {
+  const shut = new Set(closed);
+  const front = order.filter((it) => open.includes(it) && !shut.has(it));
+  const rest = order.filter((it) => !front.includes(it) && !shut.has(it));
+  const out = [...front, ...rest];
+  return out.length ? out : [...order];
+}

@@ -10,6 +10,10 @@ import { track } from "@/lib/events";
 import type { Assist } from "@/lib/mission";
 import { checkTrace, type Point, type TraceLevel } from "@/lib/trace";
 import { canDraw, easier, type Stage } from "@/lib/trace/plan";
+import { dayOf } from "@/lib/learning";
+import { weekOf } from "@/lib/parent/metrics";
+import { putSample } from "@/lib/store/db";
+import { now } from "@/lib/time";
 import { useSettings } from "../settings";
 
 const pathD = (s: DefStroke) => s.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
@@ -115,6 +119,13 @@ export default function TraceBoard({
       score: Math.round(res.score * 100) / 100,
       result: res.result,
     });
+    // Writing gallery (S20): his own free writing, one sample per item per week.
+    if (shown === "blank" && res.result !== "mirrored") {
+      const t = now();
+      const week = weekOf(dayOf(t));
+      const strokes = ink.current.map((st) => st.map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]));
+      putSample({ id: `${itemId}:${week}`, item: itemId, week, ts: t, strokes }).catch(() => undefined);
+    }
     if (res.result === "mirrored") {
       // Not a success and not a regular mistake: explain, show the arrow, try again.
       setMirrorHint(true);

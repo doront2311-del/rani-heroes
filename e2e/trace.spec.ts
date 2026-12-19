@@ -33,4 +33,20 @@ test("write today's letter with the pen: 4 rounds, last one blank", async ({ pag
   await expect(page.getByTestId("reward")).toBeVisible({ timeout: 20_000 });
   // first round got a hint-free retry, so stage 0 stays "dots"; the last round is free writing
   expect(stages[3]).toBe("blank");
+
+  // The free-writing round is kept for the parent's writing gallery (S20): one sample per letter per week.
+  const samples = await page.evaluate(
+    () =>
+      new Promise<{ id: string; item: string; strokes: number[][][] }[]>((res) => {
+        const r = indexedDB.open("rani-heroes");
+        r.onsuccess = () => {
+          const q = r.result.transaction("samples").objectStore("samples").getAll();
+          q.onsuccess = () => res(q.result);
+        };
+      }),
+  );
+  expect(samples).toHaveLength(1);
+  expect(samples[0].item).toBe(LETTER_ORDER[0]);
+  expect(samples[0].id).toMatch(new RegExp(`^${LETTER_ORDER[0]}:\\d{4}-W\\d{2}$`));
+  expect(samples[0].strokes.length).toBeGreaterThan(0);
 });

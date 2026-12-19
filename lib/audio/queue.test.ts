@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createVoiceQueue, type AudioBackend, type VoiceError } from "./queue";
+import { createVoiceQueue, ttsLine, type AudioBackend, type VoiceError } from "./queue";
 
 type Ev = string;
 
@@ -95,6 +95,15 @@ describe("voice queue", () => {
     await q.say("zzz");
     expect(f.log).toEqual(["stop"]);
     expect(errors.map((e) => e.reason)).toEqual(["unknown_key"]);
+  });
+
+  it("speaks tts: lines directly, with no file and no error", async () => {
+    const f = fakeBackend();
+    const errors: VoiceError[] = [];
+    const q = createVoiceQueue({ backend: f.backend, textFor: (k) => texts[k], onError: (e) => errors.push(e) });
+    await q.say([ttsLine("סבתא")]);
+    expect(f.log).toEqual(["stop", "tts:סבתא"]);
+    expect(errors).toEqual([]);
   });
 
   it("muted plays nothing and say resolves at once", async () => {
