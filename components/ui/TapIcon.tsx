@@ -16,7 +16,10 @@ export default function TapIcon({
   dim = false,
   testId,
   className = "",
+  forceTwoTap = false,
 }: {
+  /** Always ask for a second tap (purchases), even if the parent turned button voices off. */
+  forceTwoTap?: boolean;
   voiceKey: string;
   onEnter: () => void;
   children: ReactNode;
@@ -34,7 +37,7 @@ export default function TapIcon({
   }, []);
 
   const tap = () => {
-    if (!voiceOnButtons || armed) {
+    if ((!voiceOnButtons && !forceTwoTap) || armed) {
       if (timer.current) clearTimeout(timer.current);
       setArmed(false);
       playSfx("tap");

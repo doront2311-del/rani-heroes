@@ -2,7 +2,7 @@
 // Placeholder layered hero (SPEC S8): body, mask, cape, shoes, effect layers so gear can be
 // swapped per slot. Simple shapes only until the Claude Design pass.
 import { HEROES, type HeroDef } from "@/config/heroes";
-import type { ShopItem } from "@/config/shop";
+import { SHOP, type ShopItem } from "@/config/shop";
 
 export type HeroMood = "idle" | "cheer" | "hint" | "run";
 type Slot = NonNullable<ShopItem["slot"]>;
@@ -20,13 +20,20 @@ export function heroById(id: string): HeroDef {
 
 export default function Hero({
   heroId,
-  gear = [],
+  items = [],
+  tier = 0,
+  powers = [],
   mood = "idle",
   size = 160,
   moodKey = 0,
 }: {
   heroId: string;
-  gear?: Slot[];
+  /** Worn shop items (gear ids). */
+  items?: string[];
+  /** Look tier: every GAME.levels.visualEvery levels the hero glows more. */
+  tier?: number;
+  /** Owned speed powers (shown as effects). */
+  powers?: string[];
   mood?: HeroMood;
   size?: number;
   /** Change to replay the mood animation. */
@@ -34,7 +41,9 @@ export default function Hero({
 }) {
   const h = heroById(heroId);
   const c = h.colors;
+  const gear = items.map((id) => SHOP.find((i) => i.id === id)?.slot).filter(Boolean) as Slot[];
   const has = (s: Slot) => gear.includes(s);
+  const capeColor = items.includes("gold_cape") ? "#facc15" : c.trim;
   return (
     <svg
       key={`${mood}-${moodKey}`}
@@ -47,6 +56,11 @@ export default function Hero({
       data-mood={mood}
       aria-hidden
     >
+      {/* look tier: aura grows every few levels */}
+      {tier > 0 && <ellipse cx="50" cy="62" rx={34 + tier * 4} ry={50 + tier * 3} fill={c.accent} opacity={0.18 + Math.min(0.3, tier * 0.08)} />}
+      {powers.includes("power_light") && <path d="M95 70 L70 66 L95 62" fill="none" stroke="#fde047" strokeWidth="3" strokeLinecap="round" />}
+      {powers.includes("power_wind") && <path d="M4 100 q10 -8 20 0 q10 8 20 0" fill="none" stroke="#bae6fd" strokeWidth="3" strokeLinecap="round" />}
+      {powers.includes("power_turbo") && <g stroke="#fb923c" strokeWidth="2.5" strokeLinecap="round"><path d="M92 50 L100 50" /><path d="M90 58 L100 58" /><path d="M92 66 L100 66" /></g>}
       {/* effect layer */}
       {has("sparks") && (
         <g fill="#fde047">
@@ -59,7 +73,7 @@ export default function Hero({
         </g>
       )}
       {/* cape layer */}
-      {has("cape") && <path d="M32 52 L22 104 L78 104 L68 52 Z" fill={c.trim} opacity="0.9" />}
+      {has("cape") && <path d="M32 52 L22 104 L78 104 L68 52 Z" fill={capeColor} opacity="0.9" />}
       {/* body */}
       <rect x="34" y="50" width="32" height="40" rx="12" fill={c.suit} stroke={c.trim} strokeWidth="2" />
       <path d="M44 62 L56 62 L50 74 Z" fill={c.accent} />

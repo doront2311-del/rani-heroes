@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { GAME } from "@/config/game";
 import { V } from "@/config/voice";
 import { getVoice } from "@/lib/audio";
-import Hero from "../Hero";
+import ActiveHero from "../ActiveHero";
 
 export default function Intro({ heroId, onDone }: { heroId: string; onDone: () => void }) {
   const [step, setStep] = useState<"hello" | "grip">("hello");
@@ -35,7 +35,7 @@ export default function Intro({ heroId, onDone }: { heroId: string; onDone: () =
       className="flex h-full w-full items-center justify-center gap-16"
       onClick={() => (step === "hello" ? setStep("grip") : onDone())}
     >
-      <Hero heroId={heroId} mood="cheer" size={200} />
+      <ActiveHero mood="cheer" size={200} />
       {step === "grip" && (
         <svg viewBox="0 0 120 120" width="260" height="260" aria-hidden className="anim-pop">
           {/* placeholder pen-grip drawing: pen held by thumb and two fingers */}

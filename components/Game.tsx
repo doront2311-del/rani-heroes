@@ -1,13 +1,14 @@
 "use client";
 // Root of Rani's game: data provider + a small screen state machine.
 // start → hello + grip → city → world (today's item) → mission → reward → world/city.
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LETTER_ORDER } from "@/config/letters";
 import { NUMBER_ORDER } from "@/config/numbers";
 import type { Place } from "@/config/voice";
 import { getVoice } from "@/lib/audio";
 import { newId, track } from "@/lib/events";
 import { EN_CATEGORIES } from "@/config/english";
+import { levelProgress } from "@/lib/economy";
 import { dayOf, pickCategory, pickToday, recommendWriting } from "@/lib/learning";
 import { seeded } from "@/lib/mission";
 import { now } from "@/lib/time";
@@ -20,6 +21,9 @@ import City from "./screens/City";
 import Intro from "./screens/Intro";
 import Start from "./screens/Start";
 import WorldScreen from "./screens/WorldScreen";
+import Dressing from "./shop/Dressing";
+import Shop from "./shop/Shop";
+import LevelUp from "./ui/LevelUp";
 import HomeButton from "./ui/HomeButton";
 
 type Screen =
@@ -28,7 +32,9 @@ type Screen =
   | { name: "city" }
   | { name: "world"; world: World; item: string; games: AnyGame[] }
   | { name: "mission"; world: World; item: string; game: AnyGame; games: AnyGame[] }
-  | { name: "place"; place: "shop" | "album" };
+  | { name: "shop" }
+  | { name: "dressing" }
+  | { name: "album" };
 
 const WORLDS: readonly string[] = ["letters", "numbers", "english", "track"];
 
@@ -51,10 +57,23 @@ function GameScreens() {
   const data = useGameData();
   const { state, progress } = data;
   const [screen, setScreen] = useState<Screen>({ name: "start" });
+  const [levelUp, setLevelUp] = useState<number | null>(null);
+  const nearSaid = useRef(false);
   const rand = useMemo(() => seeded(now()), []);
   const heroId = state.activeHero;
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
 
-  const toCity = useCallback(() => setScreen({ name: "city" }), []);
+  const toCity = useCallback(() => {
+    setScreen({ name: "city" });
+    // Once a session, when the bar is almost full: "a little more and the hero levels up!"
+    if (!nearSaid.current && levelProgress(stateRef.current.heroes[stateRef.current.activeHero]?.stars ?? 0).near) {
+      nearSaid.current = true;
+      getVoice().say("level_near", { interrupt: false });
+    }
+  }, []);
 
   const start = () => {
     track("session_started", { session_id: newId(), hero_id: heroId });
@@ -75,7 +94,7 @@ function GameScreens() {
             : pickToday(order, world, progress, today);
       const all = typeof location !== "undefined" && new URLSearchParams(location.search).has("allgames");
       setScreen({ name: "world", world, item, games: gamesForVisit(world, state, rand, GAME.world.iconsPerVisit, all) });
-    } else setScreen({ name: "place", place: p as "shop" | "album" });
+    } else setScreen(p === "shop" ? { name: "shop" } : { name: "album" });
   };
 
   const level = (world: World, game: AnyGame) => state.gameLevels[`${world}:${game.id}`]?.level ?? 1;
@@ -87,15 +106,14 @@ function GameScreens() {
       data-ready={data.ready}
       data-coins={state.coins}
     >
-      {screen.name === "start" && <Start heroId={heroId} onStart={start} />}
+      {screen.name === "start" && <Start onStart={start} />}
       {screen.name === "intro" && <Intro heroId={heroId} onDone={toCity} />}
-      {screen.name === "city" && <City heroId={heroId} coins={state.coins} golden={{}} onEnter={enterPlace} />}
+      {screen.name === "city" && <City coins={state.coins} golden={{}} onEnter={enterPlace} />}
       {screen.name === "world" && (
         <WorldScreen
           world={screen.world}
           games={screen.games}
           todayItem={screen.item}
-          heroId={heroId}
           recommended={recommendWriting(state.lastWriteDay, dayOf(now())) ? "trace" : undefined}
           onHome={toCity}
           onPlay={(game) => setScreen({ ...screen, name: "mission", game })}
@@ -111,7 +129,8 @@ function GameScreens() {
           rand={rand}
           onFinish={(r) => {
             const ts = now();
-            void data.finishMission({
+            void data
+              .finishMission({
               missionId: r.missionId,
               world: screen.world,
               game: screen.game.id,
@@ -122,7 +141,8 @@ function GameScreens() {
               outcomes: r.outcomes,
               ts,
               day: dayOf(ts),
-            });
+              })
+              .then(({ levelUp }) => levelUp && setLevelUp(levelUp));
             setScreen({ name: "world", world: screen.world, item: screen.item, games: screen.games });
           }}
           onAbandon={() => {
@@ -131,12 +151,15 @@ function GameScreens() {
           }}
         />
       )}
-      {screen.name === "place" && (
-        <div className="flex h-full w-full items-center justify-center text-[10rem]" data-testid={`place-${screen.place}-screen`}>
+      {screen.name === "shop" && <Shop onHome={toCity} onDress={() => setScreen({ name: "dressing" })} />}
+      {screen.name === "dressing" && <Dressing onBack={() => setScreen({ name: "shop" })} />}
+      {screen.name === "album" && (
+        <div className="flex h-full w-full items-center justify-center text-[10rem]" data-testid="place-album-screen">
           <HomeButton onHome={toCity} />
-          {screen.place === "shop" ? "🛒" : "📒"}
+          📒
         </div>
       )}
+      {levelUp && <LevelUp level={levelUp} onDone={() => setLevelUp(null)} />}
       <div className="rotate-hint absolute inset-0 z-50 items-center justify-center bg-slate-900 text-6xl">⟲</div>
     </main>
   );

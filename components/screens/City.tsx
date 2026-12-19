@@ -1,7 +1,8 @@
 "use client";
 // Hero city (SPEC S1): six places, the chosen hero in the middle. Icons only.
 import { PLACES, V, type Place } from "@/config/voice";
-import Hero from "../Hero";
+import ActiveHero from "../ActiveHero";
+import LevelBar from "../ui/LevelBar";
 import TapIcon from "../ui/TapIcon";
 
 export const PLACE_ICONS: Record<Place, string> = {
@@ -14,12 +15,10 @@ export const PLACE_ICONS: Record<Place, string> = {
 };
 
 export default function City({
-  heroId,
   coins,
   golden,
   onEnter,
 }: {
-  heroId: string;
   coins: number;
   /** Places that still have today's golden mission. */
   golden: Partial<Record<Place, boolean>>;
@@ -39,7 +38,10 @@ export default function City({
         <b>{coins}</b>
       </div>
       <div className="flex flex-col gap-8">{left.map(icon)}</div>
-      <Hero heroId={heroId} size={200} />
+      <div className="flex flex-col items-center gap-3">
+        <ActiveHero size={200} />
+        <LevelBar />
+      </div>
       <div className="flex flex-col gap-8">{right.map(icon)}</div>
     </div>
   );

@@ -11,7 +11,9 @@ import { coinsFor } from "@/lib/economy";
 import { newId, track } from "@/lib/events";
 import { accuracy, assistFor, missionLength, starsFor, type ItemOutcome } from "@/lib/mission";
 import type { AnyGame } from "../games";
-import Hero, { type HeroMood } from "../Hero";
+import ActiveHero from "../ActiveHero";
+import type { HeroMood } from "../Hero";
+import LevelBar from "../ui/LevelBar";
 import HomeButton from "../ui/HomeButton";
 
 export interface MissionResult {
@@ -197,8 +199,9 @@ export default function MissionFrame({
           </div>
         )}
       </div>
-      <div className="flex w-56 items-end justify-center pb-6">
-        <Hero heroId={heroId} mood={mood} moodKey={moodKey} size={150} />
+      <div className="flex w-56 flex-col items-center justify-end gap-3 pb-6">
+        <ActiveHero mood={mood} moodKey={moodKey} size={150} />
+        <LevelBar width={120} />
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 // Pure: what a finished mission changes in saved data. The caller writes the result in one transaction.
 import { GAME } from "@/config/game";
-import { coinsFor } from "@/lib/economy";
+import { coinsFor, missionStars } from "@/lib/economy";
 import {
   applyPractice, itemId, newProgress, nextLevel, START_LEVEL,
   type ItemKind, type ItemProgress, type LearningConfig, type MasteryChange,
@@ -73,7 +73,7 @@ export function applyMission(
   const next: SavedState = {
     ...state,
     coins: state.coins + coins,
-    heroes: { ...state.heroes, [hero]: { ...state.heroes[hero], stars: (state.heroes[hero]?.stars ?? 0) + m.stars } },
+    heroes: { ...state.heroes, [hero]: { ...state.heroes[hero], stars: (state.heroes[hero]?.stars ?? 0) + missionStars(m.stars, m.golden) } },
     gameLevels: { ...state.gameLevels, [levelKey]: nextLevel(state.gameLevels[levelKey] ?? START_LEVEL, m.accuracy, lcfg) },
     lastWriteDay: wrote ? m.day : state.lastWriteDay,
     trackCleared:

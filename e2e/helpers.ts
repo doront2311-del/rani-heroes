@@ -7,8 +7,9 @@ export async function enter(target: Locator) {
   await target.click();
 }
 
-export async function openCity(page: Page) {
-  await page.goto("/?nosw&allgames");
+export async function openCity(page: Page, { reload = false } = {}) {
+  if (reload) await page.reload();
+  else await page.goto("/?nosw&allgames");
   await page.getByTestId("start").click();
   const intro = page.getByTestId("intro");
   await intro.click(); // skip hello
@@ -115,4 +116,25 @@ export async function startLetterGame(page: Page, game: string) {
   await enter(page.getByTestId("place-letters"));
   await enter(page.getByTestId(`game-${game}`));
   await expect(page.getByTestId("mission")).toHaveAttribute("data-game", game);
+}
+
+/** Write a saved state straight into IndexedDB, then reload so the app reads it. */
+export async function seedState(page: Page, patch: Record<string, unknown>) {
+  await page.goto("/?nosw&allgames");
+  await expect(page.getByTestId("game-root")).toHaveAttribute("data-ready", "true");
+  await page.evaluate(
+    (patch) =>
+      new Promise<void>((res, rej) => {
+        const r = indexedDB.open("rani-heroes");
+        r.onsuccess = () => {
+          const tx = r.result.transaction("kv", "readwrite");
+          const kv = tx.objectStore("kv");
+          const g = kv.get("state");
+          g.onsuccess = () => kv.put({ ...(g.result ?? {}), ...patch }, "state");
+          tx.oncomplete = () => res();
+          tx.onerror = () => rej(tx.error);
+        };
+      }),
+    patch,
+  );
 }

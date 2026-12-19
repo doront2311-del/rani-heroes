@@ -5,7 +5,7 @@ import { EN_CATEGORIES } from "@/config/english";
 import { V } from "@/config/voice";
 import { getVoice } from "@/lib/audio";
 import { GAME_ICONS, type AnyGame, type World } from "../games";
-import Hero from "../Hero";
+import ActiveHero from "../ActiveHero";
 import HomeButton from "../ui/HomeButton";
 import TapIcon from "../ui/TapIcon";
 
@@ -21,7 +21,6 @@ export default function WorldScreen({
   world,
   games,
   todayItem,
-  heroId,
   recommended,
   onPlay,
   onHome,
@@ -30,7 +29,6 @@ export default function WorldScreen({
   /** Games offered this visit. */
   games: AnyGame[];
   todayItem: string;
-  heroId: string;
   recommended?: string;
   onPlay: (g: AnyGame) => void;
   onHome: () => void;
@@ -42,7 +40,7 @@ export default function WorldScreen({
   return (
     <div className="relative flex h-full w-full items-center justify-around" data-testid="world" data-world={world}>
       <HomeButton onHome={onHome} />
-      <Hero heroId={heroId} size={170} />
+      <ActiveHero size={170} />
       <button
         type="button"
         data-testid="today"
