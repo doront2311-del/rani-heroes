@@ -29,3 +29,53 @@ body {
     transition-duration: 1ms !important;
   }
 }
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* ---- placeholder animations (CSS only; design pass comes later) ---- */
+@keyframes cheer {
+  0%, 100% { transform: translateY(0) }
+  30% { transform: translateY(-18%) }
+  60% { transform: translateY(0) }
+  75% { transform: translateY(-6%) }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0) }
+  25% { transform: rotate(-6deg) }
+  75% { transform: rotate(6deg) }
+}
+@keyframes run {
+  0% { transform: translateX(0) }
+  45% { transform: translateX(-120vw) }
+  46% { transform: translateX(120vw) }
+  100% { transform: translateX(0) }
+}
+@keyframes idle {
+  0%, 100% { transform: translateY(0) }
+  50% { transform: translateY(-3%) }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0.6rem 0.2rem #facc15aa }
+  50% { box-shadow: 0 0 1.6rem 0.6rem #facc15 }
+}
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0 }
+  70% { transform: scale(1.1); opacity: 1 }
+  100% { transform: scale(1) }
+}
+@keyframes fill-ring {
+  from { stroke-dashoffset: var(--ring-len) }
+  to { stroke-dashoffset: 0 }
+}
+.anim-cheer { animation: cheer 0.8s ease-out 2 }
+.anim-wiggle { animation: wiggle 0.4s ease-in-out 3 }
+.anim-run { animation: run 1.6s ease-in-out 1 }
+.anim-idle { animation: idle 2.4s ease-in-out infinite }
+.anim-glow { animation: glow 1.6s ease-in-out infinite }
+.anim-pop { animation: pop 0.35s ease-out both }
+.reduce-motion * { animation: none !important; transition: none !important }

@@ -1,0 +1,27 @@
+import type { FC } from "react";
+import type { GameId } from "@/config/voice";
+import type { Assist } from "@/lib/mission";
+
+export type World = "letters" | "numbers" | "english" | "track";
+
+export interface ItemViewProps<T> {
+  item: T;
+  assist: Assist;
+  /** Report an answer. Wrong answers never take anything away. */
+  onAnswer: (correct: boolean) => void;
+  /** True between a correct answer and the next item. */
+  locked: boolean;
+}
+
+export interface GameModule<T = unknown> {
+  id: GameId;
+  world: World;
+  /** Build n mission items around today's item at a difficulty level (1..3). */
+  build: (todayItem: string, level: number, n: number, rand: () => number) => T[];
+  /** Voice keys played when an item starts (and again on "try again"). */
+  instruction: (item: T) => string[];
+  /** Voice key after a correct answer (teaches; praise is mixed in by the frame). */
+  correctVoice?: (item: T) => string | undefined;
+  itemId: (item: T) => string;
+  View: FC<ItemViewProps<T>>;
+}

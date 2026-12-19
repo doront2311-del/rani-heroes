@@ -17,7 +17,7 @@ export const GAME = {
   track: { starThresholds: [0.6, 0.75, 0.9] as [number, number, number], widthFrom: 18, widthTo: 8 },
   mastery: { daysRequired: 2 },
   difficulty: { upAfter: 2, downAfter: 2, levels: 3 },
-  mission: { items: [4, 6] as [number, number] },
+  mission: { items: [4, 6] as [number, number], nextItemDelayMs: 900, praiseEvery: 2 },
   review: { intervalsDays: [2, 5, 10] },
   stars: { byAccuracy: [0.5, 0.75, 0.9] as [number, number, number], goldenBonus: 2, sessionBonus: 5 },
   levels: { first: 30, step: 90, visualEvery: 5, nearHintAt: 0.8 },
