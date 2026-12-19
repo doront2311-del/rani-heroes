@@ -151,9 +151,12 @@ export function accuracyByDayFor(results: ResultLike[], world: string, today: st
   return accuracyByDay(results.filter((r) => r.world === world), today, n);
 }
 
+/** Week index from the Monday of an ISO week, so the gap between weeks is real across years. */
 const weekNum = (w: string) => {
   const [y, n] = w.split("-W").map(Number);
-  return y * 53 + n;
+  const jan4 = Date.UTC(y, 0, 4);
+  const monday1 = jan4 - ((new Date(jan4).getUTCDay() + 6) % 7) * 86400000;
+  return Math.round((monday1 + (n - 1) * 7 * 86400000) / (7 * 86400000));
 };
 
 /** Gallery pair (S20): the earliest sample and the first one at least `apart` weeks later (else the latest). */

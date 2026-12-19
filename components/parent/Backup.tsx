@@ -20,8 +20,14 @@ export default function Backup({ onCleared }: { onCleared: () => void }) {
   const doExport = () =>
     act(async () => {
       const t = now();
-      await change((s) => ({ state: { ...s, lastBackupAt: t } }));
-      const data = await exportAll(t);
+      let data: BackupFile;
+      try {
+        data = await exportAll(t);
+      } catch {
+        setMsg("הייצוא נכשל. נסו שוב.");
+        return;
+      }
+      data.state = { ...data.state, lastBackupAt: t };
       const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -30,6 +36,8 @@ export default function Backup({ onCleared }: { onCleared: () => void }) {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+      // Only after the file was handed to the browser: a failed export never hides the reminder.
+      await change((s) => ({ state: { ...s, lastBackupAt: t } }));
       setMsg("הגיבוי ירד לתיקיית ההורדות");
     });
 

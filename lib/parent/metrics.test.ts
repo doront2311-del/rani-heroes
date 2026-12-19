@@ -82,5 +82,8 @@ describe("parent metrics (hand-checked)", () => {
     expect(pairSamples([w("2026-W52"), w("2026-W50"), w("2027-W01"), w("2027-W02")], 3)).toEqual([w("2026-W50"), w("2027-W01")]);
     expect(pairSamples([w("2026-W50"), w("2026-W51")], 3)).toEqual([w("2026-W50"), w("2026-W51")]);
     expect(pairSamples([w("2026-W50")], 3)).toEqual([w("2026-W50"), undefined]);
+    // 2027 has 52 weeks: W52 → 2028-W01 is one week, not two.
+    expect(pairSamples([w("2027-W51"), w("2028-W01"), w("2028-W02")], 3)).toEqual([w("2027-W51"), w("2028-W02")]);
+    expect(pairSamples([w("2027-W51"), w("2028-W01"), w("2028-W03")], 2)).toEqual([w("2027-W51"), w("2028-W01")]);
   });
 });
