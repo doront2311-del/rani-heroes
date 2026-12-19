@@ -170,16 +170,31 @@ export async function exportAll(now: number): Promise<Backup> {
 }
 
 /** Replace everything with a backup (the parent confirmed first). */
-export async function importAll(b: Backup): Promise<void> {
-  if (b?.app !== "rani-heroes") throw new Error("not a rani-heroes backup");
+export function isBackup(b: unknown): b is Backup {
+  const x = b as Partial<Backup> | null;
+  const rows = (v: unknown) => Array.isArray(v) && v.every((r) => typeof r === "object" && r !== null && typeof (r as { id?: unknown }).id === "string");
+  return (
+    !!x && x.app === "rani-heroes" && typeof x.state === "object" && x.state !== null &&
+    rows(x.progress) && rows(x.results) && rows(x.events) && (x.samples === undefined || rows(x.samples))
+  );
+}
+
+/** Replace everything with a backup (the parent confirmed first). A bad file changes nothing. */
+export async function importAll(b: unknown): Promise<void> {
+  if (!isBackup(b)) throw new Error("not a valid rani-heroes backup");
   const db = await openDb();
   const tx = db.transaction(STORES, "readwrite");
-  for (const s of STORES) tx.objectStore(s).clear();
-  tx.objectStore("kv").put(migrate(b.state), "state");
-  b.progress.forEach((p) => tx.objectStore("progress").put(p));
-  b.results.forEach((r) => tx.objectStore("results").put(r));
-  b.events.forEach((e) => tx.objectStore("events").put(e));
-  (b.samples ?? []).forEach((s) => tx.objectStore("samples").put(s));
+  try {
+    for (const s of STORES) tx.objectStore(s).clear();
+    tx.objectStore("kv").put(migrate(b.state), "state");
+    b.progress.forEach((p) => tx.objectStore("progress").put(p));
+    b.results.forEach((r) => tx.objectStore("results").put(r));
+    b.events.forEach((e) => tx.objectStore("events").put(e));
+    (b.samples ?? []).forEach((s) => tx.objectStore("samples").put(s));
+  } catch (err) {
+    tx.abort();
+    throw err;
+  }
   await done(tx);
 }
 

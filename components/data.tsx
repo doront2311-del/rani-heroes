@@ -72,19 +72,26 @@ export function GameDataProvider({ children }: { children: ReactNode }) {
     setSfxMuted(state.settings.muted);
   }, [state.settings.muted]);
 
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+
   const change = useCallback<GameData["change"]>(async (fn) => {
     try {
       const next = await updateState(fn);
+      stateRef.current = next;
       setState(next);
       return next;
     } catch {
-      // Not saved (storage unavailable): apply in memory so play goes on.
-      let out: SavedState | null = null;
-      setState((s) => (out = fn(s)?.state ?? s));
+      // Not saved (storage unavailable): apply once in memory so play goes on.
+      const next = fn(stateRef.current)?.state ?? stateRef.current;
+      stateRef.current = next;
+      setState(next);
       setSaving(false);
-      return out ?? state;
+      return next;
     }
-  }, [state]);
+  }, []);
 
   const finishMission = useCallback(
     async (m: FinishedMission) => {
