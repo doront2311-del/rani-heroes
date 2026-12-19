@@ -12,6 +12,7 @@ export default function Dots({
   labels,
   dotVoice,
   assist,
+  showNext = false,
   locked,
   onWrong,
   onDone,
@@ -21,6 +22,8 @@ export default function Dots({
   labels: (string | null)[];
   dotVoice?: (i: number) => string | undefined;
   assist: Assist;
+  /** Always light the next dot (shapes without numbers). */
+  showNext?: boolean;
   locked: boolean;
   onWrong: () => void;
   onDone: () => void;
@@ -55,7 +58,7 @@ export default function Dots({
       {done && <polygon points={pts.map((p) => p.join(",")).join(" ")} fill={shape.color} opacity="0.85" className="anim-pop" />}
       <polyline points={poly} fill="none" stroke="#f8fafc" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
       {pts.map((p, i) => {
-        const glow = assist !== "none" && i === next;
+        const glow = (showNext || assist !== "none") && i === next;
         return (
           <g
             key={i}

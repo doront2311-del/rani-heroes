@@ -8,6 +8,7 @@ describe("mission rules", () => {
   it("accuracy counts first-try answers only", () => {
     expect(accuracy([])).toBe(0);
     expect(accuracy([{ firstTry: true, wrong: 0 }, { firstTry: false, wrong: 2 }])).toBe(0.5);
+    expect(accuracy([{ firstTry: true, wrong: 0, score: 0.6 }])).toBe(0.6);
   });
   it("stars: never zero for a finished mission", () => {
     expect(starsFor(0)).toBe(1);

@@ -32,6 +32,8 @@ export interface SavedState {
   /** Golden missions: the day they were picked and which worlds are done. */
   golden: { day: string; items: Record<string, string>; done: string[] };
   stickers: string[];
+  /** Highest speed track finished (tracks open one after another). */
+  trackCleared: number;
   lastWriteDay?: string;
   lastBackupAt?: number;
   /** Recent finished mission ids, so a mission is never credited twice. */
@@ -58,6 +60,7 @@ export function defaultState(): SavedState {
     gameLevels: {},
     golden: { day: "", items: {}, done: [] },
     stickers: [],
+    trackCleared: 0,
     creditedMissions: [],
   };
 }
@@ -82,6 +85,7 @@ export function migrate(raw: unknown): SavedState {
     gameLevels: isObj(s.gameLevels) ? (s.gameLevels as SavedState["gameLevels"]) : {},
     golden: isObj(s.golden) ? { ...base.golden, ...(s.golden as object) } : base.golden,
     stickers: Array.isArray(s.stickers) ? s.stickers : [],
+    trackCleared: typeof s.trackCleared === "number" ? s.trackCleared : 0,
     creditedMissions: Array.isArray(s.creditedMissions) ? s.creditedMissions : [],
   };
   if (!out.heroes[out.activeHero]) out.activeHero = FREE_HERO;

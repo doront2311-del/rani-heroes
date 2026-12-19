@@ -76,6 +76,10 @@ export function applyMission(
     heroes: { ...state.heroes, [hero]: { ...state.heroes[hero], stars: (state.heroes[hero]?.stars ?? 0) + m.stars } },
     gameLevels: { ...state.gameLevels, [levelKey]: nextLevel(state.gameLevels[levelKey] ?? START_LEVEL, m.accuracy, lcfg) },
     lastWriteDay: wrote ? m.day : state.lastWriteDay,
+    trackCleared:
+      m.world === "track" && (m.game === "track" || m.game === "maze")
+        ? Math.max(state.trackCleared, Number(m.outcomes[0]?.item) || 0)
+        : state.trackCleared,
     creditedMissions: [...state.creditedMissions, m.missionId].slice(-KEEP_CREDITED),
   };
   return { state: next, progress: Object.values(touched), results, changes, credited: true };

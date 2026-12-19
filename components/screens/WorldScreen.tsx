@@ -13,6 +13,7 @@ export function todayVoice(world: World, item: string): string[] {
   if (world === "letters") return ["today", V.letterName(item)];
   if (world === "numbers") return ["today", V.numSay(Number(item))];
   if (world === "english") return ["today", V.enCat(item)];
+  if (world === "track") return [V.place("track")];
   return ["today"];
 }
 

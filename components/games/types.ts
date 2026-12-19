@@ -9,7 +9,7 @@ export interface ItemViewProps<T> {
   item: T;
   assist: Assist;
   /** Report an answer. Wrong answers never take anything away. `note` = a voice key said first (e.g. a gentle hint). */
-  onAnswer: (correct: boolean, note?: string) => void;
+  onAnswer: (correct: boolean, note?: string, score?: number) => void;
   /** True between a correct answer and the next item. */
   locked: boolean;
   heroId: string;
@@ -27,6 +27,8 @@ export interface GameModule<T = unknown> {
   itemId: (item: T) => string;
   /** What an item practices, for lib/learning. Default: recognition of itemId. */
   skill?: (item: T, level: number) => { skill: "recog" | "write" | "none"; unaided?: boolean };
+  /** Star thresholds when items carry a score (default GAME.stars.byAccuracy). */
+  starThresholds?: readonly [number, number, number];
   /** Offered only when this holds (e.g. addition after counting is solid). */
   available?: (s: SavedState) => boolean;
   /** Fixed number of items (else GAME.mission.items range). */

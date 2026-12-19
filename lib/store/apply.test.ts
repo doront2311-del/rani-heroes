@@ -43,7 +43,9 @@ describe("applyMission", () => {
     expect(out.state.lastWriteDay).toBe("2026-12-01");
   });
 
-  it("track world updates no item progress", () => {
-    expect(applyMission(defaultState(), {}, mission({ world: "track" }), ids).progress).toEqual([]);
+  it("track world updates no item progress but opens the next track", () => {
+    const out = applyMission(defaultState(), {}, mission({ world: "track", game: "track", outcomes: [{ firstTry: true, wrong: 0, item: "3", skill: "none", score: 0.8 }] }), ids);
+    expect(out.progress).toEqual([]);
+    expect(out.state.trackCleared).toBe(3);
   });
 });

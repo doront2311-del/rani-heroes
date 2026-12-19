@@ -6,6 +6,7 @@ import { addition, catchNumber, diceRace, dotsNumbers } from "./NumberGames";
 import { boardEnglish, catchEnglish, memoryEnglish, whereEnglish } from "./EnglishGames";
 import { picQuiz } from "./PicQuiz";
 import { traceLetter, traceNumber } from "./Trace";
+import { dotsShapes, mazeGame, trackGame } from "./TrackGames";
 import type { GameModule, World } from "./types";
 
 export type { GameModule, World } from "./types";
@@ -18,7 +19,7 @@ export const GAMES_BY_WORLD: Record<World, AnyGame[]> = {
   letters: [traceLetter, catchLetter, picQuiz, puzzleLetter, boardLetter, dragLetter, memoryLetter],
   numbers: [traceNumber, count, catchNumber, addition, dotsNumbers, diceRace],
   english: [boardEnglish, whereEnglish, catchEnglish, memoryEnglish],
-  track: [],
+  track: [trackGame, mazeGame, dotsShapes],
 };
 
 export const GAME_ICONS: Record<GameId, string> = {

@@ -83,7 +83,7 @@ export default function MissionFrame({
     setMoodKey((k) => k + 1);
   };
 
-  const answer = (correct: boolean, note?: string) => {
+  const answer = (correct: boolean, note?: string, score?: number) => {
     if (busy.current || locked || result) return;
     const attempt = wrong + 1;
     track("item_answered", {
@@ -105,7 +105,7 @@ export default function MissionFrame({
     }
     busy.current = true;
     const sk = game.skill?.(item, level) ?? { skill: "recog" as const };
-    outcomes.current.push({ firstTry: wrong === 0, wrong, item: game.itemId(item), skill: sk.skill, unaided: !!sk.unaided });
+    outcomes.current.push({ firstTry: wrong === 0, wrong, item: game.itemId(item), skill: sk.skill, unaided: !!sk.unaided, score });
     setLocked(true);
     cheer("cheer");
     playSfx("correct");
@@ -131,7 +131,7 @@ export default function MissionFrame({
 
   const finish = () => {
     const acc = accuracy(outcomes.current);
-    const stars = starsFor(acc);
+    const stars = starsFor(acc, game.starThresholds);
     const coins = coinsFor(stars, golden);
     const r: MissionResult = { missionId, accuracy: acc, stars, coins, outcomes: outcomes.current };
     track("mission_finished", {

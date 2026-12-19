@@ -22,16 +22,18 @@ export interface ItemOutcome {
   skill?: "recog" | "write" | "none";
   /** Writing on a blank board at level 3. */
   unaided?: boolean;
+  /** 0..1 quality for items graded by score (speed track) instead of first-try. */
+  score?: number;
 }
 
-/** Share of items answered right on the first attempt (0..1). */
+/** Share of items answered right on the first attempt (0..1); scored items count their score. */
 export function accuracy(outcomes: ItemOutcome[]): number {
   if (outcomes.length === 0) return 0;
-  return outcomes.filter((o) => o.firstTry).length / outcomes.length;
+  return outcomes.reduce((a, o) => a + (o.score ?? (o.firstTry ? 1 : 0)), 0) / outcomes.length;
 }
 
 /** 1..3 stars from accuracy, per GAME.stars.byAccuracy. A finished mission always earns at least 1. */
-export function starsFor(acc: number, cfg = GAME.stars.byAccuracy): 1 | 2 | 3 {
+export function starsFor(acc: number, cfg: readonly [number, number, number] = GAME.stars.byAccuracy): 1 | 2 | 3 {
   if (acc >= cfg[2]) return 3;
   if (acc >= cfg[1]) return 2;
   return 1;

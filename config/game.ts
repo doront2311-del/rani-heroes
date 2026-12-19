@@ -28,7 +28,14 @@ export const GAME = {
   world: { iconsPerVisit: 4 },
   letters: { writeReps: 4, unlockAt: "practicing" as const, distractors: 3 },
   math: { maxSum: 10, choices: 3, unlockDigitsAtAccuracy: 0.8 },
-  track: { starThresholds: [0.6, 0.75, 0.9] as [number, number, number], widthFrom: 18, widthTo: 8 },
+  track: {
+    starThresholds: [0.6, 0.75, 0.9] as [number, number, number],
+    widthFrom: 18,
+    widthTo: 8,
+    /** Hero speed along the track (box units per ms) and how much slower it runs while the pen is outside. */
+    heroSpeed: 0.09,
+    slowFactor: 0.35,
+  },
   mastery: { daysRequired: 2 },
   difficulty: {
     upAfter: 2,

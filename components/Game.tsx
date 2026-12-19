@@ -14,6 +14,7 @@ import { now } from "@/lib/time";
 import { GameDataProvider, useGameData } from "./data";
 import { GAME } from "@/config/game";
 import { gamesForVisit, type AnyGame, type World } from "./games";
+import { nextTrack } from "./games/TrackGames";
 import MissionFrame from "./mission/MissionFrame";
 import City from "./screens/City";
 import Intro from "./screens/Intro";
@@ -69,9 +70,9 @@ function GameScreens() {
       const item =
         world === "english"
           ? pickCategory(EN_CATEGORIES.map((c) => ({ id: c.id, words: c.words.map((w) => w.id) })), world, progress, today)
-          : order.length
-            ? pickToday(order, world, progress, today)
-            : "";
+          : world === "track"
+            ? nextTrack(state.trackCleared)
+            : pickToday(order, world, progress, today);
       const all = typeof location !== "undefined" && new URLSearchParams(location.search).has("allgames");
       setScreen({ name: "world", world, item, games: gamesForVisit(world, state, rand, GAME.world.iconsPerVisit, all) });
     } else setScreen({ name: "place", place: p as "shop" | "album" });
