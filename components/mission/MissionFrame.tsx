@@ -40,7 +40,7 @@ export default function MissionFrame({
   onAbandon: () => void;
 }) {
   const missionId = useMemo(() => newId(), []);
-  const items = useMemo(() => game.build(todayItem, level, missionLength(rand()), rand), [game, todayItem, level, rand]);
+  const items = useMemo(() => game.build(todayItem, level, game.length?.(level) ?? missionLength(rand()), rand), [game, todayItem, level, rand]);
   const [index, setIndex] = useState(0);
   const [wrong, setWrong] = useState(0);
   const [locked, setLocked] = useState(false);

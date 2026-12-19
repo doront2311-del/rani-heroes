@@ -1,6 +1,7 @@
 import type { GameId } from "@/config/voice";
 import { count } from "./Count";
 import { picQuiz } from "./PicQuiz";
+import { traceLetter, traceNumber } from "./Trace";
 import type { GameModule, World } from "./types";
 
 export type { GameModule, World } from "./types";
@@ -10,8 +11,8 @@ export type AnyGame = GameModule<any>;
 
 /** Games available in each world, in icon order. Grows phase by phase. */
 export const GAMES_BY_WORLD: Record<World, AnyGame[]> = {
-  letters: [picQuiz],
-  numbers: [count],
+  letters: [traceLetter, picQuiz],
+  numbers: [traceNumber, count],
   english: [],
   track: [],
 };

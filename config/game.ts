@@ -10,6 +10,12 @@ export const GAME = {
     mirrorMargin: 0.1,
     /** Max share of the drawing allowed far outside the path before it counts as scribbling. */
     maxStray: [0.35, 0.3, 0.25] as [number, number, number],
+    /** Check the drawing this long after the pen lifts. */
+    settleMs: 1000,
+    /** Ink width in box units (100x100). */
+    inkWidth: 7,
+    /** Guide per round: dots → see-through → blank (the last round is always free writing). */
+    stagePlan: ["dots", "ghost", "ghost", "blank"] as ("dots" | "ghost" | "blank")[],
   },
   input: { allowFingerInWriting: false },
   letters: { writeReps: 4, unlockAt: "practicing" as const, distractors: 3 },

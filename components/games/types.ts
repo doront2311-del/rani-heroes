@@ -23,5 +23,7 @@ export interface GameModule<T = unknown> {
   /** Voice key after a correct answer (teaches; praise is mixed in by the frame). */
   correctVoice?: (item: T) => string | undefined;
   itemId: (item: T) => string;
+  /** Fixed number of items (else GAME.mission.items range). */
+  length?: (level: number) => number;
   View: FC<ItemViewProps<T>>;
 }

@@ -30,3 +30,37 @@ export async function playMission(page: Page) {
   }
   await expect(page.getByTestId("reward")).toBeVisible({ timeout: 15_000 });
 }
+
+type Pt = readonly [number, number];
+
+/** Draw strokes (100x100 box units) on the trace canvas with synthetic pointer events of a given type. */
+export async function drawOnBoard(page: Page, strokes: readonly (readonly Pt[])[], pointerType: "pen" | "touch" = "pen") {
+  await page.getByTestId("trace-canvas").evaluate(
+    (el, { strokes, pointerType }) => {
+      const r = el.getBoundingClientRect();
+      const at = (p: Pt) => ({ clientX: r.left + (p[0] / 100) * r.width, clientY: r.top + (p[1] / 100) * r.height });
+      const fire = (type: string, p: Pt) =>
+        el.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 7, pointerType, isPrimary: true, ...at(p) }));
+      for (const s of strokes) {
+        fire("pointerdown", s[0]);
+        for (let i = 1; i < s.length; i++) {
+          const [a, b] = [s[i - 1], s[i]];
+          for (let t = 1; t <= 10; t++) fire("pointermove", [a[0] + ((b[0] - a[0]) * t) / 10, a[1] + ((b[1] - a[1]) * t) / 10]);
+        }
+        fire("pointerup", s[s.length - 1]);
+      }
+    },
+    { strokes, pointerType },
+  );
+}
+
+/** Sum of ink alpha on the canvas (0 = nothing drawn). */
+export async function inkAmount(page: Page): Promise<number> {
+  return page.getByTestId("trace-canvas").evaluate((el) => {
+    const c = el as HTMLCanvasElement;
+    const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+    let sum = 0;
+    for (let i = 3; i < d.length; i += 4) sum += d[i];
+    return sum;
+  });
+}
