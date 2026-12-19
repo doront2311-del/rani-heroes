@@ -27,3 +27,9 @@ describe("voice files", () => {
     expect(missingKeys(needed, m, (f) => f !== "b.mp3")).toEqual(["b"]);
   });
 });
+
+describe("voice file naming", () => {
+  it("every manifest file is <key>.mp3 (the player relies on it)", () => {
+    for (const [k, v] of Object.entries(manifest)) expect(v.file).toBe(`${k}.mp3`);
+  });
+});
