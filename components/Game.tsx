@@ -11,7 +11,8 @@ import { dayOf, pickToday, recommendWriting } from "@/lib/learning";
 import { seeded } from "@/lib/mission";
 import { now } from "@/lib/time";
 import { GameDataProvider, useGameData } from "./data";
-import type { AnyGame, World } from "./games";
+import { GAME } from "@/config/game";
+import { gamesForVisit, type AnyGame, type World } from "./games";
 import MissionFrame from "./mission/MissionFrame";
 import City from "./screens/City";
 import Intro from "./screens/Intro";
@@ -23,8 +24,8 @@ type Screen =
   | { name: "start" }
   | { name: "intro" }
   | { name: "city" }
-  | { name: "world"; world: World; item: string }
-  | { name: "mission"; world: World; item: string; game: AnyGame }
+  | { name: "world"; world: World; item: string; games: AnyGame[] }
+  | { name: "mission"; world: World; item: string; game: AnyGame; games: AnyGame[] }
   | { name: "place"; place: "shop" | "album" };
 
 const WORLDS: readonly string[] = ["letters", "numbers", "english", "track"];
@@ -64,7 +65,8 @@ function GameScreens() {
       track("world_entered", { world });
       const order = ORDERS[world];
       const item = order.length ? pickToday(order, world, progress, dayOf(now())) : "";
-      setScreen({ name: "world", world, item });
+      const all = typeof location !== "undefined" && new URLSearchParams(location.search).has("allgames");
+      setScreen({ name: "world", world, item, games: gamesForVisit(world, rand, GAME.world.iconsPerVisit, all) });
     } else setScreen({ name: "place", place: p as "shop" | "album" });
   };
 
@@ -83,11 +85,12 @@ function GameScreens() {
       {screen.name === "world" && (
         <WorldScreen
           world={screen.world}
+          games={screen.games}
           todayItem={screen.item}
           heroId={heroId}
           recommended={recommendWriting(state.lastWriteDay, dayOf(now())) ? "trace" : undefined}
           onHome={toCity}
-          onPlay={(game) => setScreen({ name: "mission", world: screen.world, item: screen.item, game })}
+          onPlay={(game) => setScreen({ ...screen, name: "mission", game })}
         />
       )}
       {screen.name === "mission" && (
@@ -112,7 +115,7 @@ function GameScreens() {
               ts,
               day: dayOf(ts),
             });
-            setScreen({ name: "world", world: screen.world, item: screen.item });
+            setScreen({ name: "world", world: screen.world, item: screen.item, games: screen.games });
           }}
           onAbandon={() => {
             getVoice().stop();

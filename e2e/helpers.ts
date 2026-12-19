@@ -8,7 +8,7 @@ export async function enter(target: Locator) {
 }
 
 export async function openCity(page: Page) {
-  await page.goto("/?nosw");
+  await page.goto("/?nosw&allgames");
   await page.getByTestId("start").click();
   const intro = page.getByTestId("intro");
   await intro.click(); // skip hello
@@ -24,8 +24,13 @@ export async function playMission(page: Page) {
   for (let i = 0; i < total; i++) {
     const choices = page.getByTestId("choice");
     await expect(choices.first()).toBeEnabled();
-    if (i === 0) await page.locator('[data-testid="choice"][data-correct="false"]').first().click();
-    await page.locator('[data-testid="choice"][data-correct="true"]').dblclick(); // double tap counts once
+    // dispatchEvent: catch runners may be off screen mid-run
+    if (i === 0) await page.locator('[data-testid="choice"][data-correct="false"]').first().dispatchEvent("click");
+    const right = page.locator('[data-testid="choice"][data-correct="true"]');
+    await right.evaluate((el) => {
+      (el as HTMLElement).click();
+      (el as HTMLElement).click(); // double tap counts once
+    });
     if (i + 1 < total) await expect(progress.nth(i + 1)).toHaveClass(/bg-sky-300/, { timeout: 15_000 });
   }
   await expect(page.getByTestId("reward")).toBeVisible({ timeout: 15_000 });
@@ -63,4 +68,43 @@ export async function inkAmount(page: Page): Promise<number> {
     for (let i = 3; i < d.length; i += 4) sum += d[i];
     return sum;
   });
+}
+
+/** Drag an element's center to another element's center with the mouse (pointer events). */
+export async function dragTo(page: Page, from: Locator, to: Locator) {
+  const a = (await from.boundingBox())!;
+  const b = (await to.boundingBox())!;
+  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
+  await page.mouse.up();
+}
+
+/** Put every puzzle piece back in place by dragging it by minus its offset. */
+export async function solvePuzzle(page: Page) {
+  const pieces = page.getByTestId("piece");
+  const n = await pieces.count();
+  for (let i = 0; i < n; i++) {
+    const p = pieces.nth(i);
+    if ((await p.getAttribute("data-placed")) === "true") continue;
+    const dx = Number(await p.getAttribute("data-dx"));
+    const dy = Number(await p.getAttribute("data-dy"));
+    const scale = await page.getByTestId("puzzle").evaluate((el) => (el as SVGSVGElement).getScreenCTM()!.a);
+    const box = (await p.locator("path").nth(1).boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x - dx * scale, y - dy * scale, { steps: 8 });
+    await page.mouse.up();
+    await expect(p).toHaveAttribute("data-placed", "true");
+  }
+}
+
+/** Open the letters world and start a game by its id. */
+export async function startLetterGame(page: Page, game: string) {
+  await openCity(page);
+  await enter(page.getByTestId("place-letters"));
+  await enter(page.getByTestId(`game-${game}`));
+  await expect(page.getByTestId("mission")).toHaveAttribute("data-game", game);
 }

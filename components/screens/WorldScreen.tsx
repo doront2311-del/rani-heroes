@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { V } from "@/config/voice";
 import { getVoice } from "@/lib/audio";
-import { GAME_ICONS, GAMES_BY_WORLD, type AnyGame, type World } from "../games";
+import { GAME_ICONS, type AnyGame, type World } from "../games";
 import Hero from "../Hero";
 import HomeButton from "../ui/HomeButton";
 import TapIcon from "../ui/TapIcon";
@@ -16,6 +16,7 @@ export function todayVoice(world: World, item: string): string[] {
 
 export default function WorldScreen({
   world,
+  games,
   todayItem,
   heroId,
   recommended,
@@ -23,13 +24,14 @@ export default function WorldScreen({
   onHome,
 }: {
   world: World;
+  /** Games offered this visit. */
+  games: AnyGame[];
   todayItem: string;
   heroId: string;
   recommended?: string;
   onPlay: (g: AnyGame) => void;
   onHome: () => void;
 }) {
-  const games = GAMES_BY_WORLD[world];
   useEffect(() => {
     getVoice().say([...todayVoice(world, todayItem), "pick_game"]);
   }, [world, todayItem]);

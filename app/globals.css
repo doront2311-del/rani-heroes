@@ -79,3 +79,9 @@ body {
 .anim-glow { animation: glow 1.6s ease-in-out infinite }
 .anim-pop { animation: pop 0.35s ease-out both }
 .reduce-motion * { animation: none !important; transition: none !important }
+
+/* runners enter from the right (RTL reading start) and leave on the left */
+@keyframes cross {
+  from { right: -8rem }
+  to { right: calc(100% + 1rem) }
+}
