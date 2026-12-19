@@ -21,6 +21,7 @@ describe("canDraw", () => {
     expect(canDraw("pen", false)).toBe(true);
     expect(canDraw("touch", false)).toBe(false);
     expect(canDraw("touch", true)).toBe(true);
+    expect(canDraw("mouse", false)).toBe(false);
   });
 });
 

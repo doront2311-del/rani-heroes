@@ -53,7 +53,7 @@ export default function TraceBoard({
   level: TraceLevel;
   assist: Assist;
   locked: boolean;
-  onAnswer: (correct: boolean) => void;
+  onAnswer: (correct: boolean, note?: string) => void;
 }) {
   const { allowFingerInWriting } = useSettings();
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -122,9 +122,8 @@ export default function TraceBoard({
       clear();
       return;
     }
-    if (res.result === "ok" && res.hint === "direction") getVoice().say("follow_arrow", { interrupt: false });
     if (res.result !== "ok") setAttemptKey((k) => k + 1);
-    onAnswer(res.result === "ok");
+    onAnswer(res.result === "ok", res.result === "ok" && res.hint === "direction" ? "follow_arrow" : undefined);
   }
 
   const down = (e: React.PointerEvent<HTMLCanvasElement>) => {

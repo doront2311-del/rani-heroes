@@ -9,9 +9,9 @@ export function stageFor(i: number, n: number, plan: readonly Stage[]): Stage {
   return plan[Math.max(0, idx)];
 }
 
-/** Only a pen draws (palm and fingers leave no mark) unless the parent allowed fingers. Mouse is for desktop dev. */
+/** Only a pen draws (palm and fingers leave no mark) unless the parent allowed fingers. */
 export function canDraw(pointerType: string, allowFinger: boolean): boolean {
-  if (pointerType === "pen" || pointerType === "mouse") return true;
+  if (pointerType === "pen") return true;
   return pointerType === "touch" && allowFinger;
 }
 

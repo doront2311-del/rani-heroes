@@ -81,7 +81,7 @@ export default function MissionFrame({
     setMoodKey((k) => k + 1);
   };
 
-  const answer = (correct: boolean) => {
+  const answer = (correct: boolean, note?: string) => {
     if (busy.current || locked || result) return;
     const attempt = wrong + 1;
     track("item_answered", {
@@ -107,7 +107,7 @@ export default function MissionFrame({
     cheer("cheer");
     playSfx("correct");
     // Praise only every GAME.mission.praiseEvery items so it doesn't repeat each time; the teaching line always plays.
-    const lines: string[] = [];
+    const lines: string[] = note ? [note] : [];
     const teach = game.correctVoice?.(item);
     if (teach) lines.push(teach);
     praiseTurn.current += 1;

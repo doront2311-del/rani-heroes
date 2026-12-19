@@ -7,8 +7,8 @@ export type World = "letters" | "numbers" | "english" | "track";
 export interface ItemViewProps<T> {
   item: T;
   assist: Assist;
-  /** Report an answer. Wrong answers never take anything away. */
-  onAnswer: (correct: boolean) => void;
+  /** Report an answer. Wrong answers never take anything away. `note` = a voice key said first (e.g. a gentle hint). */
+  onAnswer: (correct: boolean, note?: string) => void;
   /** True between a correct answer and the next item. */
   locked: boolean;
 }
