@@ -22,6 +22,8 @@ export const GAME = {
   catch: { crossSec: [7, 5.5, 4.5] as [number, number, number] },
   memory: { pairsByLevel: [2, 3, 4] as [number, number, number], flipBackMs: 1000 },
   puzzle: { rounds: 2, snapDist: 14 },
+  dice: { boardCells: 24, hopMs: 350 },
+  dots: { rounds: 1 },
   /** How many game icons a world offers per visit (writing is always one of them). */
   world: { iconsPerVisit: 4 },
   letters: { writeReps: 4, unlockAt: "practicing" as const, distractors: 3 },

@@ -36,7 +36,12 @@ export interface MasteryChange {
   to: ItemState;
 }
 
-export type LearningConfig = Pick<typeof GAME, "mastery" | "review" | "difficulty" | "learning">;
+export interface LearningConfig {
+  mastery: { daysRequired: number };
+  review: { intervalsDays: readonly number[] };
+  difficulty: { upAfter: number; downAfter: number; levels: number; goodAt: number; hardBelow: number };
+  learning: { weakBelow: number };
+}
 
 export const itemId = (world: string, item: string) => `${world}:${item}`;
 

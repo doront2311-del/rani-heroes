@@ -1,6 +1,8 @@
 import type { GameId } from "@/config/voice";
+import type { SavedState } from "@/lib/store/schema";
 import { count } from "./Count";
 import { boardLetter, catchLetter, dragLetter, memoryLetter, puzzleLetter } from "./LetterGames";
+import { addition, catchNumber, diceRace, dotsNumbers } from "./NumberGames";
 import { picQuiz } from "./PicQuiz";
 import { traceLetter, traceNumber } from "./Trace";
 import type { GameModule, World } from "./types";
@@ -13,7 +15,7 @@ export type AnyGame = GameModule<any>;
 /** Games available in each world, in icon order. Grows phase by phase. */
 export const GAMES_BY_WORLD: Record<World, AnyGame[]> = {
   letters: [traceLetter, catchLetter, picQuiz, puzzleLetter, boardLetter, dragLetter, memoryLetter],
-  numbers: [traceNumber, count],
+  numbers: [traceNumber, count, catchNumber, addition, dotsNumbers, diceRace],
   english: [],
   track: [],
 };
@@ -27,8 +29,8 @@ export const GAME_ICONS: Record<GameId, string> = {
  * Icons offered on one visit (SPEC 3.1: 3–4): writing first when the world has it, then a rotating pick.
  * `?allgames` in the URL shows every game (tests and the parent's preview).
  */
-export function gamesForVisit(world: World, rand: () => number, count: number, all = false): AnyGame[] {
-  const list = GAMES_BY_WORLD[world];
+export function gamesForVisit(world: World, state: SavedState, rand: () => number, count: number, all = false): AnyGame[] {
+  const list = all ? GAMES_BY_WORLD[world] : GAMES_BY_WORLD[world].filter((g) => g.available?.(state) ?? true);
   if (all || list.length <= count) return list;
   const [first, ...rest] = list;
   const others = [...rest];

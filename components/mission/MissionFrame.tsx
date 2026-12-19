@@ -168,7 +168,7 @@ export default function MissionFrame({
       </div>
       {golden && <span className="absolute top-4 right-6 text-5xl">🌟</span>}
       <div className="flex flex-1 items-center justify-center">
-        {!result && item && <game.View key={index} item={item} assist={assistFor(wrong)} locked={locked} onAnswer={answer} />}
+        {!result && item && <game.View key={index} item={item} assist={assistFor(wrong)} locked={locked} heroId={heroId} onAnswer={answer} />}
         {result && (
           <div className="anim-pop flex flex-col items-center gap-8" data-testid="reward">
             <div className="flex gap-4 text-8xl">

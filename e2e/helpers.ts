@@ -101,6 +101,14 @@ export async function solvePuzzle(page: Page) {
   }
 }
 
+/** Open a world and start a game by its id. */
+export async function startGame(page: Page, world: string, game: string) {
+  await openCity(page);
+  await enter(page.getByTestId(`place-${world}`));
+  await enter(page.getByTestId(`game-${game}`));
+  await expect(page.getByTestId("mission")).toHaveAttribute("data-game", game);
+}
+
 /** Open the letters world and start a game by its id. */
 export async function startLetterGame(page: Page, game: string) {
   await openCity(page);

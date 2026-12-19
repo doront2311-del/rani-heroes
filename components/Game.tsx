@@ -66,7 +66,7 @@ function GameScreens() {
       const order = ORDERS[world];
       const item = order.length ? pickToday(order, world, progress, dayOf(now())) : "";
       const all = typeof location !== "undefined" && new URLSearchParams(location.search).has("allgames");
-      setScreen({ name: "world", world, item, games: gamesForVisit(world, rand, GAME.world.iconsPerVisit, all) });
+      setScreen({ name: "world", world, item, games: gamesForVisit(world, state, rand, GAME.world.iconsPerVisit, all) });
     } else setScreen({ name: "place", place: p as "shop" | "album" });
   };
 

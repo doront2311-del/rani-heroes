@@ -1,8 +1,9 @@
 // Pure: what a finished mission changes in saved data. The caller writes the result in one transaction.
+import { GAME } from "@/config/game";
 import { coinsFor } from "@/lib/economy";
 import {
   applyPractice, itemId, newProgress, nextLevel, START_LEVEL,
-  type ItemKind, type ItemProgress, type MasteryChange,
+  type ItemKind, type ItemProgress, type LearningConfig, type MasteryChange,
 } from "@/lib/learning";
 import type { ItemOutcome } from "@/lib/mission";
 import type { ResultRecord } from "./db";
@@ -64,6 +65,8 @@ export function applyMission(
   }
 
   const levelKey = `${m.world}:${m.game}`;
+  // Addition moves from pictures to digits by its own accuracy bar (SPEC S4).
+  const lcfg: LearningConfig = m.game === "add" ? { ...GAME, difficulty: { ...GAME.difficulty, goodAt: GAME.math.unlockDigitsAtAccuracy } } : GAME;
   const coins = coinsFor(m.stars, m.golden);
   const hero = state.activeHero;
   const wrote = m.outcomes.some((o) => o.skill === "write");
@@ -71,7 +74,7 @@ export function applyMission(
     ...state,
     coins: state.coins + coins,
     heroes: { ...state.heroes, [hero]: { ...state.heroes[hero], stars: (state.heroes[hero]?.stars ?? 0) + m.stars } },
-    gameLevels: { ...state.gameLevels, [levelKey]: nextLevel(state.gameLevels[levelKey] ?? START_LEVEL, m.accuracy) },
+    gameLevels: { ...state.gameLevels, [levelKey]: nextLevel(state.gameLevels[levelKey] ?? START_LEVEL, m.accuracy, lcfg) },
     lastWriteDay: wrote ? m.day : state.lastWriteDay,
     creditedMissions: [...state.creditedMissions, m.missionId].slice(-KEEP_CREDITED),
   };
