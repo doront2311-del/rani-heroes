@@ -19,7 +19,7 @@ test("start → city → letters → mission → reward → home", async ({ page
   const coins = Number(await page.getByTestId("coins").getAttribute("data-coins"));
   expect(coins).toBeGreaterThanOrEqual(1);
 
-  await page.getByTestId("continue").click();
+  await page.getByTestId("continue").dblclick(); // double tap pays once
   await expect(page.getByTestId("world")).toBeVisible();
   await expect(page.getByTestId("game-root")).toHaveAttribute("data-coins", String(coins));
 

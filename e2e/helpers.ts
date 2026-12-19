@@ -25,7 +25,7 @@ export async function playMission(page: Page) {
     const choices = page.getByTestId("choice");
     await expect(choices.first()).toBeEnabled();
     if (i === 0) await page.locator('[data-testid="choice"][data-correct="false"]').first().click();
-    await page.locator('[data-testid="choice"][data-correct="true"]').click();
+    await page.locator('[data-testid="choice"][data-correct="true"]').dblclick(); // double tap counts once
     if (i + 1 < total) await expect(progress.nth(i + 1)).toHaveClass(/bg-sky-300/, { timeout: 15_000 });
   }
   await expect(page.getByTestId("reward")).toBeVisible({ timeout: 15_000 });

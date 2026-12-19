@@ -51,6 +51,16 @@ export default function MissionFrame({
   const startedAt = useRef(0);
   const itemStart = useRef(0);
   const praiseTurn = useRef(Math.floor(rand() * 6));
+  // Synchronous guards: state updates land a render later, so double taps need refs.
+  const busy = useRef(false);
+  const alive = useRef(true);
+  const paid = useRef(false);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
 
   const item = items[index];
 
@@ -72,7 +82,7 @@ export default function MissionFrame({
   };
 
   const answer = (correct: boolean) => {
-    if (locked || result) return;
+    if (busy.current || locked || result) return;
     const attempt = wrong + 1;
     track("item_answered", {
       mission_id: missionId,
@@ -91,6 +101,7 @@ export default function MissionFrame({
       else v.say("together");
       return;
     }
+    busy.current = true;
     outcomes.current.push({ firstTry: wrong === 0, wrong });
     setLocked(true);
     cheer("cheer");
@@ -104,7 +115,9 @@ export default function MissionFrame({
     const said = lines.length ? getVoice().say(lines) : Promise.resolve();
     const minWait = new Promise((r) => setTimeout(r, GAME.mission.nextItemDelayMs));
     void Promise.all([said, minWait]).then(() => {
+      if (!alive.current) return;
       if (index + 1 < items.length) {
+        busy.current = false;
         setIndex(index + 1);
         setWrong(0);
         setLocked(false);
@@ -131,6 +144,7 @@ export default function MissionFrame({
   };
 
   const abandon = () => {
+    alive.current = false;
     if (!result) track("mission_abandoned", { mission_id: missionId, items_done: outcomes.current.length });
     onAbandon();
   };
@@ -169,6 +183,8 @@ export default function MissionFrame({
               data-testid="continue"
               className="mt-4 flex h-28 w-28 items-center justify-center rounded-full bg-emerald-500 text-7xl"
               onClick={() => {
+                if (paid.current) return;
+                paid.current = true;
                 playSfx("coin");
                 onFinish(result);
               }}
