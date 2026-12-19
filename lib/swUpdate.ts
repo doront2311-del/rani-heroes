@@ -4,9 +4,12 @@
 let waiting: ServiceWorker | null = null;
 let allowed = false;
 let reloading = false;
+/** This page asked a waiting worker to take over: reload when it does. */
+let swapped = false;
 
 function swap() {
   if (!waiting || !allowed) return;
+  swapped = true;
   waiting.postMessage("SKIP_WAITING");
   waiting = null;
 }
@@ -27,10 +30,9 @@ export function watchRegistration(reg: ServiceWorkerRegistration): void {
   consider(reg.waiting);
   consider(reg.installing);
   reg.addEventListener("updatefound", () => consider(reg.installing));
-  // The first install also "changes" the controller (from none): no reload for that.
-  const hadController = !!navigator.serviceWorker.controller;
+  // Reload only for a swap this page asked for (the first install also "changes" the controller).
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (reloading || !hadController) return;
+    if (reloading || !swapped) return;
     reloading = true;
     location.reload();
   });
