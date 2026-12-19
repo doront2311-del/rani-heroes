@@ -190,3 +190,31 @@ export function nextLevel(g: GameLevel, accuracy: number, cfg: LearningConfig = 
 export function recommendWriting(lastWriteDay: string | undefined, today: string): boolean {
   return lastWriteDay !== today;
 }
+
+/**
+ * English: a category is the mission, words are the tracked items (S5).
+ * A category with a due review word first, then the one holding the weakest practicing word,
+ * then the first category that still has new words, else the first.
+ */
+export function pickCategory(
+  categories: readonly { id: string; words: readonly string[] }[],
+  world: string,
+  progress: Readonly<Record<string, ItemProgress>>,
+  today: string,
+  cfg: LearningConfig = GAME,
+): string {
+  const get = (w: string) => progress[itemId(world, w)];
+  const due = categories.find((c) => c.words.some((w) => get(w) && isReviewDue(get(w), today)));
+  if (due) return due.id;
+  let weakest: { id: string; acc: number } | null = null;
+  for (const c of categories)
+    for (const w of c.words) {
+      const p = get(w);
+      if (p?.state !== "practicing") continue;
+      const acc = accuracyOf(p);
+      if (acc < cfg.learning.weakBelow && (!weakest || acc < weakest.acc)) weakest = { id: c.id, acc };
+    }
+  if (weakest) return weakest.id;
+  const fresh = categories.find((c) => c.words.some((w) => !get(w) || get(w).state === "new"));
+  return (fresh ?? categories[0]).id;
+}

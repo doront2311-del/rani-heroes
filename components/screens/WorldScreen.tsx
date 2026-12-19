@@ -1,6 +1,7 @@
 "use client";
 // Inside a world (SPEC 3.3): today's item is shown and spoken, then Rani picks a game icon.
 import { useEffect } from "react";
+import { EN_CATEGORIES } from "@/config/english";
 import { V } from "@/config/voice";
 import { getVoice } from "@/lib/audio";
 import { GAME_ICONS, type AnyGame, type World } from "../games";
@@ -11,6 +12,7 @@ import TapIcon from "../ui/TapIcon";
 export function todayVoice(world: World, item: string): string[] {
   if (world === "letters") return ["today", V.letterName(item)];
   if (world === "numbers") return ["today", V.numSay(Number(item))];
+  if (world === "english") return ["today", V.enCat(item)];
   return ["today"];
 }
 
@@ -46,7 +48,7 @@ export default function WorldScreen({
         className="text-[11rem] leading-none font-bold"
         onClick={() => getVoice().say(todayVoice(world, todayItem).slice(1))}
       >
-        {world === "letters" || world === "numbers" ? todayItem : ""}
+        {world === "letters" || world === "numbers" ? todayItem : world === "english" ? (EN_CATEGORIES.find((c) => c.id === todayItem)?.pic ?? "") : ""}
       </button>
       <div className="grid grid-cols-2 gap-6">
         {games.map((g) => (

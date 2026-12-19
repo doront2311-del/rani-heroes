@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   START_LEVEL, addDays, applyPractice, isReviewDue, itemId, newProgress, nextLevel, nextNew,
-  pickToday, recommendWriting, unlocked, type ItemProgress, type Practice,
+  pickCategory, pickToday, recommendWriting, unlocked, type ItemProgress, type Practice,
 } from ".";
 
 const D1 = "2026-12-01";
@@ -147,5 +147,30 @@ describe("writing recommendation", () => {
   it("recommends writing until something was written today", () => {
     expect(recommendWriting(undefined, D1)).toBe(true);
     expect(recommendWriting(D1, D1)).toBe(false);
+  });
+});
+
+describe("English category of the day", () => {
+  const cats = [
+    { id: "animals", words: ["dog", "cat"] },
+    { id: "food", words: ["apple", "milk"] },
+  ];
+  const W = "english";
+  const P = (w: string, over: Partial<ItemProgress>): [string, ItemProgress] => [itemId(W, w), { ...newProgress(itemId(W, w), "en"), ...over }];
+
+  it("starts with the first category", () => {
+    expect(pickCategory(cats, W, {}, D1)).toBe("animals");
+  });
+  it("moves on when a category has no new words", () => {
+    const prog = Object.fromEntries([P("dog", { state: "known" }), P("cat", { state: "practicing", attempts: 2, firstTry: 2 })]);
+    expect(pickCategory(cats, W, prog, D1)).toBe("food");
+  });
+  it("a weak word brings its category back", () => {
+    const prog = Object.fromEntries([P("dog", { state: "practicing", attempts: 4, firstTry: 1 }), P("cat", { state: "known" })]);
+    expect(pickCategory(cats, W, prog, D1)).toBe("animals");
+  });
+  it("a due review comes first", () => {
+    const prog = Object.fromEntries([P("dog", { state: "practicing", attempts: 4, firstTry: 1 }), P("milk", { state: "known", nextReview: D1 })]);
+    expect(pickCategory(cats, W, prog, D2)).toBe("food");
   });
 });

@@ -7,7 +7,8 @@ import { NUMBER_ORDER } from "@/config/numbers";
 import type { Place } from "@/config/voice";
 import { getVoice } from "@/lib/audio";
 import { newId, track } from "@/lib/events";
-import { dayOf, pickToday, recommendWriting } from "@/lib/learning";
+import { EN_CATEGORIES } from "@/config/english";
+import { dayOf, pickCategory, pickToday, recommendWriting } from "@/lib/learning";
 import { seeded } from "@/lib/mission";
 import { now } from "@/lib/time";
 import { GameDataProvider, useGameData } from "./data";
@@ -63,8 +64,14 @@ function GameScreens() {
     if (WORLDS.includes(p)) {
       const world = p as World;
       track("world_entered", { world });
+      const today = dayOf(now());
       const order = ORDERS[world];
-      const item = order.length ? pickToday(order, world, progress, dayOf(now())) : "";
+      const item =
+        world === "english"
+          ? pickCategory(EN_CATEGORIES.map((c) => ({ id: c.id, words: c.words.map((w) => w.id) })), world, progress, today)
+          : order.length
+            ? pickToday(order, world, progress, today)
+            : "";
       const all = typeof location !== "undefined" && new URLSearchParams(location.search).has("allgames");
       setScreen({ name: "world", world, item, games: gamesForVisit(world, state, rand, GAME.world.iconsPerVisit, all) });
     } else setScreen({ name: "place", place: p as "shop" | "album" });

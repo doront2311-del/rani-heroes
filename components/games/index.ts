@@ -3,6 +3,7 @@ import type { SavedState } from "@/lib/store/schema";
 import { count } from "./Count";
 import { boardLetter, catchLetter, dragLetter, memoryLetter, puzzleLetter } from "./LetterGames";
 import { addition, catchNumber, diceRace, dotsNumbers } from "./NumberGames";
+import { boardEnglish, catchEnglish, memoryEnglish, whereEnglish } from "./EnglishGames";
 import { picQuiz } from "./PicQuiz";
 import { traceLetter, traceNumber } from "./Trace";
 import type { GameModule, World } from "./types";
@@ -16,7 +17,7 @@ export type AnyGame = GameModule<any>;
 export const GAMES_BY_WORLD: Record<World, AnyGame[]> = {
   letters: [traceLetter, catchLetter, picQuiz, puzzleLetter, boardLetter, dragLetter, memoryLetter],
   numbers: [traceNumber, count, catchNumber, addition, dotsNumbers, diceRace],
-  english: [],
+  english: [boardEnglish, whereEnglish, catchEnglish, memoryEnglish],
   track: [],
 };
 
