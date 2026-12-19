@@ -15,6 +15,7 @@ import { dayOf, pickCategory, pickToday, recommendWriting, unlocked, withOverrid
 import { seeded } from "@/lib/mission";
 import { isGolden, overSoftLimit, tick } from "@/lib/session";
 import type { SavedState } from "@/lib/store/schema";
+import { setUpdateAllowed } from "@/lib/swUpdate";
 import { now } from "@/lib/time";
 import Album from "./Album";
 import { GameDataProvider, useGameData } from "./data";
@@ -183,6 +184,9 @@ function GameScreens() {
     void data.ensureGolden(dayOf(now()), (w) => pickFor(w as World, progress, state, dayOf(now())), openWorlds);
     setScreen({ name: "intro" });
   };
+
+  // A waiting release may take over only on the start screen (never mid-session).
+  useEffect(() => setUpdateAllowed(screen.name === "start"), [screen.name]);
 
   const openWorlds = WORLDS.filter((w) => !state.parent.closedWorlds.includes(w));
   const [gateFor, setGateFor] = useState<"start" | "city" | null>(null);

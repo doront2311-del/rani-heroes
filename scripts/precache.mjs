@@ -23,10 +23,17 @@ const files = [];
 for (const p of walk(out).sort()) {
   const rel = relative(out, p).split(sep).join("/");
   if (skip.has(rel) || rel.endsWith(".txt") || rel.endsWith(".map")) continue;
+  // Error pages answer with a 404 status, which would make the whole install fail.
+  if (/^(404|_not-found)(\.html|\/)/.test(rel)) continue;
   hash.update(rel);
   hash.update(readFileSync(p));
   files.push("/" + rel.replace(/index\.html$/, "").replace(/\.html$/, ""));
 }
 const version = hash.digest("hex").slice(0, 12);
 writeFileSync(join(out, "precache.json"), JSON.stringify({ version, files }));
+// Stamp the version into the worker so the browser sees a new worker for each release.
+const sw = join(out, "sw.js");
+const src = readFileSync(sw, "utf8");
+if (!src.includes('const VERSION = "dev";')) throw new Error("sw.js: VERSION placeholder missing");
+writeFileSync(sw, src.replace('const VERSION = "dev";', `const VERSION = "${version}";`));
 console.log(`precache: ${files.length} files, version ${version}`);
