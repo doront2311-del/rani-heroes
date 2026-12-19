@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { applyMission, applySessionEnd, type FinishedMission } from "./apply";
 import { defaultState } from "./schema";
+import { newProgress } from "@/lib/learning";
 
 let n = 0;
 const ids = () => `r${++n}`;
@@ -65,8 +66,28 @@ describe("applyMission", () => {
   });
 
   it("track world updates no item progress but opens the next track", () => {
-    const out = applyMission(defaultState(), {}, mission({ world: "track", game: "track", outcomes: [{ firstTry: true, wrong: 0, item: "3", skill: "none", score: 0.8 }] }), ids);
+    const out = applyMission({ ...defaultState(), trackCleared: 2 }, {}, mission({ world: "track", game: "track", outcomes: [{ firstTry: true, wrong: 0, item: "3", skill: "none", score: 0.8 }] }), ids);
     expect(out.progress).toEqual([]);
     expect(out.state.trackCleared).toBe(3);
+  });
+
+  it("a track out of line (e.g. a maze ahead) never skips the order", () => {
+    const out = applyMission(defaultState(), {}, mission({ world: "track", game: "maze", outcomes: [{ firstTry: true, wrong: 0, item: "11", skill: "none", score: 0.9 }] }), ids);
+    expect(out.state.trackCleared).toBe(0);
+  });
+
+  it("a round about another, not-yet-introduced letter does not open it", () => {
+    const out = applyMission(defaultState(), {}, mission({ todayItem: "ו", game: "drag", outcomes: [
+      { firstTry: false, wrong: 1, item: "נ" },
+      { firstTry: true, wrong: 0, item: "ו" },
+    ] }), ids);
+    expect(out.progress.map((p) => p.id)).toEqual(["letters:ו"]);
+    expect(out.results).toHaveLength(2);
+  });
+
+  it("an already-introduced letter in a round is still practiced", () => {
+    const known = { "letters:ר": { ...newProgress("letters:ר", "letter"), state: "practicing" as const } };
+    const out = applyMission(defaultState(), known, mission({ todayItem: "ו", game: "drag", outcomes: [{ firstTry: true, wrong: 0, item: "ר" }] }), ids);
+    expect(out.progress.map((p) => p.id)).toEqual(["letters:ר"]);
   });
 });

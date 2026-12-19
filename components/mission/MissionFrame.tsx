@@ -32,6 +32,7 @@ export default function MissionFrame({
   heroId,
   rand,
   onFinish,
+  onContinue,
   onAbandon,
 }: {
   game: AnyGame;
@@ -40,7 +41,10 @@ export default function MissionFrame({
   golden: boolean;
   heroId: string;
   rand: () => number;
+  /** Called once when the last item is done: the mission is credited right away, whatever is tapped next. */
   onFinish: (r: MissionResult) => void;
+  /** The green button on the reward screen. */
+  onContinue: () => void;
   onAbandon: () => void;
 }) {
   const missionId = useMemo(() => newId(), []);
@@ -57,6 +61,7 @@ export default function MissionFrame({
   const praiseTurn = useRef(Math.floor(rand() * 6));
   // Synchronous guards: state updates land a render later, so double taps need refs.
   const busy = useRef(false);
+  const continued = useRef(false);
   const alive = useRef(true);
   const paid = useRef(false);
   useEffect(() => {
@@ -143,6 +148,10 @@ export default function MissionFrame({
       duration_s: Math.round((now() - startedAt.current) / 1000),
     });
     setResult(r);
+    if (!paid.current) {
+      paid.current = true;
+      onFinish(r);
+    }
     cheer("run");
     playSfx("win");
     getVoice().say(stars === 3 ? "task_done_star" : "task_done");
@@ -188,10 +197,10 @@ export default function MissionFrame({
               data-testid="continue"
               className="mt-4 flex h-28 w-28 items-center justify-center rounded-full bg-emerald-500 text-7xl"
               onClick={() => {
-                if (paid.current) return;
-                paid.current = true;
+                if (continued.current) return;
+                continued.current = true;
                 playSfx("coin");
-                onFinish(result);
+                onContinue();
               }}
             >
               ⬅️

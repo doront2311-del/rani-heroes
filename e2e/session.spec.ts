@@ -33,8 +33,12 @@ test("short session: golden mission, soft limit, summary, shop, buy", async ({ p
   await enter(page.getByTestId("shop-cape"));
   await expect(page.getByTestId("shop-balance")).toHaveAttribute("data-coins", String(9 + coins - 10));
 
-  // golden is done: the letters tower no longer glows; the album has the sticker
+  // the session is over: home goes back to the start screen, and a new session begins from there
   await page.getByTestId("home").click();
+  await page.getByTestId("start").click();
+  await intro.click();
+  await intro.click();
+  // golden is done: the letters tower no longer glows; the album has the sticker
   await expect(page.getByTestId("place-letters")).not.toHaveClass(/anim-glow/);
   await enter(page.getByTestId("place-album"));
   await expect(page.locator('[data-testid="sticker"][data-got="true"]')).toHaveCount(1);

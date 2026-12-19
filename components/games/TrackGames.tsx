@@ -32,6 +32,7 @@ const run = (id: "track" | "maze", pick: (today: number) => number, voice: strin
 });
 
 export const trackGame = run("track", (t) => t, "track_go");
+const firstMaze = TRACKS.find((x) => x.kind === "maze")!.id;
 /** The newest maze that is open (the first maze until one is reached). */
 export const mazeGame = run(
   "maze",
@@ -41,6 +42,8 @@ export const mazeGame = run(
   },
   "maze_go",
 );
+// Mazes appear only once the track order reaches the first maze.
+mazeGame.available = (s) => s.trackCleared + 1 >= firstMaze;
 
 export const dotsShapes: GameModule<{ shape: string }> = {
   id: "dots",

@@ -120,7 +120,7 @@ export default function TraceBoard({
       result: res.result,
     });
     // Writing gallery (S20): his own free writing, one sample per item per week.
-    if (shown === "blank" && res.result !== "mirrored") {
+    if (shown === "blank" && res.result === "ok") {
       const t = now();
       const week = weekOf(dayOf(t));
       const strokes = ink.current.map((st) => st.map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]));

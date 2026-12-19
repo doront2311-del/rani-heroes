@@ -91,19 +91,35 @@ export function GameDataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => setCustomWords(state.customWords), [state.customWords]);
 
+  /** Once a save fails, the rest of this visit plays from memory only (never mixing in stale saved data). */
+  const memoryOnly = useRef(false);
   const change = useCallback<GameData["change"]>(async (fn) => {
-    try {
-      const next = await updateState(fn);
-      stateRef.current = next;
-      setState(next);
-      return next;
-    } catch {
-      // Not saved (storage unavailable): apply once in memory so play goes on.
+    const inMemory = () => {
       const next = fn(stateRef.current)?.state ?? stateRef.current;
       stateRef.current = next;
       setState(next);
-      setSaving(false);
       return next;
+    };
+    if (memoryOnly.current) return inMemory();
+    let fnError: unknown = null;
+    try {
+      const next = await updateState((s) => {
+        try {
+          return fn(s);
+        } catch (e) {
+          fnError = e;
+          throw e;
+        }
+      });
+      stateRef.current = next;
+      setState(next);
+      return next;
+    } catch (err) {
+      // A bug inside fn is not a storage problem: don't run it again.
+      if (fnError) throw err;
+      memoryOnly.current = true;
+      setSaving(false);
+      return inMemory();
     }
   }, []);
 

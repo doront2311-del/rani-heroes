@@ -66,6 +66,6 @@ test("stars go to the active hero and a full bar levels up", async ({ page }) =>
   await enter(page.getByTestId("place-letters"));
   await enter(page.getByTestId("game-picquiz"));
   await playMission(page);
-  await page.getByTestId("continue").click();
+  // The mission is credited as the reward shows, so the level-up celebrates right there.
   await expect(page.getByTestId("level-up")).toHaveAttribute("data-level", "2");
 });

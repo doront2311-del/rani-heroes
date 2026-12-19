@@ -40,3 +40,14 @@ test("home inside a mission needs a long press", async ({ page }) => {
   await page.mouse.up();
   await expect(page.getByTestId("city")).toBeVisible();
 });
+
+test("Home on the reward screen still credits the mission", async ({ page }) => {
+  await openCity(page);
+  await enter(page.getByTestId("place-numbers"));
+  await enter(page.getByTestId("game-count"));
+  await playMission(page);
+  const earned = await page.getByTestId("coins").getAttribute("data-coins");
+  await page.getByTestId("home").click();
+  await expect(page.getByTestId("city")).toBeVisible();
+  await expect(page.getByTestId("game-root")).toHaveAttribute("data-coins", earned!);
+});

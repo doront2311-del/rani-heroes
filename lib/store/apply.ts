@@ -68,6 +68,9 @@ export function applyMission(
     for (const o of m.outcomes) {
       if (!o.item || o.skill === "none") continue;
       const id = itemId(m.world, o.item);
+      // Letters and numbers open in order (S10): a distractor or a random number in a round
+      // practices an item only if it was already introduced; it never opens a new one.
+      if ((m.world === "letters" || m.world === "numbers") && o.item !== m.todayItem && (progress[id]?.state ?? "new") === "new") continue;
       const prev = touched[id] ?? progress[id] ?? newProgress(id, kind);
       const out = applyPractice(prev, { date: m.day, skill: o.skill ?? "recog", firstTry: o.firstTry, unaided: o.unaided });
       touched[id] = out.progress;
@@ -92,7 +95,10 @@ export function applyMission(
     lastWriteDay: wrote ? m.day : state.lastWriteDay,
     trackCleared:
       m.world === "track" && (m.game === "track" || m.game === "maze")
-        ? Math.max(state.trackCleared, Number(m.outcomes[0]?.item) || 0)
+        ? // Tracks open one after another: only the next track (or maze) in line moves the mark.
+          Number(m.outcomes[0]?.item) === state.trackCleared + 1
+          ? state.trackCleared + 1
+          : state.trackCleared
         : state.trackCleared,
     stickers: [...state.stickers, ...newStickers],
     golden: goldenDone ? { ...state.golden, done: [...state.golden.done, m.world] } : state.golden,

@@ -113,6 +113,8 @@ function GameScreens() {
 
   // ---- session clock (S9): active time only; soft limit never stops a mission ----
   const session = useRef<SessionInfo | null>(null);
+  /** Set when the mission just credited ends the session: the next tap goes to the summary. */
+  const afterMission = useRef<Promise<void> | null>(null);
   const clock = useRef({ activeMs: 0, lastInputAt: 0 });
 
   const endSession = useCallback((reason: "soft_limit" | "idle" | "closed") => {
@@ -165,6 +167,11 @@ function GameScreens() {
   }, [endSession]);
 
   const toCity = useCallback(() => {
+    // After the session ended (summary → shop → home), the next play starts a new session.
+    if (!session.current) {
+      setScreen({ name: "start" });
+      return;
+    }
     setScreen({ name: "city" });
     // Once a session, when the bar is almost full: "a little more and the hero levels up!"
     const st = stateRef.current;
@@ -286,6 +293,7 @@ function GameScreens() {
           heroId={heroId}
           rand={rand}
           onFinish={(r) => {
+            // Credit now (reward screen just shown): a tap on Home or going idle never loses it.
             const ts = now();
             const golden = isGolden(state.golden, screen.world, screen.item);
             const saved = data
@@ -309,13 +317,14 @@ function GameScreens() {
                   getVoice().say("sticker", { interrupt: false });
                 }
               });
+            afterMission.current = null;
             const s = session.current;
             if (s) {
               s.missions += 1;
               s.coins += r.coins;
               if (s.announcedAt !== null && s.missions > s.announcedAt) {
-                // Wait for the save so the summary shows this mission's stickers.
-                void saved.then(finishSession);
+                // This was the last mission: the summary comes next (after the save, for its stickers).
+                afterMission.current = saved;
                 return;
               }
               if (s.last && s.announcedAt === null) {
@@ -324,11 +333,20 @@ function GameScreens() {
                 getVoice().say("last_mission", { interrupt: false });
               }
             }
-            setScreen({ name: "world", world: screen.world, item: screen.item, games: screen.games });
+          }}
+          onContinue={() => {
+            const end = afterMission.current;
+            afterMission.current = null;
+            if (end) void end.then(finishSession);
+            else setScreen({ name: "world", world: screen.world, item: screen.item, games: screen.games });
           }}
           onAbandon={() => {
             getVoice().stop();
-            toCity();
+            // Home on the reward screen of the last mission still ends the session with its summary.
+            const end = afterMission.current;
+            afterMission.current = null;
+            if (end) void end.then(finishSession);
+            else toCity();
           }}
         />
       )}
