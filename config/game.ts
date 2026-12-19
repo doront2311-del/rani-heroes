@@ -22,7 +22,17 @@ export const GAME = {
   math: { maxSum: 10, choices: 3, unlockDigitsAtAccuracy: 0.8 },
   track: { starThresholds: [0.6, 0.75, 0.9] as [number, number, number], widthFrom: 18, widthTo: 8 },
   mastery: { daysRequired: 2 },
-  difficulty: { upAfter: 2, downAfter: 2, levels: 3 },
+  difficulty: {
+    upAfter: 2,
+    downAfter: 2,
+    levels: 3,
+    /** A mission at or above this first-try accuracy counts as good (level up streak). */
+    goodAt: 0.75,
+    /** A mission below this first-try accuracy counts as hard (level down streak). */
+    hardBelow: 0.5,
+  },
+  /** An item still practicing with first-try accuracy below this is "weak" and comes back first. */
+  learning: { weakBelow: 0.75 },
   mission: { items: [4, 6] as [number, number], nextItemDelayMs: 900, praiseEvery: 2 },
   review: { intervalsDays: [2, 5, 10] },
   stars: { byAccuracy: [0.5, 0.75, 0.9] as [number, number, number], goldenBonus: 2, sessionBonus: 5 },

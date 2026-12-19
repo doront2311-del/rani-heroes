@@ -17,6 +17,11 @@ export interface ItemOutcome {
   firstTry: boolean;
   /** Number of wrong answers before the right one. */
   wrong: number;
+  /** Content item practiced (letter, number, word); empty for items that teach nothing tracked. */
+  item?: string;
+  skill?: "recog" | "write" | "none";
+  /** Writing on a blank board at level 3. */
+  unaided?: boolean;
 }
 
 /** Share of items answered right on the first attempt (0..1). */

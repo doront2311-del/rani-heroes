@@ -42,12 +42,20 @@ export function createBrowserBackend(): AudioBackend {
     speak(text, signal) {
       if (typeof speechSynthesis === "undefined") return Promise.resolve();
       return new Promise<void>((resolve) => {
+        // Some devices never fire onend (or have no Hebrew voice): never let the queue hang.
+        const guard = setTimeout(resolve, 1500 + text.length * 90);
         const u = new SpeechSynthesisUtterance(text);
         u.lang = "he-IL";
         const v = hebrewVoice();
         if (v) u.voice = v;
-        u.onend = () => resolve();
-        u.onerror = () => resolve();
+        u.onend = () => {
+          clearTimeout(guard);
+          resolve();
+        };
+        u.onerror = () => {
+          clearTimeout(guard);
+          resolve();
+        };
         signal.addEventListener(
           "abort",
           () => {

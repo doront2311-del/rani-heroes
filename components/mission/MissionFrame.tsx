@@ -15,6 +15,8 @@ import Hero, { type HeroMood } from "../Hero";
 import HomeButton from "../ui/HomeButton";
 
 export interface MissionResult {
+  missionId: string;
+  accuracy: number;
   stars: 1 | 2 | 3;
   coins: number;
   outcomes: ItemOutcome[];
@@ -102,7 +104,8 @@ export default function MissionFrame({
       return;
     }
     busy.current = true;
-    outcomes.current.push({ firstTry: wrong === 0, wrong });
+    const sk = game.skill?.(item, level) ?? { skill: "recog" as const };
+    outcomes.current.push({ firstTry: wrong === 0, wrong, item: game.itemId(item), skill: sk.skill, unaided: !!sk.unaided });
     setLocked(true);
     cheer("cheer");
     playSfx("correct");
@@ -130,7 +133,7 @@ export default function MissionFrame({
     const acc = accuracy(outcomes.current);
     const stars = starsFor(acc);
     const coins = coinsFor(stars, golden);
-    const r = { stars, coins, outcomes: outcomes.current };
+    const r: MissionResult = { missionId, accuracy: acc, stars, coins, outcomes: outcomes.current };
     track("mission_finished", {
       mission_id: missionId,
       stars,

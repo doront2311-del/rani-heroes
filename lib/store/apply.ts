@@ -1,0 +1,79 @@
+// Pure: what a finished mission changes in saved data. The caller writes the result in one transaction.
+import { coinsFor } from "@/lib/economy";
+import {
+  applyPractice, itemId, newProgress, nextLevel, START_LEVEL,
+  type ItemKind, type ItemProgress, type MasteryChange,
+} from "@/lib/learning";
+import type { ItemOutcome } from "@/lib/mission";
+import type { ResultRecord } from "./db";
+import type { SavedState } from "./schema";
+
+export interface FinishedMission {
+  missionId: string;
+  world: string;
+  game: string;
+  level: number;
+  golden: boolean;
+  accuracy: number;
+  stars: number;
+  outcomes: ItemOutcome[];
+  ts: number;
+  day: string;
+}
+
+const KIND: Record<string, ItemKind | undefined> = { letters: "letter", numbers: "number", english: "en" };
+const KEEP_CREDITED = 50;
+
+export function applyMission(
+  state: SavedState,
+  progress: Readonly<Record<string, ItemProgress>>,
+  m: FinishedMission,
+  makeId: () => string,
+): { state: SavedState; progress: ItemProgress[]; results: ResultRecord[]; changes: MasteryChange[]; credited: boolean } {
+  // Idempotent: a mission is credited once, whatever the caller does.
+  if (state.creditedMissions.includes(m.missionId)) {
+    return { state, progress: [], results: [], changes: [], credited: false };
+  }
+  const kind = KIND[m.world];
+  const touched: Record<string, ItemProgress> = {};
+  const changes: MasteryChange[] = [];
+  const results: ResultRecord[] = m.outcomes.map((o) => ({
+    id: makeId(),
+    ts: m.ts,
+    day: m.day,
+    mission_id: m.missionId,
+    world: m.world,
+    game: m.game,
+    item: o.item ?? "",
+    skill: o.skill ?? "recog",
+    first_try: o.firstTry,
+    wrong: o.wrong,
+    level: m.level,
+    unaided: !!o.unaided,
+  }));
+
+  if (kind) {
+    for (const o of m.outcomes) {
+      if (!o.item || o.skill === "none") continue;
+      const id = itemId(m.world, o.item);
+      const prev = touched[id] ?? progress[id] ?? newProgress(id, kind);
+      const out = applyPractice(prev, { date: m.day, skill: o.skill ?? "recog", firstTry: o.firstTry, unaided: o.unaided });
+      touched[id] = out.progress;
+      if (out.change) changes.push(out.change);
+    }
+  }
+
+  const levelKey = `${m.world}:${m.game}`;
+  const coins = coinsFor(m.stars, m.golden);
+  const hero = state.activeHero;
+  const wrote = m.outcomes.some((o) => o.skill === "write");
+  const next: SavedState = {
+    ...state,
+    coins: state.coins + coins,
+    heroes: { ...state.heroes, [hero]: { ...state.heroes[hero], stars: (state.heroes[hero]?.stars ?? 0) + m.stars } },
+    gameLevels: { ...state.gameLevels, [levelKey]: nextLevel(state.gameLevels[levelKey] ?? START_LEVEL, m.accuracy) },
+    lastWriteDay: wrote ? m.day : state.lastWriteDay,
+    creditedMissions: [...state.creditedMissions, m.missionId].slice(-KEEP_CREDITED),
+  };
+  return { state: next, progress: Object.values(touched), results, changes, credited: true };
+}

@@ -15,10 +15,12 @@ export const PLACE_ICONS: Record<Place, string> = {
 
 export default function City({
   heroId,
+  coins,
   golden,
   onEnter,
 }: {
   heroId: string;
+  coins: number;
   /** Places that still have today's golden mission. */
   golden: Partial<Record<Place, boolean>>;
   onEnter: (p: Place) => void;
@@ -32,6 +34,10 @@ export default function City({
   );
   return (
     <div className="flex h-full w-full items-center justify-around bg-gradient-to-b from-sky-900 to-slate-900" data-testid="city">
+      <div className="absolute top-4 right-1/2 flex translate-x-1/2 items-center gap-2 rounded-full bg-slate-800/80 px-5 py-2 text-4xl" data-testid="balance">
+        <span>⚡</span>
+        <b>{coins}</b>
+      </div>
       <div className="flex flex-col gap-8">{left.map(icon)}</div>
       <Hero heroId={heroId} size={200} />
       <div className="flex flex-col gap-8">{right.map(icon)}</div>

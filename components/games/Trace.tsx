@@ -42,6 +42,7 @@ export const traceLetter: GameModule<Item> = {
     return [V.letterAgain(it.id), V.letterSound(it.id), V.letterLike(it.id, it.round % words.length)];
   },
   itemId: (it) => it.id,
+  skill: (it) => ({ skill: "write", unaided: it.stage === "blank" && it.level === 3 }),
   View({ item, assist, locked, onAnswer }) {
     const def = LETTERS[item.id];
     return (
@@ -60,6 +61,7 @@ export const traceNumber: GameModule<Item> = {
   build: (today, level, n) => rounds(today, level, n),
   instruction: (it) => [it.round === 0 ? V.numIntro(Number(it.id)) : V.numAgain(Number(it.id))],
   itemId: (it) => it.id,
+  skill: (it) => ({ skill: "write", unaided: it.stage === "blank" && it.level === 3 }),
   View({ item, assist, locked, onAnswer }) {
     const n = Number(item.id);
     return (
