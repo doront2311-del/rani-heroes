@@ -21,6 +21,7 @@ export default function WorldScreen({
   world,
   games,
   todayItem,
+  golden = false,
   recommended,
   onPlay,
   onHome,
@@ -29,13 +30,15 @@ export default function WorldScreen({
   /** Games offered this visit. */
   games: AnyGame[];
   todayItem: string;
+  /** Today's item is the world's golden mission. */
+  golden?: boolean;
   recommended?: string;
   onPlay: (g: AnyGame) => void;
   onHome: () => void;
 }) {
   useEffect(() => {
-    getVoice().say([...todayVoice(world, todayItem), "pick_game"]);
-  }, [world, todayItem]);
+    getVoice().say([...(golden ? ["golden"] : []), ...todayVoice(world, todayItem), "pick_game"]);
+  }, [world, todayItem, golden]);
 
   return (
     <div className="relative flex h-full w-full items-center justify-around" data-testid="world" data-world={world}>
@@ -44,7 +47,8 @@ export default function WorldScreen({
       <button
         type="button"
         data-testid="today"
-        className="text-[11rem] leading-none font-bold"
+        data-golden={golden}
+        className={`rounded-3xl px-6 text-[11rem] leading-none font-bold ${golden ? "anim-glow" : ""}`}
         onClick={() => getVoice().say(todayVoice(world, todayItem).slice(1))}
       >
         {world === "letters" || world === "numbers" ? todayItem : world === "english" ? (EN_CATEGORIES.find((c) => c.id === todayItem)?.pic ?? "") : ""}

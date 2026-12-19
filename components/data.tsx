@@ -7,7 +7,8 @@ import { setSfxMuted } from "@/lib/audio/sfx";
 import { newId, onEvent, track } from "@/lib/events";
 import type { ItemProgress } from "@/lib/learning";
 import { buy, levelFromStars, selectHero as pickHero, toggleGear as wearGear, type BuyCheck } from "@/lib/economy";
-import { applyMission, type FinishedMission } from "@/lib/store/apply";
+import { goldenForDay } from "@/lib/session";
+import { applyMission, applySessionEnd, type FinishedMission } from "@/lib/store/apply";
 import { loadAll, putEvent, requestPersist, updateState, type Commit } from "@/lib/store/db";
 import { defaultState, type SavedState } from "@/lib/store/schema";
 import { SettingsContext } from "./settings";
@@ -19,7 +20,11 @@ export interface GameData {
   state: SavedState;
   progress: Record<string, ItemProgress>;
   /** Saves a finished mission; returns the new level if the active hero levelled up. */
-  finishMission: (m: FinishedMission) => Promise<{ levelUp?: number }>;
+  finishMission: (m: FinishedMission) => Promise<{ levelUp?: number; newStickers: string[] }>;
+  /** Session-end bonus; returns the new level if it caused a level up. */
+  endSession: (sessionId: string) => Promise<{ bonus: number; levelUp?: number }>;
+  /** Make sure today's golden missions are picked. */
+  ensureGolden: (today: string, pick: (world: string) => string, worlds: readonly string[]) => Promise<void>;
   buyItem: (itemId: string) => Promise<BuyCheck>;
   toggleGear: (itemId: string) => Promise<void>;
   selectHero: (heroId: string) => Promise<void>;
@@ -114,9 +119,13 @@ export function GameDataProvider({ children }: { children: ReactNode }) {
       let touched: ItemProgress[] = [];
       let levelUp: number | undefined;
       let hero = "";
+      let newStickers: string[] = [];
+      let goldenDone = false;
       await change((s) => {
         const out = applyMission(s, progressRef.current, m, newId);
         if (!out.credited) return null;
+        newStickers = out.newStickers;
+        goldenDone = out.goldenDone;
         changes = out.changes;
         touched = out.progress;
         hero = s.activeHero;
@@ -128,7 +137,39 @@ export function GameDataProvider({ children }: { children: ReactNode }) {
       if (touched.length) setProgress((p) => ({ ...p, ...Object.fromEntries(touched.map((t) => [t.id, t])) }));
       for (const c of changes) track("mastery_changed", { item_id: c.id, from: c.from, to: c.to });
       if (levelUp) track("level_up", { hero_id: hero, level: levelUp });
-      return { levelUp };
+      if (goldenDone) track("golden_completed", { world: m.world, item_id: m.todayItem });
+      return { levelUp, newStickers };
+    },
+    [change],
+  );
+
+  const endSession = useCallback(
+    async (sessionId: string) => {
+      let bonus = 0;
+      let levelUp: number | undefined;
+      let hero = "";
+      await change((s) => {
+        const out = applySessionEnd(s, sessionId);
+        if (!out.bonus) return null;
+        bonus = out.bonus;
+        hero = s.activeHero;
+        const before = levelFromStars(s.heroes[hero]?.stars ?? 0);
+        const after = levelFromStars(out.state.heroes[hero]?.stars ?? 0);
+        levelUp = after > before ? after : undefined;
+        return { state: out.state };
+      });
+      if (levelUp) track("level_up", { hero_id: hero, level: levelUp });
+      return { bonus, levelUp };
+    },
+    [change],
+  );
+
+  const ensureGolden = useCallback(
+    async (today: string, pick: (world: string) => string, worlds: readonly string[]) => {
+      await change((s) => {
+        const g = goldenForDay(s.golden, today, pick, worlds);
+        return JSON.stringify(g) === JSON.stringify(s.golden) ? null : { state: { ...s, golden: g } };
+      });
     },
     [change],
   );
@@ -174,8 +215,8 @@ export function GameDataProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo<GameData>(
-    () => ({ ready, saving, state, progress, finishMission, buyItem, toggleGear, selectHero, knownLetters, change, reload }),
-    [ready, saving, state, progress, finishMission, buyItem, toggleGear, selectHero, knownLetters, change, reload],
+    () => ({ ready, saving, state, progress, finishMission, endSession, ensureGolden, buyItem, toggleGear, selectHero, knownLetters, change, reload }),
+    [ready, saving, state, progress, finishMission, endSession, ensureGolden, buyItem, toggleGear, selectHero, knownLetters, change, reload],
   );
 
   return (
