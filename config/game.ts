@@ -51,7 +51,7 @@ export const GAME = {
   mission: { items: [4, 6] as [number, number], nextItemDelayMs: 900, praiseEvery: 2 },
   review: { intervalsDays: [2, 5, 10] },
   stars: { byAccuracy: [0.5, 0.75, 0.9] as [number, number, number], goldenBonus: 2, sessionBonus: 5 },
-  levels: { first: 30, step: 90, visualEvery: 5, nearHintAt: 0.8 },
+  levels: { first: 30, step: 90, visualEvery: 5, nearHintAt: 0.8, celebrateMs: 2500 },
   economy: { coinsByStars: [1, 2, 3] as [number, number, number] },
   backup: { remindAfterDays: 14 },
 } as const;
