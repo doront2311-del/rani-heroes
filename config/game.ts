@@ -1,0 +1,28 @@
+// Every tunable value from docs/SPEC.md lives here (never hard-coded in game code).
+
+export const GAME = {
+  nav: { secondTapWindowMs: 4000, minIconPx: 64, homeLongPressMs: 1200 },
+  golden: { perWorld: 1, coinMultiplier: 2 },
+  session: { gripReminderMs: 5000, softLimitMin: 15, extendMin: 5, idleEndMin: 5 },
+  trace: {
+    tolerance: [14, 11, 9] as [number, number, number],
+    minCoverage: [0.7, 0.8, 0.85] as [number, number, number],
+    mirrorMargin: 0.1,
+    /** Max share of the drawing allowed far outside the path before it counts as scribbling. */
+    maxStray: [0.35, 0.3, 0.25] as [number, number, number],
+  },
+  input: { allowFingerInWriting: false },
+  letters: { writeReps: 4, unlockAt: "practicing" as const, distractors: 3 },
+  math: { maxSum: 10, choices: 3, unlockDigitsAtAccuracy: 0.8 },
+  track: { starThresholds: [0.6, 0.75, 0.9] as [number, number, number], widthFrom: 18, widthTo: 8 },
+  mastery: { daysRequired: 2 },
+  difficulty: { upAfter: 2, downAfter: 2, levels: 3 },
+  mission: { items: [4, 6] as [number, number] },
+  review: { intervalsDays: [2, 5, 10] },
+  stars: { byAccuracy: [0.5, 0.75, 0.9] as [number, number, number], goldenBonus: 2, sessionBonus: 5 },
+  levels: { first: 30, step: 90, visualEvery: 5, nearHintAt: 0.8 },
+  economy: { coinsByStars: [1, 2, 3] as [number, number, number] },
+  backup: { remindAfterDays: 14 },
+} as const;
+
+export type GameConfig = typeof GAME;
