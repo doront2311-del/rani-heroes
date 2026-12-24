@@ -30,6 +30,11 @@ export function Album() {
         })}
       </div>
       <div className="flex min-h-[14vh] flex-wrap items-center justify-center gap-3">
+        {state.quizPassed.map((ch) => (
+          <button key={`q-${ch}`} type="button" aria-label="quiz-sticker" onClick={() => { sfx.tap(); say(["sticker_quiz", `${lk(ch)}_say`]); }}
+            className="relative flex h-[12vh] w-[12vh] items-center justify-center rounded-full bg-gradient-to-b from-sky-300 to-indigo-600 text-white shadow-lg ring-4 ring-yellow-200">
+            <LetterGlyph ch={ch} size="7vh" /><span className="absolute -bottom-1 -left-1 text-[4vh]">🏆</span></button>
+        ))}
         {state.goldenStickers.map((g) => {
           const ch = g.split(":")[1];
           return (

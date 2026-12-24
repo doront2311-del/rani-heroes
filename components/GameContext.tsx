@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext } from "react";
-import type { GameState, MissionResult } from "@/lib/game/state";
+import type { GameId, GameState, MissionResult } from "@/lib/game/state";
 import type { MissionApplied } from "@/lib/game/state";
 
 export type Screen =
@@ -8,8 +8,10 @@ export type Screen =
   | { name: "intro" }
   | { name: "city" }
   | { name: "world" }
-  | { name: "mission"; game: MissionResult["game"]; item: string; golden: boolean }
-  | { name: "reward"; applied: MissionApplied; mission: MissionResult }
+  | { name: "mission"; game: GameId; item: string; golden: boolean }
+  | { name: "reward"; applied: MissionApplied; mission: MissionResult; quiz?: { passed: boolean } }
+  | { name: "quizPick" }
+  | { name: "quiz"; item: string }
   | { name: "summary" }
   | { name: "bye" }
   | { name: "shop" }

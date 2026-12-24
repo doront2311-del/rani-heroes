@@ -39,6 +39,18 @@ export const CONFIG = {
   economy: { coinsByStars: [1, 2, 3] as [number, number, number] },
   memory: { pairsByLevel: { 1: 3, 2: 4, 3: 5 } as Record<1 | 2 | 3, number> },
   catch: { itemsPerMission: 5, speedByLevel: { 1: 14, 2: 10, 3: 7 } as Record<1 | 2 | 3, number>, bubblesByLevel: { 1: 4, 2: 5, 3: 6 } as Record<1 | 2 | 3, number> },
+  quiz: {
+    stages: 8,
+    passAt: 7, // stages passed out of 8
+    stageMistakes: 1, // wrong taps allowed in a stage (first or second try)
+    memoryMistakes: 3,
+    choiceRounds: 3, // questions in each "pick the letter" stage
+    choices: 4,
+    bubbleRounds: 3,
+    pictureRounds: 3,
+    findAllTargets: 4,
+    findAllCells: 12,
+  },
   picture: { itemsPerMission: 4, choicesByLevel: { 1: 3, 2: 4, 3: 4 } as Record<1 | 2 | 3, number> },
   parent: { gateHoldMs: 3000 },
 } as const;

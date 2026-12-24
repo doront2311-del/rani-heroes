@@ -9,8 +9,9 @@ import { sessionOver, useGame } from "./GameContext";
 import { Coins } from "./Chrome";
 import { Hero } from "./Hero";
 import { LevelBar } from "./LevelBar";
+import { LetterGlyph } from "./LetterGlyph";
 
-export function Reward({ applied, mission }: { applied: MissionApplied; mission: MissionResult }) {
+export function Reward({ applied, mission, quiz }: { applied: MissionApplied; mission: MissionResult; quiz?: { passed: boolean } }) {
   const { state, go, session, maybeAnnounceLast } = useGame();
   const { reward, levelBefore, levelAfter } = applied;
   const hero = state.activeHero;
@@ -21,7 +22,7 @@ export function Reward({ applied, mission }: { applied: MissionApplied; mission:
   const endNow = sessionOver(session);
 
   useEffect(() => {
-    const lines: string[] = [mission.golden ? "golden_done" : "task_done"];
+    const lines: string[] = [quiz ? (quiz.passed ? "quiz_pass" : "quiz_retry") : mission.golden ? "golden_done" : "task_done"];
     if (levelUp) lines.push("level_up");
     if (levelUp && visualStage(levelAfter, CONFIG.levels) > visualStage(levelBefore, CONFIG.levels)) lines.push("level_glow");
     else if (!levelUp && levelProgress(starsNow, CONFIG.levels) >= CONFIG.levels.nearHintAt) lines.push("level_near");
@@ -50,9 +51,10 @@ export function Reward({ applied, mission }: { applied: MissionApplied; mission:
           <div className="text-6xl font-black text-yellow-300" dir="ltr">+{reward.coins} ⚡</div>
           <LevelBar stars={starsNow} animateFrom={before} width={340} />
           {levelUp && <div className="levelup text-7xl">🎉</div>}
+          {quiz?.passed && <div aria-label="quiz-sticker" className="levelup relative mt-3 flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-b from-sky-300 to-indigo-600 text-white shadow-xl ring-4 ring-yellow-200"><LetterGlyph ch={mission.item} size="80px" /><span className="absolute -bottom-2 -left-2 text-5xl">🏆</span></div>}
         </div>
       </div>
-      <button type="button" aria-label="next" onClick={() => go(endNow ? { name: "summary" } : { name: "world" })}
+      <button type="button" aria-label="next" onClick={() => go(endNow ? { name: "summary" } : quiz ? { name: "quizPick" } : { name: "world" })}
         className="pulse mt-4 flex h-28 w-28 items-center justify-center rounded-full bg-green-500 text-6xl text-white shadow-2xl ring-8 ring-white/40">{endNow ? "🏁" : "▶"}</button>
     </div>
   );

@@ -15,6 +15,7 @@ import { Summary } from "./Summary";
 import { Shop } from "./Shop";
 import { Album } from "./Album";
 import { Parent } from "./Parent";
+import { Quiz, QuizPick } from "./Quiz";
 
 const newSession = (): Session => ({ id: crypto.randomUUID(), activeSec: 0, missions: 0, coins: 0, practiced: [], missionsAtAnnounce: null });
 const today = () => localDay(new Date());
@@ -106,7 +107,9 @@ export function Game() {
         {screen.name === "city" && <City />}
         {screen.name === "world" && <LettersWorld />}
         {screen.name === "mission" && <Mission key={`${screen.game}-${screen.item}-${session.missions}`} game={screen.game} item={screen.item} golden={screen.golden} />}
-        {screen.name === "reward" && <Reward applied={screen.applied} mission={screen.mission} />}
+        {screen.name === "reward" && <Reward applied={screen.applied} mission={screen.mission} quiz={screen.quiz} />}
+        {screen.name === "quizPick" && <QuizPick />}
+        {screen.name === "quiz" && <Quiz key={`${screen.item}-${session.missions}`} item={screen.item} />}
         {screen.name === "summary" && <Summary onEnd={() => endSession(sessionRef.current.missionsAtAnnounce !== null ? "soft_limit" : "closed")} />}
         {screen.name === "bye" && <Bye />}
         {screen.name === "shop" && <Shop />}

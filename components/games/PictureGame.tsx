@@ -9,10 +9,10 @@ import type { ItemOutcome } from "@/lib/game/state";
 import type { GameProps } from "../Mission";
 import { likeKey, randInt, shuffle, wordKey } from "./ladder";
 
-export function PictureGame({ item, level, onDone, onAnswer, cheer, setProgress }: GameProps) {
+export function PictureGame({ item, level, onDone, onAnswer, cheer, setProgress, rounds }: GameProps) {
   const letter = LETTER_BY_CH[item];
   const k = lk(item);
-  const total = Math.min(CONFIG.picture.itemsPerMission, letter.words.length);
+  const total = Math.min(rounds ?? CONFIG.picture.itemsPerMission, letter.words.length);
   const order = useMemo(() => shuffle(letter.words.map((_, i) => i)).slice(0, total), [letter, total]);
   const [n, setN] = useState(0);
   const [attempt, setAttempt] = useState(0);

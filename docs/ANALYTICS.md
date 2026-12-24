@@ -44,6 +44,10 @@
 | `track_completed` | סוף מסלול | לקוח | `track_id`, `accuracy`, `duration_ms` | `lib/games/track` |
 | `mastery_changed` | מעבר מצב | לקוח | `item_id`, `from`, `to` | `lib/learning` (נקרא מהמסגרת) |
 | `golden_completed` | סוף משימת זהב | לקוח | `world`, `item_id` | מסגרת המשימה |
+| `quiz_started` | כניסה לבוחן | לקוח | `quiz_id`, `item_id` | `components/Quiz.tsx` |
+| `quiz_stage_finished` | סוף שלב בבוחן | לקוח | `quiz_id`, `stage`, `mistakes`, `passed` | `components/Quiz.tsx` |
+| `quiz_finished` | סוף 8 השלבים | לקוח | `quiz_id`, `item_id`, `correct`, `passed` | `components/Quiz.tsx` |
+| `quiz_abandoned` | יציאה באמצע הבוחן | לקוח | `quiz_id`, `stages_done` | `components/Quiz.tsx` |
 | `level_up` | עליית רמה | לקוח | `hero_id`, `level` | `lib/economy` (נקרא מהמסגרת) |
 | `item_purchased` | קנייה הצליחה | לקוח | `item_id`, `price`, `balance_after` | `components/Shop.tsx` |
 | `parent_asked_to_play` | לחיצה במסך ההורה | לקוח | – | `components/Parent.tsx` |

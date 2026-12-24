@@ -16,6 +16,7 @@ const GAMES: { id: GameId; icon: string; voice: string; color: string }[] = [
   { id: "picture", icon: "🖼️", voice: "game_picture", color: "from-lime-300 to-green-700" },
   { id: "memory", icon: "🃏", voice: "game_memory", color: "from-rose-300 to-pink-700" },
 ];
+const TILE = "relative flex h-[24vh] w-[24vh] items-center justify-center rounded-3xl bg-gradient-to-b text-[12vh] shadow-xl ring-4 ring-white/40";
 
 /** Inside the letters world: the app picks the letter, Rani picks the game (SPEC S3, S10). */
 export function LettersWorld() {
@@ -48,15 +49,16 @@ export function LettersWorld() {
         <LetterGlyph ch={letter.ch} size="40vh" />
       </button>
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-3 gap-5">
         {GAMES.map((g) => (
           <TapTarget key={g.id} label={`game-${g.id}`} voice={g.voice} glow={goldenOpen}
             onEnter={() => go({ name: "mission", game: g.id, item, golden: goldenOpen })}
-            className={`flex h-[26vh] w-[26vh] items-center justify-center rounded-3xl bg-gradient-to-b ${g.color} text-[13vh] shadow-xl ring-4 ring-white/40`}>
+            className={`${TILE} ${g.color}`}>
             {g.icon}
             {g.id === "write" && recommendWrite && <span className="absolute -right-3 -top-3 rounded-full bg-yellow-300 px-3 py-1 text-4xl shadow">⭐</span>}
           </TapTarget>
         ))}
+        <TapTarget label="game-quiz" voice="game_quiz" onEnter={() => go({ name: "quizPick" })} className={`${TILE} from-yellow-300 to-amber-600`}>🏆</TapTarget>
       </div>
     </div>
   );

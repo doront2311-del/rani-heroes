@@ -14,15 +14,15 @@ import { likeKey, mistake, praise, wordKey } from "./ladder";
 type Stage = "dots" | "faint" | "blank";
 const QUALITY = [1, 0.7, 0.4, 0.2]; // by attempt number of the first success
 
-export function WriteGame({ item, level, onDone, onAnswer, cheer, setProgress }: GameProps) {
+export function WriteGame({ item, level, onDone, onAnswer, cheer, setProgress, rounds, blank }: GameProps) {
   const { state } = useGame();
   const letter = LETTER_BY_CH[item];
   const k = lk(item);
-  const reps = CONFIG.letters.writeReps;
+  const reps = rounds ?? CONFIG.letters.writeReps;
   const [rep, setRep] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const [showDemo, setShowDemo] = useState(false);
-  const [arrows, setArrows] = useState(level === 2);
+  const [arrows, setArrows] = useState(level === 2 && !blank);
   const [flash, setFlash] = useState<"ok" | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -35,7 +35,7 @@ export function WriteGame({ item, level, onDone, onAnswer, cheer, setProgress }:
   const dirHintSaid = useRef(false);
   const busy = useRef(false);
 
-  const stage: Stage = attempt >= 2 ? "faint" : CONFIG.trace.stagesByLevel[level][rep] ?? "faint";
+  const stage: Stage = blank ? "blank" : attempt >= 2 ? "faint" : CONFIG.trace.stagesByLevel[level][rep] ?? "faint";
   const word = letter.words[rep % letter.words.length];
 
   useEffect(() => { setProgress(rep, reps); }, [rep, reps, setProgress]);

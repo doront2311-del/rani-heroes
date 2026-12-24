@@ -22,6 +22,10 @@ export type GameProps = {
   onDone: (r: { accuracy: number; outcomes: ItemOutcome[] }) => void;
   cheer: () => void;
   setProgress: (done: number, total: number) => void;
+  /** Level quiz: fewer rounds than a normal mission. */
+  rounds?: number;
+  /** Level quiz writing: a blank page, no dots, no faint letter, no arrows. */
+  blank?: boolean;
 };
 
 export function Mission({ game, item, golden }: { game: GameId; item: string; golden: boolean }) {

@@ -31,6 +31,7 @@ export type GameState = {
   difficulty: Partial<Record<GameId, Difficulty>>;
   golden: Partial<Record<World, { day: string; item: string; done: boolean }>>;
   goldenStickers: string[]; // "<day>:<item>"
+  quizPassed: string[]; // letters with a passed level quiz (✓ and a sticker)
   settings: Settings;
   extendMin: number; // extra minutes granted for the current day
   extendDay: string | null;
@@ -50,6 +51,7 @@ export function initialState(): GameState {
     difficulty: {},
     golden: {},
     goldenStickers: [],
+    quizPassed: [],
     settings: { softLimitMin: CONFIG.session.softLimitMin, allowFingerInWriting: CONFIG.input.allowFingerInWriting, buttonVoice: true, reduceMotion: false, closedLetters: [] },
     extendMin: 0,
     extendDay: null,
@@ -78,7 +80,7 @@ export type ItemOutcome =
 
 export type MissionResult = {
   world: World;
-  game: GameId;
+  game: GameId | "quiz";
   item: string;
   accuracy: number;
   golden: boolean;
@@ -110,7 +112,7 @@ export function applyMission(s: GameState, m: MissionResult, today: string): Mis
   const hero = s.activeHero;
   const levelBefore = heroLevel(s, hero);
   const heroes = { ...s.heroes, [hero]: { stars: (s.heroes[hero]?.stars ?? 0) + reward.heroStars } };
-  const d = nextDifficulty(s.difficulty[m.game] ?? newDifficulty(), m.accuracy, CONFIG.difficulty);
+  const difficulty = m.game === "quiz" ? s.difficulty : { ...s.difficulty, [m.game]: nextDifficulty(s.difficulty[m.game] ?? newDifficulty(), m.accuracy, CONFIG.difficulty) };
   let golden = s.golden;
   let goldenStickers = s.goldenStickers;
   if (m.golden && s.golden[m.world]) {
@@ -118,7 +120,7 @@ export function applyMission(s: GameState, m: MissionResult, today: string): Mis
     golden = { ...golden, [m.world]: { ...g, done: true } };
     goldenStickers = [...goldenStickers, `${g.day}:${g.item}`];
   }
-  const state: GameState = { ...s, coins: s.coins + reward.coins, heroes, letters, difficulty: { ...s.difficulty, [m.game]: d }, golden, goldenStickers };
+  const state: GameState = { ...s, coins: s.coins + reward.coins, heroes, letters, difficulty, golden, goldenStickers };
   return { state, reward, levelBefore, levelAfter: heroLevel(state, hero), masteryChanges };
 }
 

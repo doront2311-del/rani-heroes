@@ -12,8 +12,8 @@ import { distractorLetters, layout } from "@/lib/game/pick";
 
 const COLORS = ["bg-sky-400", "bg-pink-400", "bg-amber-400", "bg-lime-400", "bg-violet-400"];
 
-export function CatchGame({ item, level, onDone, onAnswer, cheer, setProgress }: GameProps) {
-  const total = CONFIG.catch.itemsPerMission;
+export function CatchGame({ item, level, onDone, onAnswer, cheer, setProgress, rounds }: GameProps) {
+  const total = rounds ?? CONFIG.catch.itemsPerMission;
   const [n, setN] = useState(0);
   const [wave, setWave] = useState(0);
   const [attempt, setAttempt] = useState(0);
