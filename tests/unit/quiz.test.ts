@@ -13,12 +13,17 @@ describe("level quiz", () => {
     expect(QUIZ_STAGES[7]).toBe("write");
   });
 
-  it("a stage passes with at most one wrong tap; memory allows three", () => {
+  it("a stage passes with at most one wrong tap or line", () => {
     expect(stagePassed("name", 0)).toBe(true);
     expect(stagePassed("name", 1)).toBe(true);
     expect(stagePassed("name", 2)).toBe(false);
-    expect(stagePassed("memory", 3)).toBe(true);
-    expect(stagePassed("memory", 4)).toBe(false);
+    expect(stagePassed("connect", 1)).toBe(true);
+    expect(stagePassed("connect", 2)).toBe(false);
+  });
+
+  it("stage 7 is drawing lines, not memory", () => {
+    expect(QUIZ_STAGES[6]).toBe("connect");
+    expect(QUIZ_STAGES).not.toContain("memory");
   });
 
   it("passes at 7 of 8 stages, not at 6", () => {

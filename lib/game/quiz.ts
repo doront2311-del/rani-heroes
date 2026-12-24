@@ -4,11 +4,12 @@ import { missionReward } from "../economy/index.ts";
 import { LETTER_RULES, heroLevel, rec, type GameState, type MissionApplied, type MissionResult } from "./state.ts";
 import { recordRecognition, recordWriting } from "../learning/index.ts";
 
-export const QUIZ_STAGES = ["name", "sound", "picToLetter", "letterToPic", "bubbles", "findAll", "memory", "write"] as const;
+export const QUIZ_STAGES = ["name", "sound", "picToLetter", "letterToPic", "bubbles", "findAll", "connect", "write"] as const;
 export type QuizStage = (typeof QUIZ_STAGES)[number];
 
-/** A stage passes when he made at most this many wrong taps (memory allows more: it is partly luck). */
-export const stageMistakesAllowed = (s: QuizStage) => (s === "memory" ? CONFIG.quiz.memoryMistakes : CONFIG.quiz.stageMistakes);
+/** A stage passes when he made at most this many wrong taps or wrong lines. */
+export const stageMistakesAllowed = (stage: QuizStage): number =>
+  (CONFIG.quiz.mistakesByStage as Partial<Record<QuizStage, number>>)[stage] ?? CONFIG.quiz.stageMistakes;
 export const stagePassed = (s: QuizStage, mistakes: number) => mistakes <= stageMistakesAllowed(s);
 
 /** Letters he may take a quiz on: practiced at least once and not closed by the parent. */

@@ -35,6 +35,30 @@ describe("checkTrace", () => {
     expect(checkTrace(strokes("ד"), shifted, opts(1)).result).toBe("fail");
   });
 
+  it("blank writing: accepts the right shape at another size and place", () => {
+    const small = (lines: Pt[][]) => lines.map((l) => l.map(([x, y]) => [10 + x * 0.45, 45 + y * 0.45] as Pt));
+    const big = (lines: Pt[][]) => lines.map((l) => l.map(([x, y]) => [x * 1.3 - 20, y * 1.3 - 15] as Pt));
+    for (const ch of ["ו", "ר", "ד", "ה", "ש", "ל"]) {
+      expect(checkTrace(strokes(ch), small(strokes(ch)), opts(1)).result).toBe("fail");
+      expect(checkTrace(strokes(ch), small(strokes(ch)), { ...opts(3), scaleFree: true }).result).toBe("ok");
+      expect(checkTrace(strokes(ch), big(wobble(strokes(ch), 3)), { ...opts(2), scaleFree: true }).result).toBe("ok");
+    }
+  });
+
+  it("blank writing: still rejects a different letter, a stretched shape or a dot", () => {
+    expect(checkTrace(strokes("ה"), strokes("ר"), { ...opts(1), scaleFree: true }).result).toBe("fail");
+    expect(checkTrace(strokes("ש"), strokes("ו"), { ...opts(1), scaleFree: true }).result).toBe("fail");
+    const squashed = strokes("ר").map((l) => l.map(([x, y]) => [x, 20 + (y - 20) * 0.3] as Pt));
+    expect(checkTrace(strokes("ר"), squashed, { ...opts(2), scaleFree: true }).result).toBe("fail");
+    expect(checkTrace(strokes("ו"), [[[50, 50], [52, 53]]], { ...opts(1), scaleFree: true }).result).toBe("fail");
+  });
+
+  it("ד and ר are different letters (the roof of ד runs past its leg)", () => {
+    for (const level of [1, 2, 3] as const) expect(checkTrace(strokes("ד"), strokes("ר"), { ...opts(level), scaleFree: true }).result).toBe("fail");
+    expect(checkTrace(strokes("ד"), strokes("ר"), opts(3)).result).toBe("fail");
+    expect(checkTrace(strokes("ר"), strokes("ד"), opts(3)).result).toBe("fail");
+  });
+
   it("rejects a partial drawing", () => {
     const half = [strokes("ה")[0]];
     const r = checkTrace(strokes("ה"), half, opts(1));

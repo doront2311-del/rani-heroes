@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buy, isUnlocked, levelFromStars, levelProgress, missionReward, starsFor, starsForLevel, visualStage } from "@/lib/economy";
-import { SHOP, SHOP_BY_ID } from "@/lib/content/heroes";
+import { SHOP, SHOP_BY_ID, SHOP_CATEGORIES } from "@/lib/content/heroes";
 import { CONFIG } from "@/lib/config";
 
 const L = CONFIG.levels;
@@ -37,8 +37,8 @@ describe("shop", () => {
     expect(buy(SHOP_BY_ID.cape, wallet({ coins: 9 }))).toEqual({ ok: false, reason: "coins" });
   });
   it("cannot buy a level-locked item", () => {
-    expect(buy(SHOP_BY_ID.wings, wallet({ maxHeroLevel: 2 }))).toEqual({ ok: false, reason: "locked" });
-    expect(buy(SHOP_BY_ID.wings, wallet({ maxHeroLevel: 3 })).ok).toBe(true);
+    expect(buy(SHOP_BY_ID.wings, wallet({ maxHeroLevel: 6 }))).toEqual({ ok: false, reason: "locked" });
+    expect(buy(SHOP_BY_ID.wings, wallet({ maxHeroLevel: 7 })).ok).toBe(true);
   });
   it("a milestone lock (still supported) opens with known letters", () => {
     expect(isUnlocked({ knownLetters: 11 }, wallet({ knownLetters: 10 }))).toBe(false);
@@ -49,6 +49,19 @@ describe("shop", () => {
     const open = SHOP.filter((i) => i.price > 0 && isUnlocked(i.lock, start));
     expect(open.length).toBeGreaterThanOrEqual(4);
     for (const i of SHOP) if (i.lock) expect("level" in i.lock, i.id).toBe(true);
+  });
+  it("5 categories of 10 items: each opens with items to buy, then locks from low level to high", () => {
+    expect(SHOP_CATEGORIES).toHaveLength(5);
+    for (const c of SHOP_CATEGORIES) {
+      const items = SHOP.filter((i) => i.cat === c.id);
+      expect(items, c.id).toHaveLength(10);
+      const levels = items.map((i) => (i.lock && "level" in i.lock ? i.lock.level : 0));
+      expect(levels.filter((l) => l === 0).length, c.id).toBeGreaterThanOrEqual(2);
+      expect([...levels].sort((a, b) => a - b), c.id).toEqual(levels);
+      for (let i = 1; i < items.length; i++) if (levels[i] === levels[i - 1]) expect(items[i].price).toBeGreaterThanOrEqual(items[i - 1].price);
+    }
+    expect(SHOP.filter((i) => i.kind !== "hero" && !i.cat)).toEqual([]);
+    expect(new Set(SHOP.map((i) => i.id)).size).toBe(SHOP.length);
   });
   it("cannot buy the same item twice", () => {
     const first = buy(SHOP_BY_ID.cape, wallet());

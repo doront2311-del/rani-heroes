@@ -2,14 +2,14 @@
 // the same text is the text-to-speech fallback and the input to scripts/voice.ts.
 // The child's name appears only here (SPEC S14).
 import { LETTERS, lk } from "../content/letters.ts";
-import { HEROES, SHOP } from "../content/heroes.ts";
+import { HEROES, SHOP, SHOP_CATEGORIES } from "../content/heroes.ts";
 
 export const CHILD_NAME = "רָנִי";
 
 const NUMBER_WORDS: Record<number, string> = {
   1: "אַחַת", 2: "שְׁתַּיִם", 3: "שָׁלוֹשׁ", 4: "אַרְבַּע", 5: "חָמֵשׁ", 6: "שֵׁשׁ", 7: "שֶׁבַע", 8: "שְׁמוֹנֶה",
   9: "תֵּשַׁע", 10: "עֶשֶׂר", 12: "שְׁתֵּים עֶשְׂרֵה", 15: "חֲמֵשׁ עֶשְׂרֵה", 20: "עֶשְׂרִים", 30: "שְׁלוֹשִׁים",
-  40: "אַרְבָּעִים", 50: "חֲמִשִּׁים",
+  25: "עֶשְׂרִים וְחָמֵשׁ", 40: "אַרְבָּעִים", 50: "חֲמִשִּׁים",
 };
 
 export function priceWord(n: number): string {
@@ -116,13 +116,19 @@ function newLines(L: Record<string, string>) {
       L[`w_${k}_${i}`] = `${w.w}.`;
     });
   }
-  const LEVEL_WORDS = ["", "", "שְׁתַּיִם", "שָׁלוֹשׁ", "אַרְבַּע", "חָמֵשׁ", "שֵׁשׁ", "שֶׁבַע", "שְׁמוֹנֶה", "תֵּשַׁע", "עֶשֶׂר"];
-  for (let lv = 2; lv <= 10; lv++) L[`locked_level_${lv}`] = `נָעוּל! זֶה נִפְתָּח כְּשֶׁהַגִּבּוֹר מַגִּיעַ לְרָמָה ${LEVEL_WORDS[lv]}. אוֹסְפִים כּוֹכָבִים וְעוֹלִים רָמָה!`;
+  const LEVEL_WORDS = ["", "אַחַת", "שְׁתַּיִם", "שָׁלוֹשׁ", "אַרְבַּע", "חָמֵשׁ", "שֵׁשׁ", "שֶׁבַע", "שְׁמוֹנֶה", "תֵּשַׁע", "עֶשֶׂר",
+    "אַחַת עֶשְׂרֵה", "שְׁתֵּים עֶשְׂרֵה", "שְׁלוֹשׁ עֶשְׂרֵה", "אַרְבַּע עֶשְׂרֵה", "חֲמֵשׁ עֶשְׂרֵה"];
+  const lockLevels = new Set([2, 3, 4, 5, 6, 7, 8, 9, 10, ...SHOP.flatMap((i) => (i.lock && "level" in i.lock ? [i.lock.level] : []))]);
+  for (const lv of lockLevels) L[`locked_level_${lv}`] = `נָעוּל! זֶה נִפְתָּח כְּשֶׁהַגִּבּוֹר מַגִּיעַ לְרָמָה ${LEVEL_WORDS[lv]}. אוֹסְפִים כּוֹכָבִים וְעוֹלִים רָמָה!`;
   for (const h of Object.values(HEROES)) {
     const he = h.female;
     L[`hello_${h.id}`] = `הַיי ${n}! ${he ? "זֹאת" : "זֶה"} ${h.name}. בּוֹא נִתְאַמֵּן בְּיַחַד!`;
     L[`hero_${h.id}`] = `${h.name}! ${he ? "הִיא" : "הוּא"} ${h.power}. לִבְחֹר ${he ? "בָּהּ" : "בּוֹ"}? תִּגַּע עוֹד פַּעַם!`;
   }
+  // The level star in the shop says the hero's level.
+  for (let lv = 1; lv <= 15; lv++) L[`hero_level_${lv}`] = `הַגִּבּוֹר בְּרָמָה ${LEVEL_WORDS[lv]}!`;
+  for (const c of SHOP_CATEGORIES) L[`shop_tab_${c.id}`] = `${c.name}!`;
+  L.shop_heroes = "הַגִּבּוֹרִים!";
   for (const item of SHOP) {
     if (item.kind === "hero") {
       const id = item.id.slice(5);
@@ -181,6 +187,8 @@ function newLines(L: Record<string, string>) {
     quiz_stage_6: "שָׁלָב שֵׁשׁ: מוֹצְאִים אֶת כָּל הָאוֹתִיּוֹת!",
     quiz_stage_7: "שָׁלָב שֶׁבַע: מִשְׂחַק זִכָּרוֹן!",
     quiz_stage_8: "שָׁלָב אַחֲרוֹן: כּוֹתְבִים אֶת הָאוֹת לְבַד, בְּלִי עֶזְרָה!",
+    quiz_stage_connect: "שָׁלָב שֶׁבַע: מוֹתְחִים קַו מֵהָאוֹת לַתְּמוּנוֹת!",
+    connect_go: "תִּמְתַּח קַו מֵהָאוֹת לְכָל תְּמוּנָה שֶׁמַּתְחִילָה בָּאוֹת",
     pic_letter_q: "בְּאֵיזוֹ אוֹת זֶה מַתְחִיל?",
     find_all: "תִּגַּע בְּכָל הָאוֹתִיּוֹת:",
     quiz_pass: "עָבַרְתָּ אֶת הַבֹּחַן! אַתָּה מַכִּיר אֶת הָאוֹת! קִבַּלְתָּ מַדְבֵּקַת גָּבִיעַ!",

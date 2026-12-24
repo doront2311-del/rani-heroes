@@ -1,18 +1,21 @@
 // Generates missing voice lines in the parent's cloned voice (SPEC S14). Dev only.
 //   node scripts/voice.ts           → list missing lines and their character count (no API call)
 //   node scripts/voice.ts --generate → generate only the missing files, then rewrite the manifest
+//   node scripts/voice.ts --rates    → set a playback rate for generated lines (recorded pace)
 //   node scripts/voice.ts --manifest → rewrite public/audio/manifest.json from the files on disk
 // Never overwrites or renames an existing file. Needs ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID
 // in .env.local (ELEVENLABS_MODEL_ID is optional).
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { CONFIG } from "../lib/config.ts";
 import { LINES, NEW_LINE_KEYS } from "../lib/voice/lines.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const audioDir = path.join(root, "public/audio");
 const manifestPath = path.join(audioDir, "manifest.json");
 
-type Entry = { text: string | null; file: string; source: "recorded" | "generated" };
+type Entry = { text: string | null; file: string; source: "recorded" | "generated"; rate?: number };
 
 function readEnv(): Record<string, string> {
   const file = path.join(root, ".env.local");
@@ -39,9 +42,33 @@ function writeManifest() {
   for (const f of files) {
     const key = f.slice(0, -4);
     out[key] = { text: LINES[key] ?? null, file: f, source: prev[key]?.source ?? "recorded" };
+    if (prev[key]?.rate) out[key].rate = prev[key].rate;
   }
   writeFileSync(manifestPath, JSON.stringify(out, null, 1) + "\n");
   return out;
+}
+
+/**
+ * Generated lines come out slower than the recorded ones. Each gets a playback rate that brings it
+ * to the recorded pace (seconds per letter); the file itself is never changed. Needs ffprobe.
+ */
+export function paceRate(seconds: number, text: string): number {
+  const letters = text.replace(/[\u0591-\u05C7]/g, "").replace(/[^\u05D0-\u05EAa-zA-Z]/g, "").length;
+  if (letters < CONFIG.voice.minLettersForPace) return 1;
+  const r = seconds / letters / CONFIG.voice.secPerLetter;
+  return r < 1.03 ? 1 : Math.round(Math.min(CONFIG.voice.maxRate, r) * 100) / 100;
+}
+
+function addRates(m: Record<string, Entry>) {
+  let n = 0;
+  for (const e of Object.values(m)) {
+    if (e.source !== "generated" || e.rate !== undefined || !e.text) continue;
+    const out = execFileSync("ffprobe", ["-v", "quiet", "-show_entries", "format=duration", "-of", "csv=p=0", path.join(audioDir, e.file)]);
+    e.rate = paceRate(parseFloat(out.toString()), e.text);
+    n++;
+  }
+  writeFileSync(manifestPath, JSON.stringify(m, null, 1) + "\n");
+  return n;
 }
 
 const missing = () => NEW_LINE_KEYS.filter((k) => !existsSync(path.join(audioDir, `${k}.mp3`)));
@@ -72,13 +99,15 @@ async function generate() {
   }
   const manifest = writeManifest();
   for (const k of generated) manifest[k].source = "generated";
-  writeFileSync(manifestPath, JSON.stringify(manifest, null, 1) + "\n");
+  addRates(manifest);
   console.log(`Generated ${generated.length} of ${todo.length} missing lines.`);
 }
 
 const arg = process.argv[2];
 if (arg === "--generate") {
   await generate();
+} else if (arg === "--rates") {
+  console.log(`Playback rate set for ${addRates(readManifest())} generated lines.`);
 } else if (arg === "--manifest") {
   const m = writeManifest();
   console.log(`Manifest: ${Object.keys(m).length} files.`);

@@ -35,3 +35,15 @@ export function layout(count: number, targetIndex: number, avoidSlot: number | n
   return slots.map((slot) => ({ slot, jitter: rand() * 4 - 2, phase: rand() }));
 }
 
+
+export type PicRef = { ch: string; word: number };
+
+/**
+ * Pictures for "draw a line from the letter": `targets` different words of the letter, the rest
+ * one picture each from different other letters, in random order.
+ */
+export function connectPictures(item: string, wordsOf: (ch: string) => number, total: number, targets: number, rnd: () => number = Math.random): PicRef[] {
+  const own = shuffle(Array.from({ length: wordsOf(item) }, (_, i) => i), rnd).slice(0, targets).map((word) => ({ ch: item, word }));
+  const others = distractorLetters(item, total - own.length).map((ch) => ({ ch, word: Math.floor(rnd() * wordsOf(ch)) }));
+  return shuffle([...own, ...others], rnd);
+}

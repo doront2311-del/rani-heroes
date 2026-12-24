@@ -12,6 +12,13 @@ export type TraceOptions = {
   minPrecision: number; // share of the ink that must lie near the template
   minStrokeCoverage: number; // every stroke must be covered at least this much
   mirrorMargin: number;
+  /**
+   * Blank writing: no guide is shown, so he may write the letter bigger, smaller or elsewhere.
+   * The ink is first moved and scaled (same proportions) onto the template's box.
+   */
+  scaleFree?: boolean;
+  /** Smallest ink size (in box units) that is scaled up; a dot or a tap is not a letter. */
+  minInkSize?: number;
 };
 
 export type TraceCheck = {
@@ -88,10 +95,35 @@ function fit(template: Pt[][], ink: Pt[][], tol: number) {
   return { tSamples, inkSamples, coverage, precision, strokeMin };
 }
 
+type Box = { x0: number; y0: number; x1: number; y1: number };
+function box(lines: Pt[][]): Box {
+  const pts = lines.flat();
+  return {
+    x0: Math.min(...pts.map((p) => p[0])), y0: Math.min(...pts.map((p) => p[1])),
+    x1: Math.max(...pts.map((p) => p[0])), y1: Math.max(...pts.map((p) => p[1])),
+  };
+}
+
+/**
+ * Move and scale the ink onto the template's box, keeping its proportions: the bigger side of the
+ * ink matches the bigger side of the template, and the centers meet.
+ */
+export function fitInkToTemplate(template: Pt[][], ink: Pt[][], minInkSize = 12): Pt[][] {
+  const t = box(template);
+  const i = box(ink);
+  const inkSize = Math.max(i.x1 - i.x0, i.y1 - i.y0);
+  if (inkSize < minInkSize) return ink;
+  const k = Math.max(t.x1 - t.x0, t.y1 - t.y0) / inkSize;
+  const [tcx, tcy] = [(t.x0 + t.x1) / 2, (t.y0 + t.y1) / 2];
+  const [icx, icy] = [(i.x0 + i.x1) / 2, (i.y0 + i.y1) / 2];
+  return ink.map((l) => l.map(([x, y]) => [tcx + (x - icx) * k, tcy + (y - icy) * k] as Pt));
+}
+
 export const mirrorX = (lines: Pt[][]): Pt[][] => lines.map((l) => l.map(([x, y]) => [100 - x, y] as Pt));
 
 export function checkTrace(template: Pt[][], ink: Pt[][], o: TraceOptions): TraceCheck {
-  const strokes = ink.filter((s) => s.length > 0);
+  const drawn = ink.filter((s) => s.length > 0);
+  const strokes = o.scaleFree && drawn.length > 0 ? fitInkToTemplate(template, drawn, o.minInkSize) : drawn;
   const empty: TraceCheck = { result: "fail", score: 0, coverage: 0, precision: 0, orderOk: false, directionOk: false, directionHint: false };
   if (strokes.length === 0) return empty;
 

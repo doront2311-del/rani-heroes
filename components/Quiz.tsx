@@ -5,7 +5,7 @@ import { say, sfx } from "@/lib/audio";
 import { CONFIG } from "@/lib/config";
 import { LETTER_BY_CH, lk } from "@/lib/content/letters";
 import { visualStage } from "@/lib/economy";
-import { distractorLetters } from "@/lib/game/pick";
+import { connectPictures, distractorLetters } from "@/lib/game/pick";
 import { applyQuiz, QUIZ_STAGES, quizLetters, quizMission, stagePassed, type QuizStage } from "@/lib/game/quiz";
 import { heroLevel } from "@/lib/game/state";
 import { logEvent } from "@/lib/storage";
@@ -17,10 +17,9 @@ import { LevelBar } from "./LevelBar";
 import { TapTarget } from "./TapTarget";
 import type { GameProps } from "./Mission";
 import { CatchGame } from "./games/CatchGame";
-import { MemoryGame } from "./games/MemoryGame";
 import { PictureGame } from "./games/PictureGame";
 import { WriteGame } from "./games/WriteGame";
-import { mistake, praise, shuffle, wordKey } from "./games/ladder";
+import { likeKey, mistake, praise, shuffle, wordKey } from "./games/ladder";
 
 /** Choose the letter for the quiz. ✓ = passed before; 🔒 = not practiced yet. */
 export function QuizPick() {
@@ -59,7 +58,7 @@ export function QuizPick() {
 }
 
 const STAGE_ICON: Record<QuizStage, string> = {
-  name: "👂", sound: "🔤", picToLetter: "🖼️", letterToPic: "🔎", bubbles: "🫧", findAll: "👆", memory: "🃏", write: "✏️",
+  name: "👂", sound: "🔤", picToLetter: "🖼️", letterToPic: "🔎", bubbles: "🫧", findAll: "👆", connect: "〰️", write: "✏️",
 };
 
 export function Quiz({ item }: { item: string }) {
@@ -82,8 +81,8 @@ export function Quiz({ item }: { item: string }) {
   // Each stage opens with a card: its number, its icon and what to do. ▶ starts it.
   useEffect(() => {
     if (playing) return;
-    say([...(stageIdx === 0 ? ["quiz_start", `${k}_say`] : []), `quiz_stage_${stageIdx + 1}`]);
-  }, [stageIdx, playing, k]);
+    say([...(stageIdx === 0 ? ["quiz_start", `${k}_say`] : []), stage === "connect" ? "quiz_stage_connect" : `quiz_stage_${stageIdx + 1}`]);
+  }, [stageIdx, playing, k, stage]);
 
   function stageDone() {
     const ok = stagePassed(stage, mistakes.current);
@@ -148,7 +147,7 @@ export function Quiz({ item }: { item: string }) {
             {stage === "letterToPic" && <PictureGame {...props} level={2} rounds={CONFIG.quiz.pictureRounds} />}
             {stage === "bubbles" && <CatchGame {...props} level={lv("catch") as 1 | 2 | 3} rounds={CONFIG.quiz.bubbleRounds} />}
             {stage === "findAll" && <FindAll {...props} />}
-            {stage === "memory" && <MemoryGame {...props} level={1} />}
+            {stage === "connect" && <Connect {...props} />}
             {stage === "write" && <WriteGame {...props} level={lv("write") as 1 | 2 | 3} rounds={1} blank />}
           </div>
         )}
@@ -275,6 +274,130 @@ function FindAll({ item, onAnswer, onDone, cheer }: GameProps) {
               className={`flex h-[20vh] w-[20vh] items-center justify-center rounded-2xl shadow-xl transition ${found.includes(i) ? "bg-green-400 text-white ring-4 ring-white" : "bg-white text-indigo-900"} ${wrong === i ? "wiggle" : ""} ${hint ? "golden-glow" : ""}`}>
               <LetterGlyph ch={ch} size="13vh" color={found.includes(i) ? "#fff" : undefined} />
             </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+type XY = [number, number];
+
+/** The letter in the middle, pictures below: draw a line from the letter to every picture that starts with it. */
+function Connect({ item, onAnswer, onDone, cheer }: GameProps) {
+  const k = lk(item);
+  const pics = useMemo(() => connectPictures(item, (ch) => LETTER_BY_CH[ch].words.length, CONFIG.quiz.connectPictures, CONFIG.quiz.connectTargets), [item]);
+  const targets = pics.filter((p) => p.ch === item).length;
+  const box = useRef<HTMLDivElement>(null);
+  const [linked, setLinked] = useState<{ i: number; a: XY; b: XY }[]>([]);
+  const [drag, setDrag] = useState<{ start: string; a: XY; b: XY; moved: boolean } | null>(null);
+  const [misses, setMisses] = useState(0);
+  const [wrong, setWrong] = useState<number | null>(null);
+  const done = useRef(false);
+  const prompt = ["connect_go", `${k}_say`];
+  useEffect(() => { say(prompt); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const local = (x: number, y: number): XY => {
+    const r = box.current!.getBoundingClientRect();
+    return [x - r.left, y - r.top];
+  };
+  const center = (node: string): XY => {
+    const el = box.current!.querySelector(`[data-node="${node}"]`)!.getBoundingClientRect();
+    return local(el.left + el.width / 2, el.top + el.height / 2);
+  };
+  /** The node under the pen, or the nearest one if the line ends close to it. */
+  function nodeAt(x: number, y: number): string | null {
+    const hit = document.elementFromPoint(x, y)?.closest("[data-node]")?.getAttribute("data-node");
+    if (hit) return hit;
+    const p = local(x, y);
+    let best: string | null = null;
+    let bd: number = CONFIG.quiz.connectSnapPx;
+    for (const n of ["letter", ...pics.map((_, i) => `pic-${i}`)]) {
+      const c = center(n);
+      const d = Math.hypot(c[0] - p[0], c[1] - p[1]);
+      if (d < bd) { bd = d; best = n; }
+    }
+    return best;
+  }
+  const picKey = (i: number) => wordKey(lk(pics[i].ch), pics[i].word);
+
+  function tapNode(node: string) {
+    sfx.tap();
+    if (node === "letter") say(`${k}_say`);
+    else say(picKey(Number(node.slice(4))));
+  }
+
+  function link(i: number) {
+    if (done.current || linked.some((l) => l.i === i)) return;
+    const ok = pics[i].ch === item;
+    onAnswer(item, ok, linked.length + misses + 1);
+    const p = pics[i];
+    if (ok) {
+      const next = [...linked, { i, a: center("letter"), b: center(`pic-${i}`) }];
+      setLinked(next);
+      sfx.coin();
+      if (next.length >= targets) {
+        done.current = true;
+        cheer();
+        praise([picKey(i)]);
+        setTimeout(() => onDone({ accuracy: 1, outcomes: [] }), 1800);
+      } else say([picKey(i), likeKey(k, p.word)]);
+      return;
+    }
+    const m = misses + 1;
+    setMisses(m);
+    setWrong(i);
+    setTimeout(() => setWrong(null), 500);
+    mistake(m, [picKey(i), ...prompt]);
+  }
+
+  function down(e: React.PointerEvent) {
+    const node = (e.target as Element).closest("[data-node]")?.getAttribute("data-node");
+    if (!node) return;
+    box.current!.setPointerCapture(e.pointerId);
+    const a = center(node);
+    setDrag({ start: node, a, b: local(e.clientX, e.clientY), moved: false });
+  }
+  function move(e: React.PointerEvent) {
+    if (!drag) return;
+    const b = local(e.clientX, e.clientY);
+    setDrag({ ...drag, b, moved: drag.moved || Math.hypot(b[0] - drag.a[0], b[1] - drag.a[1]) > CONFIG.quiz.connectMinDragPx });
+  }
+  function up(e: React.PointerEvent) {
+    if (!drag) return;
+    const d = drag;
+    setDrag(null);
+    if (!d.moved) return tapNode(d.start);
+    const end = nodeAt(e.clientX, e.clientY);
+    if (!end || end === d.start) return;
+    // A line counts in either direction: letter → picture or picture → letter.
+    if (d.start === "letter" && end.startsWith("pic-")) link(Number(end.slice(4)));
+    else if (end === "letter" && d.start.startsWith("pic-")) link(Number(d.start.slice(4)));
+  }
+
+  return (
+    <div ref={box} className="relative flex h-full touch-none select-none flex-col items-center justify-center gap-[9vh]" aria-label="connect"
+      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)}>
+      <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+        {linked.map((l) => <line key={l.i} x1={l.a[0]} y1={l.a[1]} x2={l.b[0]} y2={l.b[1]} stroke="#4ade80" strokeWidth="12" strokeLinecap="round" />)}
+        {drag?.moved && <line x1={drag.a[0]} y1={drag.a[1]} x2={drag.b[0]} y2={drag.b[1]} stroke="#fde047" strokeWidth="10" strokeLinecap="round" strokeDasharray="2 18" />}
+      </svg>
+      <div className="flex items-center gap-6">
+        <div data-node="letter" aria-label="connect-letter" className="relative z-10 flex h-[28vh] w-[28vh] items-center justify-center rounded-[2rem] bg-white text-indigo-900 shadow-2xl ring-8 ring-yellow-300">
+          <LetterGlyph ch={item} size="20vh" />
+        </div>
+        <button type="button" aria-label="replay" onClick={() => say(prompt)} onPointerDown={(e) => e.stopPropagation()}
+          className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full bg-white/25 text-4xl ring-4 ring-white/50 active:scale-95">🔊</button>
+      </div>
+      <div className="flex gap-[1.6vw]">
+        {pics.map((p, i) => {
+          const on = linked.some((l) => l.i === i);
+          const hint = misses >= 2 && p.ch === item && !on;
+          return (
+            <div key={i} data-node={`pic-${i}`} aria-label={`connect-pic-${p.ch}`} data-linked={on || undefined}
+              className={`relative z-10 flex h-[17vh] w-[17vh] items-center justify-center rounded-3xl text-[11vh] shadow-xl transition ${on ? "bg-green-100 ring-[6px] ring-green-400" : "bg-white/90"} ${wrong === i ? "wiggle" : ""} ${hint ? "golden-glow" : ""}`}>
+              {LETTER_BY_CH[p.ch].words[p.word].pic}
+            </div>
           );
         })}
       </div>

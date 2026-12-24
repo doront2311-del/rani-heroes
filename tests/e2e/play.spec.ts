@@ -32,11 +32,11 @@ test("city → letters world → mission → ברקים → buy in the shop", as
 
   // not enough ברקים for the cape (10): nothing is bought
   await tap2(page, "place-shop");
-  await page.getByLabel("shop-cape").click();
-  await page.getByLabel("shop-cape").click();
-  await expect(page.getByLabel("shop-cape")).not.toHaveAttribute("data-owned");
+  await page.getByLabel("shop-cape", { exact: true }).click();
+  await page.getByLabel("shop-cape", { exact: true }).click();
+  await expect(page.getByLabel("shop-cape", { exact: true })).not.toHaveAttribute("data-owned");
   await expect(page.getByLabel("coins")).toHaveAttribute("data-coins", "6");
-  await expect(page.getByLabel("shop-wings")).toHaveAttribute("data-locked", "true");
+  await expect(page.getByLabel("shop-cape_star", { exact: true })).toHaveAttribute("data-locked", "true"); // level 2
 
   // progress survives a reload (saved on the tablet)
   await page.reload();
@@ -136,24 +136,36 @@ test("level quiz: pick a practiced letter, play 8 stages, pass → ✓ on the le
   await page.locator('[aria-label^="cell-"]:not([aria-label="cell-ו"])').first().click();
   for (let i = 0; i < 4; i++) await page.getByLabel("cell-ו").nth(i).click();
   await page.waitForTimeout(1700);
-  await start("memory");
-  await shot("stage-memory");
-  const letters = await page.locator('[aria-label^="card-letter-"]').evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")!.slice(12)));
-  for (const ch of letters) {
-    await page.getByLabel(`card-letter-${ch}`).click();
-    await page.getByLabel(`card-pic-${ch}`).click();
-    await page.waitForTimeout(900);
-  }
-  await page.waitForTimeout(1800);
+  await start("connect");
+  await shot("stage-connect");
+  const centerOf = async (loc: ReturnType<Page["locator"]>) => { const r = (await loc.boundingBox())!; return [r.x + r.width / 2, r.y + r.height / 2] as const; };
+  const drawLine = async (from: ReturnType<Page["locator"]>, to: ReturnType<Page["locator"]>) => {
+    await page.mouse.move(...(await centerOf(from)));
+    await page.mouse.down();
+    await page.mouse.move(...(await centerOf(to)), { steps: 12 });
+    await page.mouse.up();
+  };
+  const theLetter = page.getByLabel("connect-letter");
+  // one wrong line is still a pass
+  await drawLine(theLetter, page.locator('[aria-label^="connect-pic-"]:not([aria-label="connect-pic-ו"])').first());
+  await expect(page.locator("[data-linked]")).toHaveCount(0);
+  // a line drawn from the picture to the letter counts too
+  await drawLine(page.getByLabel("connect-pic-ו").nth(0), theLetter);
+  await drawLine(theLetter, page.getByLabel("connect-pic-ו").nth(1));
+  await expect(page.locator("[data-linked]")).toHaveCount(2);
+  await shot("stage-connect-lines");
+  await drawLine(theLetter, page.getByLabel("connect-pic-ו").nth(2));
+  await page.waitForTimeout(2200);
   await start("write");
   const pad = page.getByLabel("writing-pad");
   await expect(page.locator("[data-stage=blank]")).toHaveCount(1);
   const b = (await pad.boundingBox())!;
   const at = (x: number, y: number) => [b.x + (b.width * x) / 100, b.y + (b.height * y) / 100] as const;
-  await page.mouse.move(...at(42, 15));
+  // smaller than the hidden template and off to the side: still the right shape
+  await page.mouse.move(...at(20, 40));
   await page.mouse.down();
-  await page.mouse.move(...at(52, 15), { steps: 8 });
-  await page.mouse.move(...at(52, 85), { steps: 30 });
+  await page.mouse.move(...at(25, 40), { steps: 6 });
+  await page.mouse.move(...at(25, 75), { steps: 20 });
   await page.mouse.up();
   await shot("stage-write");
 
@@ -165,4 +177,53 @@ test("level quiz: pick a practiced letter, play 8 stages, pass → ✓ on the le
   await page.getByLabel("next").click();
   await expect(page.getByLabel("quiz-letter-ו").locator("[data-passed]")).toBeVisible();
   await shot("pick-passed");
+});
+
+test("shop: hero level, heroes apart, category tabs from open to locked; one item per category", async ({ page }) => {
+  const shot = async (name: string) => { if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/shop-${name}.png` }); };
+  await page.goto("/");
+  // A hero at level 3 with ברקים to spend (saved state on the tablet).
+  await page.evaluate(() => new Promise<void>((resolve) => {
+    const req = indexedDB.open("rani-heroes", 1);
+    req.onupgradeneeded = () => req.result.createObjectStore("kv");
+    req.onsuccess = () => {
+      const tx = req.result.transaction("kv", "readwrite");
+      tx.objectStore("kv").put({ coins: 100, heroes: { sufa: { stars: 130 } } }, "state");
+      tx.oncomplete = () => resolve();
+    };
+  }));
+  await page.reload();
+  await page.getByLabel("start").click();
+  await page.getByLabel("skip").click();
+  await tap2(page, "place-shop");
+  await expect(page.getByLabel("hero-level")).toHaveAttribute("data-level", "3");
+  await expect(page.getByLabel("shop-heroes", { exact: true }).getByLabel("shop-hero:sufa", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("shop-items", { exact: true }).locator("[aria-label^=shop-hero]")).toHaveCount(0);
+  await expect(page.getByLabel("shop-tab-cape")).toHaveAttribute("data-active", "true");
+  await expect(page.getByLabel("shop-items", { exact: true }).locator("button")).toHaveCount(10);
+  await shot("capes");
+  // level 3: open up to cape_bolt, locked from cape_flame (level 5)
+  await expect(page.getByLabel("shop-cape_bolt", { exact: true })).not.toHaveAttribute("data-locked");
+  await expect(page.getByLabel("shop-cape_flame", { exact: true })).toHaveAttribute("data-locked", "true");
+  await expect(page.getByLabel("shop-cape_flame", { exact: true }).getByLabel("level-5")).toBeVisible();
+
+  await page.getByLabel("shop-cape", { exact: true }).click();
+  await page.getByLabel("shop-cape", { exact: true }).click();
+  await expect(page.getByLabel("shop-cape", { exact: true })).toHaveAttribute("data-worn", "true");
+  await page.getByLabel("shop-cape_blue", { exact: true }).click();
+  await page.getByLabel("shop-cape_blue", { exact: true }).click();
+  await expect(page.getByLabel("shop-cape_blue", { exact: true })).toHaveAttribute("data-worn", "true");
+  await expect(page.getByLabel("shop-cape", { exact: true })).not.toHaveAttribute("data-worn");
+  await expect(page.getByLabel("coins")).toHaveAttribute("data-coins", "80");
+
+  for (const tab of ["face", "shoes", "hat", "power"]) {
+    await page.getByLabel(`shop-tab-${tab}`).click();
+    await expect(page.getByLabel(`shop-tab-${tab}`)).toHaveAttribute("data-active", "true");
+    await expect(page.getByLabel("shop-items", { exact: true }).locator("button")).toHaveCount(10);
+    await shot(tab);
+  }
+  await page.getByLabel("shop-power_bubbles", { exact: true }).click();
+  await page.getByLabel("shop-power_bubbles", { exact: true }).click();
+  await expect(page.getByLabel("shop-power_bubbles", { exact: true })).toHaveAttribute("data-worn", "true");
+  await shot("bought");
 });

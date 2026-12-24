@@ -145,9 +145,12 @@ export function applyBuy(s: GameState, itemId: string) {
   return { state, result };
 }
 
+/** Put an owned item on, or take it off. Putting one on takes off the other item of its category. */
 export function toggleWear(s: GameState, itemId: string): GameState {
   if (!s.owned.includes(itemId)) return s;
-  return { ...s, worn: s.worn.includes(itemId) ? s.worn.filter((w) => w !== itemId) : [...s.worn, itemId] };
+  if (s.worn.includes(itemId)) return { ...s, worn: s.worn.filter((w) => w !== itemId) };
+  const cat = SHOP_BY_ID[itemId]?.cat;
+  return { ...s, worn: [...s.worn.filter((w) => !cat || SHOP_BY_ID[w]?.cat !== cat), itemId] };
 }
 
 export function selectHero(s: GameState, id: HeroId): GameState {

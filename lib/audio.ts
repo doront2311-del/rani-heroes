@@ -4,9 +4,14 @@
 import { LINES } from "./voice/lines";
 
 let available: Set<string> | null = null;
+// Playback rate per generated line, so it matches the pace of the recorded ones (scripts/voice.ts).
+const rates = new Map<string, number>();
 const ready = fetch("/audio/manifest.json")
   .then((r) => (r.ok ? r.json() : {}))
-  .then((m) => { available = new Set(Array.isArray(m) ? m : Object.keys(m)); })
+  .then((m) => {
+    available = new Set(Array.isArray(m) ? m : Object.keys(m));
+    if (!Array.isArray(m)) for (const [k, e] of Object.entries(m as Record<string, { rate?: number }>)) if (e.rate && e.rate !== 1) rates.set(k, e.rate);
+  })
   .catch(() => { available = new Set(); });
 
 let token = 0;
@@ -38,6 +43,8 @@ function playFile(key: string, my: number): Promise<void> {
   return new Promise((resolve) => {
     if (my !== token) return resolve();
     const a = new Audio(`/audio/${key}.mp3`);
+    a.preservesPitch = true; // faster, same voice
+    a.playbackRate = rates.get(key) ?? 1;
     current = a;
     a.onended = () => resolve();
     a.onerror = () => { tts(LINES[key] ?? "", my).then(resolve); };

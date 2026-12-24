@@ -1,6 +1,8 @@
 // Every tunable value of the game lives here (SPEC: config tables per story).
 
 export const CONFIG = {
+  // Generated lines play faster to match the recorded pace (seconds per spoken letter).
+  voice: { secPerLetter: 0.155, maxRate: 1.4, minLettersForPace: 6 },
   nav: { secondTapWindowMs: 4000, minIconPx: 64 },
   session: { softLimitMin: 15, extendMin: 5, idleEndMin: 5, gripReminderMs: 5000 },
   golden: { perWorld: 1, coinMultiplier: 2 },
@@ -21,6 +23,8 @@ export const CONFIG = {
     minPrecision: 0.7,
     minStrokeCoverage: 0.5,
     mirrorMargin: 0.1,
+    // Blank writing compares the shape only (any size or place); smaller ink than this is not scaled.
+    minInkSize: 12,
     // Ms after the pen lifts before the drawing is checked.
     idleCheckMs: 1300,
     // Stage of each writing round, per level: dots → faint → blank.
@@ -42,8 +46,13 @@ export const CONFIG = {
   quiz: {
     stages: 8,
     passAt: 7, // stages passed out of 8
-    stageMistakes: 1, // wrong taps allowed in a stage (first or second try)
-    memoryMistakes: 3,
+    stageMistakes: 1, // wrong taps or lines allowed in a stage
+    mistakesByStage: {}, // a different allowance for one stage, e.g. { connect: 2 }
+    // "Draw a line": the letter in the middle, pictures below; some start with the letter.
+    connectPictures: 6,
+    connectTargets: 3,
+    connectSnapPx: 90, // a line that ends this close to a picture counts as reaching it
+    connectMinDragPx: 24, // shorter than this is a tap (says the name), not a line
     choiceRounds: 3, // questions in each "pick the letter" stage
     choices: 4,
     bubbleRounds: 3,

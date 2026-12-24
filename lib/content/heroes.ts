@@ -30,30 +30,64 @@ export const HEROES: Record<HeroId, Hero> = {
 export const HERO_ROSTER: HeroId[] = ["sufa", "nitzotz", "magneta", "til"];
 
 export type ShopKind = "hero" | "gear" | "power";
+/** Shop tabs. The hero wears one item from each category at a time. */
+export type ShopCategory = "cape" | "face" | "shoes" | "hat" | "power";
+export const SHOP_CATEGORIES: { id: ShopCategory; icon: string; name: string }[] = [
+  { id: "cape", icon: "🦸", name: "גְּלִימוֹת" },
+  { id: "face", icon: "🥽", name: "מַסֵּכוֹת וּמִשְׁקָפַיִם" },
+  { id: "shoes", icon: "👟", name: "נַעֲלַיִם" },
+  { id: "hat", icon: "👑", name: "כּוֹבָעִים וּכְתָרִים" },
+  { id: "power", icon: "✨", name: "כּוֹחוֹת" },
+];
 export type Lock = { level: number } | { knownLetters: number } | null;
-export type ShopItem = { id: string; kind: ShopKind; name: string; female?: boolean; price: number; lock: Lock; icon: string };
+export type ShopItem = { id: string; kind: ShopKind; cat?: ShopCategory; name: string; female?: boolean; price: number; lock: Lock; icon: string };
 
 const heroPrice = [0, 30, 40, 50];
 const heroLock = [0, 2, 4, 6];
+
+// Each category: three items open from the start, then rarer ones by hero level, low to high.
+// Items from mvp keep their price (their voice line says it). [id, name, price, level (0 = open)]
+const ITEMS: Record<ShopCategory, [string, string, number, number][]> = {
+  cape: [
+    ["cape", "גְּלִימָה", 10, 0], ["cape_blue", "גְּלִימָה כְּחֻלָּה", 10, 0], ["cape_green", "גְּלִימָה יְרֻקָּה", 12, 0],
+    ["cape_star", "גְּלִימַת כּוֹכָבִים", 12, 2], ["cape_bolt", "גְּלִימַת בָּרָק", 15, 3], ["cape_flame", "גְּלִימַת אֵשׁ", 15, 5],
+    ["goldcape", "גְּלִימַת זָהָב", 20, 7], ["cape_rainbow", "גְּלִימַת קֶשֶׁת", 20, 9], ["cape_night", "גְּלִימַת לַיְלָה", 25, 11],
+    ["cape_diamond", "גְּלִימַת יַהֲלוֹמִים", 30, 14],
+  ],
+  face: [
+    ["mask", "מַסֵּכָה", 10, 0], ["mask_red", "מַסֵּכָה אֲדֻמָּה", 10, 0], ["goggles", "מִשְׁקְפֵי מְהִירוּת", 12, 0],
+    ["sunglasses", "מִשְׁקְפֵי שֶׁמֶשׁ", 12, 2], ["mask_bolt", "מַסֵּכַת בָּרָק", 15, 3], ["glasses_star", "מִשְׁקְפֵי כּוֹכָבִים", 15, 5],
+    ["glasses_heart", "מִשְׁקְפֵי לֵב", 20, 7], ["visor", "מִשְׁקְפֵי לֵייזֶר", 20, 9], ["mask_gold", "מַסֵּכַת זָהָב", 25, 11],
+    ["mask_rainbow", "מַסֵּכַת קֶשֶׁת", 30, 14],
+  ],
+  shoes: [
+    ["shoes_blue", "נַעֲלַיִם כְּחֻלּוֹת", 8, 0], ["shoes_green", "נַעֲלַיִם יְרֻקּוֹת", 10, 0], ["shoes", "נַעֲלֵי רִיצָה", 12, 0],
+    ["shoes_yellow", "נַעֲלַיִם צְהֻבּוֹת", 12, 2], ["boots", "מַגָּפַיִם", 15, 3], ["shoes_light", "נַעֲלֵי אוֹר", 15, 5],
+    ["shoes_wing", "נַעֲלַיִם עִם כְּנָפַיִם", 20, 7], ["shoes_rocket", "נַעֲלֵי טִיל", 20, 9], ["shoes_gold", "נַעֲלֵי זָהָב", 25, 11],
+    ["shoes_bolt", "נַעֲלֵי בָּרָק", 30, 14],
+  ],
+  hat: [
+    ["cap", "כּוֹבַע מִצְחִיָּה", 8, 0], ["headband", "סֶרֶט רִיצָה", 10, 0], ["helmet", "קַסְדָּה", 12, 0],
+    ["antenna", "אַנְטֶנּוֹת", 12, 2], ["helmet_bolt", "קַסְדַּת בָּרָק", 15, 3], ["crown", "כֶּתֶר", 15, 5],
+    ["hat_star", "כּוֹבַע כּוֹכָבִים", 20, 7], ["helmet_gold", "קַסְדַּת זָהָב", 20, 9], ["halo", "טַבַּעַת אוֹר", 25, 11],
+    ["crown_diamond", "כֶּתֶר יַהֲלוֹמִים", 30, 14],
+  ],
+  power: [
+    ["power_bubbles", "בּוּעוֹת", 8, 0], ["power_hearts", "לְבָבוֹת", 10, 0], ["power_trail", "שֹׁבֶל אוֹר", 12, 0],
+    ["power_stars", "כּוֹכָבִים", 12, 2], ["power_rainbow", "קֶשֶׁת צְבָעִים", 12, 3], ["sparks", "נִיצוֹצוֹת", 15, 5],
+    ["wings", "כְּנָפַיִם", 15, 7], ["power_electric", "זֶרֶם חַשְׁמַל", 20, 9], ["power_fire", "שֹׁבֶל אֵשׁ", 25, 11],
+    ["wings_gold", "כַּנְפֵי זָהָב", 30, 14],
+  ],
+};
 
 export const SHOP: ShopItem[] = [
   ...HERO_ROSTER.map((id, i): ShopItem => ({
     id: `hero:${id}`, kind: "hero", name: HEROES[id].name, female: HEROES[id].female,
     price: heroPrice[i], lock: heroLock[i] > 0 ? { level: heroLock[i] } : null, icon: "🦸",
   })),
-  // Open from the start: something to buy after the first missions.
-  { id: "cape", kind: "gear", name: "גְּלִימָה", female: true, price: 10, lock: null, icon: "🧣" },
-  { id: "mask", kind: "gear", name: "מַסֵּכָה", female: true, price: 10, lock: null, icon: "🎭" },
-  { id: "goggles", kind: "gear", name: "מִשְׁקְפֵי מְהִירוּת", price: 12, lock: null, icon: "🥽" },
-  { id: "shoes", kind: "gear", name: "נַעֲלֵי רִיצָה", female: true, price: 12, lock: null, icon: "👟" },
-  // Locked by the hero's level (stars), then bought with ברקים.
-  { id: "sparks", kind: "gear", name: "נִיצוֹצוֹת", price: 15, lock: { level: 2 }, icon: "✨" },
-  { id: "wings", kind: "gear", name: "כְּנָפַיִם", female: true, price: 15, lock: { level: 3 }, icon: "🪽" },
-  { id: "crown", kind: "gear", name: "כֶּתֶר", price: 15, lock: { level: 4 }, icon: "👑" },
-  { id: "goldcape", kind: "gear", name: "גְּלִימַת זָהָב", female: true, price: 20, lock: { level: 5 }, icon: "🏅" },
-  { id: "power_trail", kind: "power", name: "שֹׁבֶל אוֹר", price: 12, lock: { level: 2 }, icon: "☄️" },
-  { id: "power_rainbow", kind: "power", name: "קֶשֶׁת צְבָעִים", female: true, price: 12, lock: { level: 5 }, icon: "🌈" },
-  { id: "power_stars", kind: "power", name: "כּוֹכָבִים", price: 12, lock: { level: 6 }, icon: "🌟" },
+  ...SHOP_CATEGORIES.flatMap(({ id: cat, icon }) => ITEMS[cat].map(([id, name, price, level]): ShopItem => ({
+    id, kind: cat === "power" ? "power" : "gear", cat, name, price, lock: level > 0 ? { level } : null, icon,
+  }))),
 ];
 
 export const SHOP_BY_ID: Record<string, ShopItem> = Object.fromEntries(SHOP.map((s) => [s.id, s]));

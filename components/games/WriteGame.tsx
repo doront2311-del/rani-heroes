@@ -132,6 +132,9 @@ export function WriteGame({ item, level, onDone, onAnswer, cheer, setProgress, r
       minPrecision: CONFIG.trace.minPrecision,
       minStrokeCoverage: CONFIG.trace.minStrokeCoverage,
       mirrorMargin: CONFIG.trace.mirrorMargin,
+      // Without a guide the size and place are his: compare the shape only.
+      scaleFree: stage === "blank",
+      minInkSize: CONFIG.trace.minInkSize,
     };
     const r: TraceCheck = checkTrace(letter.strokes, ink.current, o);
     logEvent("trace_completed", { item_id: item, stage, level, score: Math.round(r.score * 100) / 100, result: r.result });

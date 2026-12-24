@@ -23,7 +23,7 @@ describe("game state", () => {
     s = selectHero(s, HERO_ROSTER[1]);
     expect(heroLevel(s, HERO_ROSTER[1])).toBe(1);
     expect(maxHeroLevel(s)).toBe(3);
-    expect(applyBuy(s, "sparks").result.ok).toBe(true);
+    expect(applyBuy(s, "cape_bolt").result.ok).toBe(true); // locked at level 3
   });
   it("a mission adds coins, stars and records the outcome", () => {
     const r = applyMission(initialState(), mission(), D1);
@@ -53,6 +53,16 @@ describe("game state", () => {
     s = applyBuy({ ...s, coins: 10 }, "cape").state;
     s = toggleWear(s, "cape");
     expect(s.worn).toEqual(["cape"]);
+  });
+  it("the hero wears one item per category: a new cape replaces the old one", () => {
+    let s = { ...initialState(), coins: 100 };
+    for (const id of ["cape", "cape_blue", "mask"]) s = applyBuy(s, id).state;
+    s = toggleWear(toggleWear(s, "cape"), "mask");
+    expect(s.worn).toEqual(["cape", "mask"]);
+    s = toggleWear(s, "cape_blue");
+    expect(s.worn).toEqual(["mask", "cape_blue"]);
+    s = toggleWear(s, "cape_blue");
+    expect(s.worn).toEqual(["mask"]);
   });
   it("a double buy does not charge twice", () => {
     let s = { ...initialState(), coins: 15 };
