@@ -27,7 +27,7 @@ test("city → letters world → mission → ברקים → buy in the shop", as
   await expect(reward).toHaveAttribute("data-stars", "3");
   await expect(reward).toHaveAttribute("data-coins", "6"); // golden mission: double
   await page.getByLabel("next").click();
-  await page.getByLabel("home").click();
+  await page.getByLabel("back").click(); // world → city
   await expect(page.getByLabel("coins")).toHaveAttribute("data-coins", "6");
 
   // not enough ברקים for the cape (10): nothing is bought
@@ -43,6 +43,29 @@ test("city → letters world → mission → ברקים → buy in the shop", as
   await page.getByLabel("start").click();
   await page.getByLabel("skip").click();
   await expect(page.getByLabel("coins")).toHaveAttribute("data-coins", "6");
+});
+
+test("back goes one step: mission → world → city", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("start").click();
+  await page.getByLabel("skip").click();
+  await tap2(page, "place-letters");
+  await tap2(page, "game-catch");
+  await page.getByLabel("back").click();
+  await expect(page.locator("main")).toHaveAttribute("data-screen", "world");
+  await page.getByLabel("back").click();
+  await expect(page.locator("main")).toHaveAttribute("data-screen", "city");
+});
+
+test("hero room: tap the hero, pick an owned hero; locked ones show their level", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("start").click();
+  await page.getByLabel("skip").click();
+  await page.getByLabel("hero").click();
+  await expect(page.getByLabel("pick-sufa")).toHaveAttribute("data-owned", "true");
+  await expect(page.getByLabel("pick-nitzotz").getByLabel("level-2")).toBeVisible();
+  await page.getByLabel("pick-sufa").click();
+  await expect(page.getByLabel("hero-picker")).toHaveCount(0);
 });
 
 test("writing: a finger does not draw; the pen does", async ({ page }) => {

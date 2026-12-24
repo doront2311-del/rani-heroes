@@ -9,7 +9,7 @@ import { logEvent } from "@/lib/storage";
 import type { ItemOutcome } from "@/lib/game/state";
 import { useGame } from "../GameContext";
 import type { GameProps } from "../Mission";
-import { likeKey, mistake, praise } from "./ladder";
+import { likeKey, mistake, praise, wordKey } from "./ladder";
 
 type Stage = "dots" | "faint" | "blank";
 const QUALITY = [1, 0.7, 0.4, 0.2]; // by attempt number of the first success
@@ -40,11 +40,12 @@ export function WriteGame({ item, level, onDone, onAnswer, cheer, setProgress }:
 
   useEffect(() => { setProgress(rep, reps); }, [rep, reps, setProgress]);
 
-  // Each round: name, sound and a different example word, playing while he writes.
-  useEffect(() => {
-    const i = rep % letter.words.length;
-    say(rep === 0 ? [`${k}_intro`, `${k}_sound`] : [`${k}_say`, `${k}_sound`, likeKey(k, i)]);
-  }, [rep, k, letter.words.length]);
+  // Each round: name, sound and a different example word (its name, then "X, like Y"), playing while he writes.
+  const roundLines = (r: number) => {
+    const i = r % letter.words.length;
+    return r === 0 ? [`${k}_intro`, `${k}_sound`] : [`${k}_say`, `${k}_sound`, wordKey(k, i), likeKey(k, i)];
+  };
+  useEffect(() => { say(roundLines(rep)); }, [rep, k]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const c = canvas.current!;
@@ -178,9 +179,12 @@ export function WriteGame({ item, level, onDone, onAnswer, cheer, setProgress }:
   return (
     <div className="flex h-full items-center justify-center gap-[3vw]" data-stage={stage} data-rep={rep}>
       <div className="flex flex-col items-center gap-3">
-        <button type="button" aria-label="word-picture" onClick={() => say(likeKey(k, rep % letter.words.length))}
-          className="flex h-[22vh] w-[22vh] items-center justify-center rounded-3xl bg-white/90 text-[15vh] shadow-xl">{word.pic}</button>
-        <button type="button" aria-label="clear" onClick={clearInk} className="flex h-20 w-20 items-center justify-center rounded-full bg-white/20 text-4xl">🔄</button>
+        <button type="button" aria-label="word-picture" onClick={() => say([wordKey(k, rep % letter.words.length), likeKey(k, rep % letter.words.length)])}
+          className="flex h-[22vh] w-[22vh] items-center justify-center rounded-3xl bg-white/90 text-[15vh] shadow-xl active:scale-95">{word.pic}</button>
+        <button type="button" aria-label="replay" onClick={() => say(roundLines(rep))}
+          className="flex h-20 w-20 items-center justify-center rounded-full bg-white/25 text-4xl ring-4 ring-white/50 active:scale-95">🔊</button>
+        <button type="button" aria-label="clear" onClick={() => { clearInk(); if (idle.current) clearTimeout(idle.current); sfx.whoosh(); say("erase"); }}
+          className="flex h-20 w-20 items-center justify-center rounded-full bg-white/25 text-4xl ring-4 ring-white/50 active:scale-95">🧽</button>
       </div>
       <div ref={box} className={`relative aspect-square h-[82vh] rounded-[2rem] bg-white shadow-2xl ${flash === "ok" ? "ring-[10px] ring-green-400" : "ring-4 ring-white/50"}`}>
         <Guide strokes={letter.strokes} stage={stage} arrows={arrows} demo={showDemo} />

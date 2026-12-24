@@ -1,7 +1,7 @@
 // Every tunable value of the game lives here (SPEC: config tables per story).
 
 export const CONFIG = {
-  nav: { secondTapWindowMs: 4000, minIconPx: 64, homeLongPressMs: 1200 },
+  nav: { secondTapWindowMs: 4000, minIconPx: 64 },
   session: { softLimitMin: 15, extendMin: 5, idleEndMin: 5, gripReminderMs: 5000 },
   golden: { perWorld: 1, coinMultiplier: 2 },
   mission: { items: [4, 6] as [number, number] },
@@ -38,7 +38,7 @@ export const CONFIG = {
   levels: { first: 30, step: 90, visualEvery: 5, nearHintAt: 0.8 },
   economy: { coinsByStars: [1, 2, 3] as [number, number, number] },
   memory: { pairsByLevel: { 1: 3, 2: 4, 3: 5 } as Record<1 | 2 | 3, number> },
-  catch: { itemsPerMission: 5, speedByLevel: { 1: 14, 2: 10, 3: 7 } as Record<1 | 2 | 3, number> },
+  catch: { itemsPerMission: 5, speedByLevel: { 1: 14, 2: 10, 3: 7 } as Record<1 | 2 | 3, number>, bubblesByLevel: { 1: 4, 2: 5, 3: 6 } as Record<1 | 2 | 3, number> },
   picture: { itemsPerMission: 4, choicesByLevel: { 1: 3, 2: 4, 3: 4 } as Record<1 | 2 | 3, number> },
   parent: { gateHoldMs: 3000 },
 } as const;

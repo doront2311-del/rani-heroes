@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { CONFIG } from "@/lib/config";
 import { say, sfx } from "@/lib/audio";
-import { useGame } from "./GameContext";
+import { useGame, type Screen } from "./GameContext";
 
 export function Coins({ value }: { value?: number }) {
   const { state } = useGame();
@@ -14,22 +14,15 @@ export function Coins({ value }: { value?: number }) {
   );
 }
 
-/** Home: a plain tap, or a long press inside a mission so it is not hit by mistake. */
-export function HomeButton({ longPress = false, onHome }: { longPress?: boolean; onHome?: () => void }) {
+/** Back one step: a single tap, on every screen except the city (parent's rule, 2026-12-24). */
+export function BackButton({ to }: { to: Screen }) {
   const { go } = useGame();
-  const [holding, setHolding] = useState(false);
-  const t = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const home = () => { sfx.whoosh(); if (onHome) onHome(); else { go({ name: "city" }); say("home"); } };
-  if (!longPress) {
-    return <button type="button" aria-label="home" onClick={home} className="flex h-20 w-20 items-center justify-center rounded-full bg-white/20 text-5xl ring-2 ring-white/50">🏠</button>;
-  }
-  const down = () => { setHolding(true); t.current = setTimeout(() => { setHolding(false); home(); }, CONFIG.nav.homeLongPressMs); };
-  const up = () => { setHolding(false); if (t.current) clearTimeout(t.current); };
   return (
-    <button type="button" aria-label="home" onPointerDown={down} onPointerUp={up} onPointerLeave={up} onPointerCancel={up}
-      className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/15 text-4xl ring-2 ring-white/40">
-      🏠
-      {holding && <span className="hold-ring absolute inset-0 rounded-full" style={{ ["--hold" as string]: `${CONFIG.nav.homeLongPressMs}ms` }} />}
+    <button type="button" aria-label="back" onClick={() => { sfx.whoosh(); go(to); say("back"); }}
+      className="flex h-20 w-20 items-center justify-center rounded-full bg-white/25 shadow-lg ring-4 ring-white/60 active:scale-95">
+      <svg viewBox="0 0 40 40" width="46" height="46" aria-hidden>
+        <path d="M8 20 H30 M21 10 L31 20 L21 30" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </button>
   );
 }

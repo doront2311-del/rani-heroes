@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buy, isUnlocked, levelFromStars, levelProgress, missionReward, starsFor, starsForLevel, visualStage } from "@/lib/economy";
-import { SHOP_BY_ID } from "@/lib/content/heroes";
+import { SHOP, SHOP_BY_ID } from "@/lib/content/heroes";
 import { CONFIG } from "@/lib/config";
 
 const L = CONFIG.levels;
@@ -37,11 +37,18 @@ describe("shop", () => {
     expect(buy(SHOP_BY_ID.cape, wallet({ coins: 9 }))).toEqual({ ok: false, reason: "coins" });
   });
   it("cannot buy a level-locked item", () => {
-    expect(buy(SHOP_BY_ID.wings, wallet({ maxHeroLevel: 4 }))).toEqual({ ok: false, reason: "locked" });
+    expect(buy(SHOP_BY_ID.wings, wallet({ maxHeroLevel: 2 }))).toEqual({ ok: false, reason: "locked" });
+    expect(buy(SHOP_BY_ID.wings, wallet({ maxHeroLevel: 3 })).ok).toBe(true);
   });
-  it("cannot buy a milestone-locked item", () => {
-    expect(buy(SHOP_BY_ID.crown, wallet({ knownLetters: 10 }))).toEqual({ ok: false, reason: "locked" });
-    expect(isUnlocked(SHOP_BY_ID.crown.lock, wallet({ knownLetters: 11 }))).toBe(true);
+  it("a milestone lock (still supported) opens with known letters", () => {
+    expect(isUnlocked({ knownLetters: 11 }, wallet({ knownLetters: 10 }))).toBe(false);
+    expect(isUnlocked({ knownLetters: 11 }, wallet({ knownLetters: 11 }))).toBe(true);
+  });
+  it("at the start there are several things to buy, and the rest is locked by hero level", () => {
+    const start = wallet({ coins: 1000, maxHeroLevel: 1 });
+    const open = SHOP.filter((i) => i.price > 0 && isUnlocked(i.lock, start));
+    expect(open.length).toBeGreaterThanOrEqual(4);
+    for (const i of SHOP) if (i.lock) expect("level" in i.lock, i.id).toBe(true);
   });
   it("cannot buy the same item twice", () => {
     const first = buy(SHOP_BY_ID.cape, wallet());

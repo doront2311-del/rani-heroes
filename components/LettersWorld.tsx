@@ -7,7 +7,7 @@ import { LETTER_BY_CH, lk } from "@/lib/content/letters";
 import { pickItem } from "@/lib/learning";
 import type { GameId } from "@/lib/game/state";
 import { useGame } from "./GameContext";
-import { Coins, HomeButton } from "./Chrome";
+import { BackButton, Coins } from "./Chrome";
 import { TapTarget } from "./TapTarget";
 
 const GAMES: { id: GameId; icon: string; voice: string; color: string }[] = [
@@ -40,7 +40,7 @@ export function LettersWorld() {
   return (
     <div className="world-bg relative flex h-full w-full items-center justify-center gap-[5vw] px-10">
       <div className="absolute right-4 top-4"><Coins /></div>
-      <div className="absolute left-4 top-4"><HomeButton /></div>
+      <div className="absolute left-4 top-4"><BackButton to={{ name: "city" }} /></div>
 
       <button type="button" aria-label="today-letter" onClick={() => say([`${k}_say`, `${k}_sound`])}
         className={`flex h-[52vh] w-[52vh] items-center justify-center rounded-[3rem] bg-white text-indigo-900 shadow-2xl ${goldenOpen ? "golden-glow" : ""}`}

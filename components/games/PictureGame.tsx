@@ -7,7 +7,7 @@ import { CONFIG } from "@/lib/config";
 import { LETTERS, LETTER_BY_CH, lk } from "@/lib/content/letters";
 import type { ItemOutcome } from "@/lib/game/state";
 import type { GameProps } from "../Mission";
-import { likeKey, mistake, praise, randInt, shuffle, wordKey } from "./ladder";
+import { likeKey, randInt, shuffle, wordKey } from "./ladder";
 
 export function PictureGame({ item, level, onDone, onAnswer, cheer, setProgress }: GameProps) {
   const letter = LETTER_BY_CH[item];
@@ -40,7 +40,9 @@ export function PictureGame({ item, level, onDone, onAnswer, cheer, setProgress 
       setRight(true);
       cheer();
       sfx.coin();
-      praise([likeKey(k, wi)]);
+      sfx.success();
+      // The picture's name first, then "X, like <word>!".
+      say([wordKey(k, wi), likeKey(k, wi)]);
       setTimeout(() => {
         setRight(false);
         setAttempt(0);
@@ -50,8 +52,9 @@ export function PictureGame({ item, level, onDone, onAnswer, cheer, setProgress 
       return;
     }
     setAttempt(a);
-    say(c.key); // name the picture he chose, then help
-    setTimeout(() => mistake(a, [`${k}_like_q`]), 900);
+    // Name the picture he chose, then the gentle help, as one sequence so nothing is cut off.
+    sfx.soft();
+    say([c.key, a <= 1 ? "try_again" : a === 2 ? "hint" : "together", `${k}_like_q`]);
   }
 
   return (

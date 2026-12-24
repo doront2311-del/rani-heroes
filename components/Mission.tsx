@@ -7,7 +7,7 @@ import { CONFIG } from "@/lib/config";
 import { visualStage } from "@/lib/economy";
 import { heroLevel } from "@/lib/game/state";
 import { useGame } from "./GameContext";
-import { HomeButton } from "./Chrome";
+import { BackButton } from "./Chrome";
 import { Hero } from "./Hero";
 import { LevelBar } from "./LevelBar";
 import { WriteGame } from "./games/WriteGame";
@@ -73,7 +73,7 @@ export function Mission({ game, item, golden }: { game: GameId; item: string; go
   const stars = state.heroes[state.activeHero]?.stars ?? 0;
   return (
     <div className="mission-bg relative flex h-full w-full">
-      <div className="absolute left-4 top-4 z-20"><HomeButton longPress /></div>
+      <div className="absolute left-4 top-4 z-20"><BackButton to={{ name: "world" }} /></div>
       <div className="absolute inset-x-0 top-4 z-10 flex justify-center gap-3" aria-label="mission-progress">
         {Array.from({ length: progress[1] }, (_, i) => (
           <span key={i} className={`h-5 w-5 rounded-full ${i < progress[0] ? "bg-yellow-300" : "bg-white/25"}`} />

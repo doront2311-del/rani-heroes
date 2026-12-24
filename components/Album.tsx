@@ -7,14 +7,14 @@ import { CONFIG } from "@/lib/config";
 import { LETTER_BY_CH, lk } from "@/lib/content/letters";
 import { rec } from "@/lib/game/state";
 import { useGame } from "./GameContext";
-import { HomeButton } from "./Chrome";
+import { BackButton } from "./Chrome";
 
 export function Album() {
   const { state } = useGame();
   useEffect(() => { say("album_hi"); }, []);
   return (
     <div className="album-bg relative flex h-full w-full flex-col items-center justify-center gap-6 p-8" aria-label="album">
-      <div className="absolute left-4 top-4"><HomeButton /></div>
+      <div className="absolute left-4 top-4"><BackButton to={{ name: "city" }} /></div>
       <div className="grid grid-cols-11 gap-3" dir="rtl">
         {CONFIG.letters.order.map((ch) => {
           const known = rec(state, ch).state === "known";

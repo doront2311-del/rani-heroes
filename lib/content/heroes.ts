@@ -41,17 +41,19 @@ export const SHOP: ShopItem[] = [
     id: `hero:${id}`, kind: "hero", name: HEROES[id].name, female: HEROES[id].female,
     price: heroPrice[i], lock: heroLock[i] > 0 ? { level: heroLock[i] } : null, icon: "🦸",
   })),
+  // Open from the start: something to buy after the first missions.
   { id: "cape", kind: "gear", name: "גְּלִימָה", female: true, price: 10, lock: null, icon: "🧣" },
   { id: "mask", kind: "gear", name: "מַסֵּכָה", female: true, price: 10, lock: null, icon: "🎭" },
-  { id: "goggles", kind: "gear", name: "מִשְׁקְפֵי מְהִירוּת", price: 12, lock: { level: 2 }, icon: "🥽" },
-  { id: "shoes", kind: "gear", name: "נַעֲלֵי רִיצָה", female: true, price: 12, lock: { level: 2 }, icon: "👟" },
-  { id: "sparks", kind: "gear", name: "נִיצוֹצוֹת", price: 15, lock: { level: 3 }, icon: "✨" },
-  { id: "wings", kind: "gear", name: "כְּנָפַיִם", female: true, price: 15, lock: { level: 5 }, icon: "🪽" },
-  { id: "crown", kind: "gear", name: "כֶּתֶר", price: 15, lock: { knownLetters: 11 }, icon: "👑" },
-  { id: "goldcape", kind: "gear", name: "גְּלִימַת זָהָב", female: true, price: 20, lock: { knownLetters: 22 }, icon: "🏅" },
-  { id: "power_trail", kind: "power", name: "שֹׁבֶל אוֹר", price: 12, lock: { level: 3 }, icon: "☄️" },
+  { id: "goggles", kind: "gear", name: "מִשְׁקְפֵי מְהִירוּת", price: 12, lock: null, icon: "🥽" },
+  { id: "shoes", kind: "gear", name: "נַעֲלֵי רִיצָה", female: true, price: 12, lock: null, icon: "👟" },
+  // Locked by the hero's level (stars), then bought with ברקים.
+  { id: "sparks", kind: "gear", name: "נִיצוֹצוֹת", price: 15, lock: { level: 2 }, icon: "✨" },
+  { id: "wings", kind: "gear", name: "כְּנָפַיִם", female: true, price: 15, lock: { level: 3 }, icon: "🪽" },
+  { id: "crown", kind: "gear", name: "כֶּתֶר", price: 15, lock: { level: 4 }, icon: "👑" },
+  { id: "goldcape", kind: "gear", name: "גְּלִימַת זָהָב", female: true, price: 20, lock: { level: 5 }, icon: "🏅" },
+  { id: "power_trail", kind: "power", name: "שֹׁבֶל אוֹר", price: 12, lock: { level: 2 }, icon: "☄️" },
   { id: "power_rainbow", kind: "power", name: "קֶשֶׁת צְבָעִים", female: true, price: 12, lock: { level: 5 }, icon: "🌈" },
-  { id: "power_stars", kind: "power", name: "כּוֹכָבִים", price: 12, lock: { level: 7 }, icon: "🌟" },
+  { id: "power_stars", kind: "power", name: "כּוֹכָבִים", price: 12, lock: { level: 6 }, icon: "🌟" },
 ];
 
 export const SHOP_BY_ID: Record<string, ShopItem> = Object.fromEntries(SHOP.map((s) => [s.id, s]));

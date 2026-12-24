@@ -1,23 +1,16 @@
 "use client";
 import { LetterGlyph } from "@/components/LetterGlyph";
 // E2 catch: bubbles with letters float up; tap the letter you heard (SPEC S3).
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { say, sfx } from "@/lib/audio";
 import { CONFIG } from "@/lib/config";
 import { lk } from "@/lib/content/letters";
 import type { ItemOutcome } from "@/lib/game/state";
 import type { GameProps } from "../Mission";
-import { mistake, praise, rand, shuffle } from "./ladder";
+import { mistake, praise, shuffle } from "./ladder";
+import { distractorLetters, layout } from "@/lib/game/pick";
 
 const COLORS = ["bg-sky-400", "bg-pink-400", "bg-amber-400", "bg-lime-400", "bg-violet-400"];
-
-export function distractorLetters(item: string, n: number): string[] {
-  const order: readonly string[] = CONFIG.letters.order;
-  const i = order.indexOf(item);
-  // Nearby letters in the learning order first: those are the ones he is learning now.
-  const near = order.filter((c) => c !== item).sort((a, b) => Math.abs(order.indexOf(a) - i) - Math.abs(order.indexOf(b) - i));
-  return shuffle(near.slice(0, n + 2)).slice(0, n);
-}
 
 export function CatchGame({ item, level, onDone, onAnswer, cheer, setProgress }: GameProps) {
   const total = CONFIG.catch.itemsPerMission;
@@ -31,10 +24,24 @@ export function CatchGame({ item, level, onDone, onAnswer, cheer, setProgress }:
   const k = lk(item);
   const speed = CONFIG.catch.speedByLevel[level];
 
-  const bubbles = useMemo(() => {
-    const letters = shuffle([item, ...distractorLetters(item, level === 1 ? 2 : 3)]);
-    return letters.map((ch, i) => ({ ch, col: i, delay: -(0.35 + rand() * 0.25) * CONFIG.catch.speedByLevel[level] + i * 0.4, color: COLORS[(i + wave) % COLORS.length] }));
-  }, [item, level, wave]);
+  const count = CONFIG.catch.bubblesByLevel[level];
+  const makeRound = (avoidSlot: number | null, w: number) => {
+    const letters = shuffle([item, ...distractorLetters(item, count - 1)]);
+    const t = letters.indexOf(item);
+    const pos = layout(count, t, avoidSlot);
+    return {
+      targetSlot: pos[t].slot,
+      bubbles: letters.map((ch, i) => ({
+        ch,
+        right: 3 + pos[i].slot * (80 / count) + pos[i].jitter,
+        // Each bubble starts at its own height, so the target is not always level with the others.
+        delay: -(0.15 + pos[i].phase * 0.6) * speed,
+        color: COLORS[(i + w) % COLORS.length],
+      })),
+    };
+  };
+  const [round, setRound] = useState(() => makeRound(null, 0));
+  const bubbles = round.bubbles;
 
   useEffect(() => { setProgress(n, total); }, [n, total, setProgress]);
   useEffect(() => { say(`${k}_find`); }, [n, k]);
@@ -54,7 +61,7 @@ export function CatchGame({ item, level, onDone, onAnswer, cheer, setProgress }:
         setPopped(null);
         setAttempt(0);
         if (n + 1 >= total) onDone({ accuracy: firstTries.current / total, outcomes: outcomes.current });
-        else { setN(n + 1); setWave((w) => w + 1); }
+        else { setN(n + 1); setWave((w) => w + 1); setRound((r) => makeRound(r.targetSlot, wave + 1)); }
       }, 1300);
       return;
     }
@@ -71,9 +78,9 @@ export function CatchGame({ item, level, onDone, onAnswer, cheer, setProgress }:
         const faded = attempt >= 3 && b.ch !== item;
         return (
           <button key={`${wave}-${i}`} type="button" aria-label={`bubble-${b.ch}`} onClick={() => tap(i, b.ch)}
-            className={`bubble absolute flex h-[24vh] w-[24vh] items-center justify-center rounded-full text-[15vh] font-black text-white shadow-xl ring-4 ring-white/60 ${b.color} ${popped === i ? "bubble-pop" : ""} ${shake === i ? "wiggle" : ""} ${hint ? "golden-glow" : ""} ${faded ? "opacity-30" : ""}`}
-            style={{ right: `${6 + b.col * (88 / bubbles.length)}%`, animationDuration: `${speed}s`, animationDelay: `${b.delay}s`, animationPlayState: popped !== null || attempt >= 3 ? "paused" : "running" }}>
-            <LetterGlyph ch={b.ch} size="15vh" color="#fff" weight={13} />
+            className={`bubble absolute flex h-[21vh] w-[21vh] items-center justify-center rounded-full text-[13vh] font-black text-white shadow-xl ring-4 ring-white/60 ${b.color} ${popped === i ? "bubble-pop" : ""} ${shake === i ? "wiggle" : ""} ${hint ? "golden-glow" : ""} ${faded ? "opacity-30" : ""}`}
+            style={{ right: `${b.right}%`, animationDuration: `${speed}s`, animationDelay: `${b.delay}s`, animationPlayState: popped !== null || attempt >= 3 ? "paused" : "running" }}>
+            <LetterGlyph ch={b.ch} size="13vh" color="#fff" weight={13} />
           </button>
         );
       })}

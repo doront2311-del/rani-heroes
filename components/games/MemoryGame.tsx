@@ -6,7 +6,7 @@ import { say, sfx } from "@/lib/audio";
 import { CONFIG } from "@/lib/config";
 import { LETTER_BY_CH, lk } from "@/lib/content/letters";
 import type { GameProps } from "../Mission";
-import { distractorLetters } from "./CatchGame";
+import { distractorLetters } from "@/lib/game/pick";
 import { shuffle } from "./ladder";
 
 type Card = { id: number; ch: string; face: "letter" | "pic" };

@@ -8,8 +8,9 @@ import { isUnlocked, visualStage } from "@/lib/economy";
 import { applyBuy, heroLevel, knownLetters, maxHeroLevel, selectHero, toggleWear } from "@/lib/game/state";
 import { logEvent } from "@/lib/storage";
 import { useGame } from "./GameContext";
-import { Coins, HomeButton } from "./Chrome";
+import { BackButton, Coins } from "./Chrome";
 import { Hero } from "./Hero";
+import { LevelBadge } from "./LevelBar";
 import { now } from "./games/ladder";
 
 export function Shop() {
@@ -47,7 +48,7 @@ export function Shop() {
     }
     if (!isUnlocked(item.lock, wallet)) {
       sfx.soft();
-      say([voiceFor(item), item.lock && "level" in item.lock ? "locked_level" : "locked_letters"]);
+      say([voiceFor(item), item.lock && "level" in item.lock ? `locked_level_${item.lock.level}` : "locked_letters"]);
       return;
     }
     if (!second) { sfx.tap(); say(voiceFor(item)); setArmed(item.id); armedAt.current = now(); return; }
@@ -66,7 +67,7 @@ export function Shop() {
 
   return (
     <div className="shop-bg relative flex h-full w-full" aria-label="shop">
-      <div className="absolute left-4 top-4 z-10"><HomeButton /></div>
+      <div className="absolute left-4 top-4 z-10"><BackButton to={{ name: "city" }} /></div>
       <div className="absolute right-4 top-4 z-10"><Coins /></div>
       <div className="flex w-[30vw] flex-col items-center justify-center">
         <div className={celebrate ? "levelup" : ""}>
@@ -92,9 +93,7 @@ export function Shop() {
               {locked && (
                 <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-2xl bg-slate-900/60">
                   <span className="text-6xl">🔒</span>
-                  {item.lock && "level" in item.lock
-                    ? <span className="rounded-full bg-amber-400 px-3 text-2xl font-black text-indigo-950" dir="ltr">⭐ {item.lock.level}</span>
-                    : <span className="rounded-full bg-amber-400 px-3 text-2xl">📒</span>}
+                  {item.lock && "level" in item.lock && <LevelBadge level={item.lock.level} size={52} />}
                 </span>
               )}
             </button>
