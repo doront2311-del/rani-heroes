@@ -14,6 +14,9 @@ import { WriteGame } from "./games/WriteGame";
 import { CatchGame } from "./games/CatchGame";
 import { PictureGame } from "./games/PictureGame";
 import { MemoryGame } from "./games/MemoryGame";
+import { PuzzleGame } from "./games/PuzzleGame";
+import { SoundsGame } from "./games/SoundsGame";
+import { DragGame } from "./games/DragGame";
 
 export type GameProps = {
   item: string;
@@ -36,11 +39,13 @@ export function Mission({ game, item, golden }: { game: GameId; item: string; go
   const startedAt = useRef(startedAtMs);
   const itemsDone = useRef(0);
   const finished = useRef(false);
+  const left = useRef(false); // he went back: a late timer must not open the reward screen
   const lastAnswerAt = useRef(startedAtMs);
   const level = state.difficulty[game]?.level ?? 1;
   const [mood, setMood] = useState<"stand" | "cheer">("stand");
   const [progress, setProgressState] = useState<[number, number]>([0, 1]);
 
+  useEffect(() => { left.current = false; return () => { left.current = true; }; }, []);
   useEffect(() => {
     logEvent("mission_started", { mission_id: missionId, world: "letters", game, item_id: item, level, golden });
     return () => {
@@ -52,14 +57,14 @@ export function Mission({ game, item, golden }: { game: GameId; item: string; go
     item,
     level,
     cheer: () => { setMood("cheer"); setTimeout(() => setMood("stand"), 1200); },
-    setProgress: (d, t) => { itemsDone.current = d; setProgressState([d, t]); },
+    setProgress: (d, t) => { itemsDone.current = d; /* same numbers → no new render, or games would loop */ setProgressState((p) => (p[0] === d && p[1] === t ? p : [d, t])); },
     onAnswer: (itemId, correct, attempt) => {
       const now = Date.now();
       logEvent("item_answered", { mission_id: id.current, item_id: itemId, correct, attempt, ms: now - lastAnswerAt.current });
       lastAnswerAt.current = now;
     },
     onDone: ({ accuracy, outcomes }) => {
-      if (finished.current) return;
+      if (finished.current || left.current) return;
       finished.current = true;
       const mission: MissionResult = { world: "letters", game, item, accuracy, golden, outcomes };
       const applied = applyMission(state, mission, today());
@@ -83,13 +88,16 @@ export function Mission({ game, item, golden }: { game: GameId; item: string; go
           <span key={i} className={`h-5 w-5 rounded-full ${i < progress[0] ? "bg-yellow-300" : "bg-white/25"}`} />
         ))}
       </div>
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         {game === "write" && <WriteGame {...props} />}
         {game === "catch" && <CatchGame {...props} />}
         {game === "picture" && <PictureGame {...props} />}
         {game === "memory" && <MemoryGame {...props} />}
+        {game === "puzzle" && <PuzzleGame {...props} />}
+        {game === "sounds" && <SoundsGame {...props} />}
+        {game === "drag" && <DragGame {...props} />}
       </div>
-      <aside className="flex w-[17vw] flex-col items-center justify-end gap-3 pb-6">
+      <aside className="flex w-[17vw] shrink-0 flex-col items-center justify-end gap-3 pb-6">
         <Hero id={state.activeHero} worn={state.worn} stage={visualStage(heroLevel(state, state.activeHero), CONFIG.levels)} size={150} pose={mood} />
         <LevelBar stars={stars} width={170} />
       </aside>

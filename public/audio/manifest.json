@@ -59,6 +59,12 @@
   "source": "generated",
   "rate": 1.4
  },
+ "drag_go": {
+  "text": "תִּגְרֹר אֶת הַתְּמוּנָה לָאוֹת שֶׁלָּהּ!",
+  "file": "drag_go.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "en_apple": {
   "text": "apple!",
   "file": "en_apple.mp3",
@@ -262,6 +268,12 @@
   "source": "generated",
   "rate": 1.4
  },
+ "game_drag": {
+  "text": "לִגְרֹר תְּמוּנוֹת! תִּגַּע עוֹד פַּעַם.",
+  "file": "game_drag.mp3",
+  "source": "generated",
+  "rate": 1.09
+ },
  "game_memory": {
   "text": "מִשְׂחַק זִכָּרוֹן! תִּגַּע עוֹד פַּעַם.",
   "file": "game_memory.mp3",
@@ -274,11 +286,23 @@
   "source": "generated",
   "rate": 1.26
  },
+ "game_puzzle": {
+  "text": "לִבְנוֹת אֶת הָאוֹת! תִּגַּע עוֹד פַּעַם.",
+  "file": "game_puzzle.mp3",
+  "source": "generated",
+  "rate": 1.37
+ },
  "game_quiz": {
   "text": "בֹּחַן אוֹתִיּוֹת! תִּגַּע עוֹד פַּעַם.",
   "file": "game_quiz.mp3",
   "source": "generated",
   "rate": 1
+ },
+ "game_sounds": {
+  "text": "לוּחַ צְלִילִים! תִּגַּע עוֹד פַּעַם.",
+  "file": "game_sounds.mp3",
+  "source": "generated",
+  "rate": 1.15
  },
  "game_write": {
   "text": "לִכְתֹּב אֶת הָאוֹת! תִּגַּע עוֹד פַּעַם.",
@@ -622,6 +646,66 @@
   "source": "generated",
   "rate": 1.22
  },
+ "l1488_like_10": {
+  "text": "אָלֶף, כְּמוֹ אִמָּא!",
+  "file": "l1488_like_10.mp3",
+  "source": "generated",
+  "rate": 1.38
+ },
+ "l1488_like_11": {
+  "text": "אָלֶף, כְּמוֹ אֵשׁ!",
+  "file": "l1488_like_11.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1488_like_12": {
+  "text": "אָלֶף, כְּמוֹ אֶבֶן!",
+  "file": "l1488_like_12.mp3",
+  "source": "generated",
+  "rate": 1.32
+ },
+ "l1488_like_13": {
+  "text": "אָלֶף, כְּמוֹ אַרְנָב!",
+  "file": "l1488_like_13.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1488_like_14": {
+  "text": "אָלֶף, כְּמוֹ אֹרֶז!",
+  "file": "l1488_like_14.mp3",
+  "source": "generated",
+  "rate": 1.32
+ },
+ "l1488_like_15": {
+  "text": "אָלֶף, כְּמוֹ אֹהֶל!",
+  "file": "l1488_like_15.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1488_like_16": {
+  "text": "אָלֶף, כְּמוֹ אֱגוֹז!",
+  "file": "l1488_like_16.mp3",
+  "source": "generated",
+  "rate": 1.34
+ },
+ "l1488_like_17": {
+  "text": "אָלֶף, כְּמוֹ אֻכְמָנִיּוֹת!",
+  "file": "l1488_like_17.mp3",
+  "source": "generated",
+  "rate": 1.15
+ },
+ "l1488_like_18": {
+  "text": "אָלֶף, כְּמוֹ אֲפַרְסֵק!",
+  "file": "l1488_like_18.mp3",
+  "source": "generated",
+  "rate": 1.22
+ },
+ "l1488_like_19": {
+  "text": "אָלֶף, כְּמוֹ אָבוֹקָדוֹ!",
+  "file": "l1488_like_19.mp3",
+  "source": "generated",
+  "rate": 1.12
+ },
  "l1488_like_2": {
   "text": "אָלֶף, כְּמוֹ אוֹטוֹבּוּס!",
   "file": "l1488_like_2.mp3",
@@ -633,6 +717,42 @@
   "file": "l1488_like_3.mp3",
   "source": "generated",
   "rate": 1.33
+ },
+ "l1488_like_4": {
+  "text": "אָלֶף, כְּמוֹ אֲנָנָס!",
+  "file": "l1488_like_4.mp3",
+  "source": "generated",
+  "rate": 1.39
+ },
+ "l1488_like_5": {
+  "text": "אָלֶף, כְּמוֹ אַגָּס!",
+  "file": "l1488_like_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1488_like_6": {
+  "text": "אָלֶף, כְּמוֹ אֹזֶן!",
+  "file": "l1488_like_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1488_like_7": {
+  "text": "אָלֶף, כְּמוֹ אַף!",
+  "file": "l1488_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1488_like_8": {
+  "text": "אָלֶף, כְּמוֹ אֶצְבַּע!",
+  "file": "l1488_like_8.mp3",
+  "source": "generated",
+  "rate": 1.39
+ },
+ "l1488_like_9": {
+  "text": "אָלֶף, כְּמוֹ אַבָּא!",
+  "file": "l1488_like_9.mp3",
+  "source": "generated",
+  "rate": 1.4
  },
  "l1488_like_q": {
   "text": "הָאוֹת אָלֶף. אָלֶף, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -699,6 +819,66 @@
   "source": "generated",
   "rate": 1.4
  },
+ "l1489_like_10": {
+  "text": "בֵּית, כְּמוֹ בְּרוֹקוֹלִי!",
+  "file": "l1489_like_10.mp3",
+  "source": "generated",
+  "rate": 1.31
+ },
+ "l1489_like_11": {
+  "text": "בֵּית, כְּמוֹ בֵּייגָלֶה!",
+  "file": "l1489_like_11.mp3",
+  "source": "generated",
+  "rate": 1.03
+ },
+ "l1489_like_12": {
+  "text": "בֵּית, כְּמוֹ בֵּית סֵפֶר!",
+  "file": "l1489_like_12.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1489_like_13": {
+  "text": "בֵּית, כְּמוֹ בַּטָּרִיָּה!",
+  "file": "l1489_like_13.mp3",
+  "source": "generated",
+  "rate": 1.08
+ },
+ "l1489_like_14": {
+  "text": "בֵּית, כְּמוֹ בַּרְבּוּר!",
+  "file": "l1489_like_14.mp3",
+  "source": "generated",
+  "rate": 1.36
+ },
+ "l1489_like_15": {
+  "text": "בֵּית, כְּמוֹ בֶּרֶז!",
+  "file": "l1489_like_15.mp3",
+  "source": "generated",
+  "rate": 1.32
+ },
+ "l1489_like_16": {
+  "text": "בֵּית, כְּמוֹ בּוּמֶרַנְג!",
+  "file": "l1489_like_16.mp3",
+  "source": "generated",
+  "rate": 1.25
+ },
+ "l1489_like_17": {
+  "text": "בֵּית, כְּמוֹ בָּטָטָה!",
+  "file": "l1489_like_17.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1489_like_18": {
+  "text": "בֵּית, כְּמוֹ בָּאוּלִינְג!",
+  "file": "l1489_like_18.mp3",
+  "source": "generated",
+  "rate": 1.23
+ },
+ "l1489_like_19": {
+  "text": "בֵּית, כְּמוֹ בֻּבָּה!",
+  "file": "l1489_like_19.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
  "l1489_like_2": {
   "text": "בֵּית, כְּמוֹ בַּיִת!",
   "file": "l1489_like_2.mp3",
@@ -710,6 +890,42 @@
   "file": "l1489_like_3.mp3",
   "source": "generated",
   "rate": 1.24
+ },
+ "l1489_like_4": {
+  "text": "בֵּית, כְּמוֹ בַּקְבּוּק!",
+  "file": "l1489_like_4.mp3",
+  "source": "generated",
+  "rate": 1.03
+ },
+ "l1489_like_5": {
+  "text": "בֵּית, כְּמוֹ בֵּיצָה!",
+  "file": "l1489_like_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1489_like_6": {
+  "text": "בֵּית, כְּמוֹ בֹּרֶג!",
+  "file": "l1489_like_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1489_like_7": {
+  "text": "בֵּית, כְּמוֹ בּוּם!",
+  "file": "l1489_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1489_like_8": {
+  "text": "בֵּית, כְּמוֹ בָּצָל!",
+  "file": "l1489_like_8.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1489_like_9": {
+  "text": "בֵּית, כְּמוֹ בֹּטֶן!",
+  "file": "l1489_like_9.mp3",
+  "source": "generated",
+  "rate": 1.4
  },
  "l1489_like_q": {
   "text": "הָאוֹת בֵּית. בֵּית, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -776,6 +992,60 @@
   "source": "generated",
   "rate": 1.25
  },
+ "l1490_like_10": {
+  "text": "גִּימֶל, כְּמוֹ גַּלְשָׁן!",
+  "file": "l1490_like_10.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1490_like_11": {
+  "text": "גִּימֶל, כְּמוֹ גּוֹזָל!",
+  "file": "l1490_like_11.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1490_like_12": {
+  "text": "גִּימֶל, כְּמוֹ גַּרְזֶן!",
+  "file": "l1490_like_12.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1490_like_13": {
+  "text": "גִּימֶל, כְּמוֹ גַּמְבָּה!",
+  "file": "l1490_like_13.mp3",
+  "source": "generated",
+  "rate": 1.31
+ },
+ "l1490_like_14": {
+  "text": "גִּימֶל, כְּמוֹ גְּלוֹבּוּס!",
+  "file": "l1490_like_14.mp3",
+  "source": "generated",
+  "rate": 1.19
+ },
+ "l1490_like_15": {
+  "text": "גִּימֶל, כְּמוֹ גַּלְגִּלִּיּוֹת!",
+  "file": "l1490_like_15.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1490_like_16": {
+  "text": "גִּימֶל, כְּמוֹ גִּבּוֹר!",
+  "file": "l1490_like_16.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1490_like_17": {
+  "text": "גִּימֶל, כְּמוֹ גַּנֶּנֶת!",
+  "file": "l1490_like_17.mp3",
+  "source": "generated",
+  "rate": 1.31
+ },
+ "l1490_like_18": {
+  "text": "גִּימֶל, כְּמוֹ גָּזוֹז!",
+  "file": "l1490_like_18.mp3",
+  "source": "generated",
+  "rate": 1.36
+ },
  "l1490_like_2": {
   "text": "גִּימֶל, כְּמוֹ גֶּזֶר!",
   "file": "l1490_like_2.mp3",
@@ -787,6 +1057,42 @@
   "file": "l1490_like_3.mp3",
   "source": "generated",
   "rate": 1.12
+ },
+ "l1490_like_4": {
+  "text": "גִּימֶל, כְּמוֹ גֶּשֶׁם!",
+  "file": "l1490_like_4.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1490_like_5": {
+  "text": "גִּימֶל, כְּמוֹ גְּבִינָה!",
+  "file": "l1490_like_5.mp3",
+  "source": "generated",
+  "rate": 1.33
+ },
+ "l1490_like_6": {
+  "text": "גִּימֶל, כְּמוֹ גּוֹרִילָה!",
+  "file": "l1490_like_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "l1490_like_7": {
+  "text": "גִּימֶל, כְּמוֹ גֶּרֶב!",
+  "file": "l1490_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1490_like_8": {
+  "text": "גִּימֶל, כְּמוֹ גֶּשֶׁר!",
+  "file": "l1490_like_8.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1490_like_9": {
+  "text": "גִּימֶל, כְּמוֹ גּוֹלְף!",
+  "file": "l1490_like_9.mp3",
+  "source": "generated",
+  "rate": 1.36
  },
  "l1490_like_q": {
   "text": "הָאוֹת גִּימֶל. גִּימֶל, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -853,6 +1159,66 @@
   "source": "generated",
   "rate": 1.4
  },
+ "l1491_like_10": {
+  "text": "דָּלֶת, כְּמוֹ דֹּאַר!",
+  "file": "l1491_like_10.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_11": {
+  "text": "דָּלֶת, כְּמוֹ דְּבַשׁ!",
+  "file": "l1491_like_11.mp3",
+  "source": "generated",
+  "rate": 1.38
+ },
+ "l1491_like_12": {
+  "text": "דָּלֶת, כְּמוֹ דֶּשֶׁא!",
+  "file": "l1491_like_12.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_13": {
+  "text": "דָּלֶת, כְּמוֹ דַּיָּג!",
+  "file": "l1491_like_13.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_14": {
+  "text": "דָּלֶת, כְּמוֹ דְּלִי!",
+  "file": "l1491_like_14.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_15": {
+  "text": "דָּלֶת, כְּמוֹ דֶּקֶל!",
+  "file": "l1491_like_15.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_16": {
+  "text": "דָּלֶת, כְּמוֹ דַּיְסָה!",
+  "file": "l1491_like_16.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_17": {
+  "text": "דָּלֶת, כְּמוֹ דַּג זָהָב!",
+  "file": "l1491_like_17.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_18": {
+  "text": "דָּלֶת, כְּמוֹ דֻּבּוֹן!",
+  "file": "l1491_like_18.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_19": {
+  "text": "דָּלֶת, כְּמוֹ דְּיוֹנוֹן!",
+  "file": "l1491_like_19.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
  "l1491_like_2": {
   "text": "דָּלֶת, כְּמוֹ דְּבוֹרָה!",
   "file": "l1491_like_2.mp3",
@@ -862,6 +1228,42 @@
  "l1491_like_3": {
   "text": "דָּלֶת, כְּמוֹ דֶּלֶת!",
   "file": "l1491_like_3.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_4": {
+  "text": "דָּלֶת, כְּמוֹ דּוֹלְפִין!",
+  "file": "l1491_like_4.mp3",
+  "source": "generated",
+  "rate": 1.33
+ },
+ "l1491_like_5": {
+  "text": "דָּלֶת, כְּמוֹ דִּינוֹזָאוּר!",
+  "file": "l1491_like_5.mp3",
+  "source": "generated",
+  "rate": 1.18
+ },
+ "l1491_like_6": {
+  "text": "דָּלֶת, כְּמוֹ דֻּבְדְּבָן!",
+  "file": "l1491_like_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_7": {
+  "text": "דָּלֶת, כְּמוֹ דְּלַעַת!",
+  "file": "l1491_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_8": {
+  "text": "דָּלֶת, כְּמוֹ דֶּגֶל!",
+  "file": "l1491_like_8.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1491_like_9": {
+  "text": "דָּלֶת, כְּמוֹ דְּרָקוֹן!",
+  "file": "l1491_like_9.mp3",
   "source": "generated",
   "rate": 1.4
  },
@@ -930,6 +1332,18 @@
   "source": "generated",
   "rate": 1.07
  },
+ "l1492_like_10": {
+  "text": "הֵא, כְּמוֹ הוֹרִים!",
+  "file": "l1492_like_10.mp3",
+  "source": "generated",
+  "rate": 1.19
+ },
+ "l1492_like_11": {
+  "text": "הֵא, כְּמוֹ הִיבִּיסְקוּס!",
+  "file": "l1492_like_11.mp3",
+  "source": "generated",
+  "rate": 1.11
+ },
  "l1492_like_2": {
   "text": "הֵא, כְּמוֹ הִיפּוֹפּוֹטָם!",
   "file": "l1492_like_2.mp3",
@@ -941,6 +1355,42 @@
   "file": "l1492_like_3.mp3",
   "source": "generated",
   "rate": 1.16
+ },
+ "l1492_like_4": {
+  "text": "הֵא, כְּמוֹ הֹדוּ!",
+  "file": "l1492_like_4.mp3",
+  "source": "generated",
+  "rate": 1.35
+ },
+ "l1492_like_5": {
+  "text": "הֵא, כְּמוֹ הַר גַּעַשׁ!",
+  "file": "l1492_like_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1492_like_6": {
+  "text": "הֵא, כְּמוֹ הַפְתָּעָה!",
+  "file": "l1492_like_6.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1492_like_7": {
+  "text": "הֵא, כְּמוֹ הוֹקִי!",
+  "file": "l1492_like_7.mp3",
+  "source": "generated",
+  "rate": 1.32
+ },
+ "l1492_like_8": {
+  "text": "הֵא, כְּמוֹ הַצָּגָה!",
+  "file": "l1492_like_8.mp3",
+  "source": "generated",
+  "rate": 1.26
+ },
+ "l1492_like_9": {
+  "text": "הֵא, כְּמוֹ הַחְלָקָה!",
+  "file": "l1492_like_9.mp3",
+  "source": "generated",
+  "rate": 1
  },
  "l1492_like_q": {
   "text": "הָאוֹת הֵא. הֵא, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -1019,6 +1469,30 @@
   "source": "generated",
   "rate": 1.32
  },
+ "l1493_like_4": {
+  "text": "וָו, כְּמוֹ ווֹלִיבּוֹל!",
+  "file": "l1493_like_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "l1493_like_5": {
+  "text": "וָו, כְּמוֹ וִי!",
+  "file": "l1493_like_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1493_like_6": {
+  "text": "וָו, כְּמוֹ וָו!",
+  "file": "l1493_like_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1493_like_7": {
+  "text": "וָו, כְּמוֹ וָאן!",
+  "file": "l1493_like_7.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
  "l1493_like_q": {
   "text": "הָאוֹת וָו. וָו, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
   "file": "l1493_like_q.mp3",
@@ -1084,6 +1558,12 @@
   "source": "generated",
   "rate": 1.32
  },
+ "l1494_like_10": {
+  "text": "זַיִן, כְּמוֹ זַמָּר!",
+  "file": "l1494_like_10.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
  "l1494_like_2": {
   "text": "זַיִן, כְּמוֹ זַיִת!",
   "file": "l1494_like_2.mp3",
@@ -1095,6 +1575,42 @@
   "file": "l1494_like_3.mp3",
   "source": "generated",
   "rate": 1.16
+ },
+ "l1494_like_4": {
+  "text": "זַיִן, כְּמוֹ זְבוּב!",
+  "file": "l1494_like_4.mp3",
+  "source": "generated",
+  "rate": 1.34
+ },
+ "l1494_like_5": {
+  "text": "זַיִן, כְּמוֹ זַחַל!",
+  "file": "l1494_like_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1494_like_6": {
+  "text": "זַיִן, כְּמוֹ זָהָב!",
+  "file": "l1494_like_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1494_like_7": {
+  "text": "זַיִן, כְּמוֹ זָקָן!",
+  "file": "l1494_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1494_like_8": {
+  "text": "זַיִן, כְּמוֹ זֵר!",
+  "file": "l1494_like_8.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1494_like_9": {
+  "text": "זַיִן, כְּמוֹ זְרוֹעַ!",
+  "file": "l1494_like_9.mp3",
+  "source": "generated",
+  "rate": 1.24
  },
  "l1494_like_q": {
   "text": "הָאוֹת זַיִן. זַיִן, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -1161,6 +1677,66 @@
   "source": "generated",
   "rate": 1.4
  },
+ "l1495_like_10": {
+  "text": "חֵית, כְּמוֹ חֲזִיר!",
+  "file": "l1495_like_10.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1495_like_11": {
+  "text": "חֵית, כְּמוֹ חַד קֶרֶן!",
+  "file": "l1495_like_11.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1495_like_12": {
+  "text": "חֵית, כְּמוֹ חִלָּזוֹן!",
+  "file": "l1495_like_12.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1495_like_13": {
+  "text": "חֵית, כְּמוֹ חֶמְאָה!",
+  "file": "l1495_like_13.mp3",
+  "source": "generated",
+  "rate": 1.34
+ },
+ "l1495_like_14": {
+  "text": "חֵית, כְּמוֹ חֲנֻכִּיָּה!",
+  "file": "l1495_like_14.mp3",
+  "source": "generated",
+  "rate": 1.08
+ },
+ "l1495_like_15": {
+  "text": "חֵית, כְּמוֹ חֲצוֹצְרָה!",
+  "file": "l1495_like_15.mp3",
+  "source": "generated",
+  "rate": 1.16
+ },
+ "l1495_like_16": {
+  "text": "חֵית, כְּמוֹ חֲבִילָה!",
+  "file": "l1495_like_16.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1495_like_17": {
+  "text": "חֵית, כְּמוֹ חוֹף!",
+  "file": "l1495_like_17.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1495_like_18": {
+  "text": "חֵית, כְּמוֹ חֲלָלִית!",
+  "file": "l1495_like_18.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1495_like_19": {
+  "text": "חֵית, כְּמוֹ חֲתֻנָּה!",
+  "file": "l1495_like_19.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
  "l1495_like_2": {
   "text": "חֵית, כְּמוֹ חֲמוֹר!",
   "file": "l1495_like_2.mp3",
@@ -1170,6 +1746,42 @@
  "l1495_like_3": {
   "text": "חֵית, כְּמוֹ חָצִיל!",
   "file": "l1495_like_3.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1495_like_4": {
+  "text": "חֵית, כְּמוֹ חֻלְצָה!",
+  "file": "l1495_like_4.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1495_like_5": {
+  "text": "חֵית, כְּמוֹ חַסָּה!",
+  "file": "l1495_like_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1495_like_6": {
+  "text": "חֵית, כְּמוֹ חֲנוּת!",
+  "file": "l1495_like_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1495_like_7": {
+  "text": "חֵית, כְּמוֹ חִפּוּשִׁית!",
+  "file": "l1495_like_7.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1495_like_8": {
+  "text": "חֵית, כְּמוֹ חַמָּנִיָּה!",
+  "file": "l1495_like_8.mp3",
+  "source": "generated",
+  "rate": 1.17
+ },
+ "l1495_like_9": {
+  "text": "חֵית, כְּמוֹ חֶבֶל!",
+  "file": "l1495_like_9.mp3",
   "source": "generated",
   "rate": 1.4
  },
@@ -1238,6 +1850,60 @@
   "source": "generated",
   "rate": 1.22
  },
+ "l1496_like_10": {
+  "text": "טֵית, כְּמוֹ טַקְסִי!",
+  "file": "l1496_like_10.mp3",
+  "source": "generated",
+  "rate": 1.19
+ },
+ "l1496_like_11": {
+  "text": "טֵית, כְּמוֹ טוֹרְנָדוֹ!",
+  "file": "l1496_like_11.mp3",
+  "source": "generated",
+  "rate": 1.2
+ },
+ "l1496_like_12": {
+  "text": "טֵית, כְּמוֹ טוֹסְט!",
+  "file": "l1496_like_12.mp3",
+  "source": "generated",
+  "rate": 1.19
+ },
+ "l1496_like_13": {
+  "text": "טֵית, כְּמוֹ טָאקוֹ!",
+  "file": "l1496_like_13.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1496_like_14": {
+  "text": "טֵית, כְּמוֹ טִירָנוֹזָאוּרוּס!",
+  "file": "l1496_like_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "l1496_like_15": {
+  "text": "טֵית, כְּמוֹ טֶנְדֶּר!",
+  "file": "l1496_like_15.mp3",
+  "source": "generated",
+  "rate": 1.34
+ },
+ "l1496_like_16": {
+  "text": "טֵית, כְּמוֹ טֶנִיס!",
+  "file": "l1496_like_16.mp3",
+  "source": "generated",
+  "rate": 1.34
+ },
+ "l1496_like_17": {
+  "text": "טֵית, כְּמוֹ טִפּוּס!",
+  "file": "l1496_like_17.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1496_like_18": {
+  "text": "טֵית, כְּמוֹ טִיסָה!",
+  "file": "l1496_like_18.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
  "l1496_like_2": {
   "text": "טֵית, כְּמוֹ טְרַקְטוֹר!",
   "file": "l1496_like_2.mp3",
@@ -1249,6 +1915,42 @@
   "file": "l1496_like_3.mp3",
   "source": "generated",
   "rate": 1
+ },
+ "l1496_like_4": {
+  "text": "טֵית, כְּמוֹ טַבַּעַת!",
+  "file": "l1496_like_4.mp3",
+  "source": "generated",
+  "rate": 1.19
+ },
+ "l1496_like_5": {
+  "text": "טֵית, כְּמוֹ טֶלֶסְקוֹפּ!",
+  "file": "l1496_like_5.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1496_like_6": {
+  "text": "טֵית, כְּמוֹ טִירָה!",
+  "file": "l1496_like_6.mp3",
+  "source": "generated",
+  "rate": 1.24
+ },
+ "l1496_like_7": {
+  "text": "טֵית, כְּמוֹ טִיגְרִיס!",
+  "file": "l1496_like_7.mp3",
+  "source": "generated",
+  "rate": 1.16
+ },
+ "l1496_like_8": {
+  "text": "טֵית, כְּמוֹ טַיָּס!",
+  "file": "l1496_like_8.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1496_like_9": {
+  "text": "טֵית, כְּמוֹ טַבָּח!",
+  "file": "l1496_like_9.mp3",
+  "source": "generated",
+  "rate": 1.4
  },
  "l1496_like_q": {
   "text": "הָאוֹת טֵית. טֵית, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -1315,6 +2017,48 @@
   "source": "generated",
   "rate": 1.32
  },
+ "l1497_like_10": {
+  "text": "יוּד, כְּמוֹ יָשֵׁן!",
+  "file": "l1497_like_10.mp3",
+  "source": "generated",
+  "rate": 1.15
+ },
+ "l1497_like_11": {
+  "text": "יוּד, כְּמוֹ יַאכְטָה!",
+  "file": "l1497_like_11.mp3",
+  "source": "generated",
+  "rate": 1.27
+ },
+ "l1497_like_12": {
+  "text": "יוּד, כְּמוֹ יוֹ-יוֹ!",
+  "file": "l1497_like_12.mp3",
+  "source": "generated",
+  "rate": 1.39
+ },
+ "l1497_like_13": {
+  "text": "יוּד, כְּמוֹ יַתּוּשׁ!",
+  "file": "l1497_like_13.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1497_like_14": {
+  "text": "יוּד, כְּמוֹ יָרֹק!",
+  "file": "l1497_like_14.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1497_like_15": {
+  "text": "יוּד, כְּמוֹ יָרִיד!",
+  "file": "l1497_like_15.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1497_like_16": {
+  "text": "יוּד, כְּמוֹ יוֹגָה!",
+  "file": "l1497_like_16.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
  "l1497_like_2": {
   "text": "יוּד, כְּמוֹ יוֹנָה!",
   "file": "l1497_like_2.mp3",
@@ -1326,6 +2070,42 @@
   "file": "l1497_like_3.mp3",
   "source": "generated",
   "rate": 1.4
+ },
+ "l1497_like_4": {
+  "text": "יוּד, כְּמוֹ יַנְשׁוּף!",
+  "file": "l1497_like_4.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1497_like_5": {
+  "text": "יוּד, כְּמוֹ יַהֲלוֹם!",
+  "file": "l1497_like_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "l1497_like_6": {
+  "text": "יוּד, כְּמוֹ יַעַר!",
+  "file": "l1497_like_6.mp3",
+  "source": "generated",
+  "rate": 1.2
+ },
+ "l1497_like_7": {
+  "text": "יוּד, כְּמוֹ יֶלֶד!",
+  "file": "l1497_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1497_like_8": {
+  "text": "יוּד, כְּמוֹ יַלְדָּה!",
+  "file": "l1497_like_8.mp3",
+  "source": "generated",
+  "rate": 1.39
+ },
+ "l1497_like_9": {
+  "text": "יוּד, כְּמוֹ יוֹם הֻלֶּדֶת!",
+  "file": "l1497_like_9.mp3",
+  "source": "generated",
+  "rate": 1.35
  },
  "l1497_like_q": {
   "text": "הָאוֹת יוּד. יוּד, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -1392,6 +2172,60 @@
   "source": "generated",
   "rate": 1.4
  },
+ "l1499_like_10": {
+  "text": "כַּף, כְּמוֹ כְּפָפָה!",
+  "file": "l1499_like_10.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_11": {
+  "text": "כַּף, כְּמוֹ כַּרְטִיס!",
+  "file": "l1499_like_11.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_12": {
+  "text": "כַּף, כְּמוֹ כַּדּוּרְסַל!",
+  "file": "l1499_like_12.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_13": {
+  "text": "כַּף, כְּמוֹ כַּבָּאִית!",
+  "file": "l1499_like_13.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_14": {
+  "text": "כַּף, כְּמוֹ כָּרִישׁ!",
+  "file": "l1499_like_14.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_15": {
+  "text": "כַּף, כְּמוֹ כַּפְכַּפִּים!",
+  "file": "l1499_like_15.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_16": {
+  "text": "כַּף, כְּמוֹ כַּף רֶגֶל!",
+  "file": "l1499_like_16.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_17": {
+  "text": "כַּף, כְּמוֹ כַּפְתּוֹר!",
+  "file": "l1499_like_17.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_18": {
+  "text": "כַּף, כְּמוֹ כֶּסֶף!",
+  "file": "l1499_like_18.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
  "l1499_like_2": {
   "text": "כַּף, כְּמוֹ כּוֹכָב!",
   "file": "l1499_like_2.mp3",
@@ -1401,6 +2235,42 @@
  "l1499_like_3": {
   "text": "כַּף, כְּמוֹ כּוֹבַע!",
   "file": "l1499_like_3.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_4": {
+  "text": "כַּף, כְּמוֹ כִּסֵּא!",
+  "file": "l1499_like_4.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_5": {
+  "text": "כַּף, כְּמוֹ כַּפִּית!",
+  "file": "l1499_like_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_6": {
+  "text": "כַּף, כְּמוֹ כֶּבֶשׂ!",
+  "file": "l1499_like_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_7": {
+  "text": "כַּף, כְּמוֹ כִּנּוֹר!",
+  "file": "l1499_like_7.mp3",
+  "source": "generated",
+  "rate": 1.38
+ },
+ "l1499_like_8": {
+  "text": "כַּף, כְּמוֹ כֶּתֶר!",
+  "file": "l1499_like_8.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1499_like_9": {
+  "text": "כַּף, כְּמוֹ כְּבִישׁ!",
+  "file": "l1499_like_9.mp3",
   "source": "generated",
   "rate": 1.4
  },
@@ -1469,6 +2339,54 @@
   "source": "generated",
   "rate": 1.4
  },
+ "l1500_like_10": {
+  "text": "לָמֶד, כְּמוֹ לַחְמָנִיָּה!",
+  "file": "l1500_like_10.mp3",
+  "source": "generated",
+  "rate": 1.03
+ },
+ "l1500_like_11": {
+  "text": "לָמֶד, כְּמוֹ לוּטְרָה!",
+  "file": "l1500_like_11.mp3",
+  "source": "generated",
+  "rate": 1.17
+ },
+ "l1500_like_12": {
+  "text": "לָמֶד, כְּמוֹ לָאמָה!",
+  "file": "l1500_like_12.mp3",
+  "source": "generated",
+  "rate": 1.39
+ },
+ "l1500_like_13": {
+  "text": "לָמֶד, כְּמוֹ לַוְיָן!",
+  "file": "l1500_like_13.mp3",
+  "source": "generated",
+  "rate": 1.34
+ },
+ "l1500_like_14": {
+  "text": "לָמֶד, כְּמוֹ לָשׁוֹן!",
+  "file": "l1500_like_14.mp3",
+  "source": "generated",
+  "rate": 1.19
+ },
+ "l1500_like_15": {
+  "text": "לָמֶד, כְּמוֹ לָבָן!",
+  "file": "l1500_like_15.mp3",
+  "source": "generated",
+  "rate": 1.38
+ },
+ "l1500_like_16": {
+  "text": "לָמֶד, כְּמוֹ לוֹבְּסְטֶר!",
+  "file": "l1500_like_16.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1500_like_17": {
+  "text": "לָמֶד, כְּמוֹ לְהִתְרָאוֹת!",
+  "file": "l1500_like_17.mp3",
+  "source": "generated",
+  "rate": 1.19
+ },
  "l1500_like_2": {
   "text": "לָמֶד, כְּמוֹ לְטָאָה!",
   "file": "l1500_like_2.mp3",
@@ -1480,6 +2398,42 @@
   "file": "l1500_like_3.mp3",
   "source": "generated",
   "rate": 1.4
+ },
+ "l1500_like_4": {
+  "text": "לָמֶד, כְּמוֹ לִוְיָתָן!",
+  "file": "l1500_like_4.mp3",
+  "source": "generated",
+  "rate": 1.22
+ },
+ "l1500_like_5": {
+  "text": "לָמֶד, כְּמוֹ לֵיצָן!",
+  "file": "l1500_like_5.mp3",
+  "source": "generated",
+  "rate": 1.39
+ },
+ "l1500_like_6": {
+  "text": "לָמֶד, כְּמוֹ לְבֵנָה!",
+  "file": "l1500_like_6.mp3",
+  "source": "generated",
+  "rate": 1.24
+ },
+ "l1500_like_7": {
+  "text": "לָמֶד, כְּמוֹ לֶפְּטוֹפּ!",
+  "file": "l1500_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1500_like_8": {
+  "text": "לָמֶד, כְּמוֹ לַיְלָה!",
+  "file": "l1500_like_8.mp3",
+  "source": "generated",
+  "rate": 1.19
+ },
+ "l1500_like_9": {
+  "text": "לָמֶד, כְּמוֹ לוֹלִיפּוֹפּ!",
+  "file": "l1500_like_9.mp3",
+  "source": "generated",
+  "rate": 1.39
  },
  "l1500_like_q": {
   "text": "הָאוֹת לָמֶד. לָמֶד, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -1546,6 +2500,66 @@
   "source": "generated",
   "rate": 1.22
  },
+ "l1502_like_10": {
+  "text": "מֵם, כְּמוֹ מַחְשֵׁב!",
+  "file": "l1502_like_10.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_11": {
+  "text": "מֵם, כְּמוֹ מְנוֹרָה!",
+  "file": "l1502_like_11.mp3",
+  "source": "generated",
+  "rate": 1.34
+ },
+ "l1502_like_12": {
+  "text": "מֵם, כְּמוֹ מִבְרֶשֶׁת שִׁנַּיִם!",
+  "file": "l1502_like_12.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_13": {
+  "text": "מֵם, כְּמוֹ מַצְלֵמָה!",
+  "file": "l1502_like_13.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_14": {
+  "text": "מֵם, כְּמוֹ מַתָּנָה!",
+  "file": "l1502_like_14.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_15": {
+  "text": "מֵם, כְּמוֹ מִכְנָסַיִם!",
+  "file": "l1502_like_15.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_16": {
+  "text": "מֵם, כְּמוֹ מַגְנֵט!",
+  "file": "l1502_like_16.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_17": {
+  "text": "מֵם, כְּמוֹ מַזְלֵג!",
+  "file": "l1502_like_17.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_18": {
+  "text": "מֵם, כְּמוֹ מִיץ!",
+  "file": "l1502_like_18.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_19": {
+  "text": "מֵם, כְּמוֹ מַשָּׂאִית!",
+  "file": "l1502_like_19.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
  "l1502_like_2": {
   "text": "מֵם, כְּמוֹ מָטוֹס!",
   "file": "l1502_like_2.mp3",
@@ -1555,6 +2569,42 @@
  "l1502_like_3": {
   "text": "מֵם, כְּמוֹ מַפְתֵּחַ!",
   "file": "l1502_like_3.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_4": {
+  "text": "מֵם, כְּמוֹ מִטְרִיָּה!",
+  "file": "l1502_like_4.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_5": {
+  "text": "מֵם, כְּמוֹ מְלָפְפוֹן!",
+  "file": "l1502_like_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_6": {
+  "text": "מֵם, כְּמוֹ מַנְגּוֹ!",
+  "file": "l1502_like_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_7": {
+  "text": "מֵם, כְּמוֹ מִסְפָּרַיִם!",
+  "file": "l1502_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_8": {
+  "text": "מֵם, כְּמוֹ מִטָּה!",
+  "file": "l1502_like_8.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1502_like_9": {
+  "text": "מֵם, כְּמוֹ מֶלֶךְ!",
+  "file": "l1502_like_9.mp3",
   "source": "generated",
   "rate": 1.4
  },
@@ -1623,6 +2673,42 @@
   "source": "generated",
   "rate": 1.34
  },
+ "l1504_like_10": {
+  "text": "נוּן, כְּמוֹ נַיֶּדֶת!",
+  "file": "l1504_like_10.mp3",
+  "source": "generated",
+  "rate": 1.08
+ },
+ "l1504_like_11": {
+  "text": "נוּן, כְּמוֹ נִינְגָ'ה!",
+  "file": "l1504_like_11.mp3",
+  "source": "generated",
+  "rate": 1.27
+ },
+ "l1504_like_12": {
+  "text": "נוּן, כְּמוֹ נוּדֶלְס!",
+  "file": "l1504_like_12.mp3",
+  "source": "generated",
+  "rate": 1.22
+ },
+ "l1504_like_13": {
+  "text": "נוּן, כְּמוֹ נַרְקִיס!",
+  "file": "l1504_like_13.mp3",
+  "source": "generated",
+  "rate": 1.17
+ },
+ "l1504_like_14": {
+  "text": "נוּן, כְּמוֹ נַחַל!",
+  "file": "l1504_like_14.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1504_like_15": {
+  "text": "נוּן, כְּמוֹ נְיַר טוּאָלֶט!",
+  "file": "l1504_like_15.mp3",
+  "source": "generated",
+  "rate": 1.11
+ },
  "l1504_like_2": {
   "text": "נוּן, כְּמוֹ נָמֵר!",
   "file": "l1504_like_2.mp3",
@@ -1634,6 +2720,42 @@
   "file": "l1504_like_3.mp3",
   "source": "generated",
   "rate": 1.35
+ },
+ "l1504_like_4": {
+  "text": "נוּן, כְּמוֹ נַעַל!",
+  "file": "l1504_like_4.mp3",
+  "source": "generated",
+  "rate": 1.32
+ },
+ "l1504_like_5": {
+  "text": "נוּן, כְּמוֹ נוֹצָה!",
+  "file": "l1504_like_5.mp3",
+  "source": "generated",
+  "rate": 1.14
+ },
+ "l1504_like_6": {
+  "text": "נוּן, כְּמוֹ נַקְנִיקִיָּה!",
+  "file": "l1504_like_6.mp3",
+  "source": "generated",
+  "rate": 1.23
+ },
+ "l1504_like_7": {
+  "text": "נוּן, כְּמוֹ נְסִיכָה!",
+  "file": "l1504_like_7.mp3",
+  "source": "generated",
+  "rate": 1.13
+ },
+ "l1504_like_8": {
+  "text": "נוּן, כְּמוֹ נֶשֶׁר!",
+  "file": "l1504_like_8.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1504_like_9": {
+  "text": "נוּן, כְּמוֹ נָמָל!",
+  "file": "l1504_like_9.mp3",
+  "source": "generated",
+  "rate": 1.26
  },
  "l1504_like_q": {
   "text": "הָאוֹת נוּן. נוּן, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -1700,6 +2822,66 @@
   "source": "generated",
   "rate": 1.24
  },
+ "l1505_like_10": {
+  "text": "סָמֶךְ, כְּמוֹ סֻפְגָּנִיָּה!",
+  "file": "l1505_like_10.mp3",
+  "source": "generated",
+  "rate": 1.16
+ },
+ "l1505_like_11": {
+  "text": "סָמֶךְ, כְּמוֹ סְקֵייטְבּוֹרְד!",
+  "file": "l1505_like_11.mp3",
+  "source": "generated",
+  "rate": 1.03
+ },
+ "l1505_like_12": {
+  "text": "סָמֶךְ, כְּמוֹ סֵפֶר!",
+  "file": "l1505_like_12.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1505_like_13": {
+  "text": "סָמֶךְ, כְּמוֹ סַפָּה!",
+  "file": "l1505_like_13.mp3",
+  "source": "generated",
+  "rate": 1.26
+ },
+ "l1505_like_14": {
+  "text": "סָמֶךְ, כְּמוֹ סִיר!",
+  "file": "l1505_like_14.mp3",
+  "source": "generated",
+  "rate": 1.26
+ },
+ "l1505_like_15": {
+  "text": "סָמֶךְ, כְּמוֹ סַבּוֹן!",
+  "file": "l1505_like_15.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1505_like_16": {
+  "text": "סָמֶךְ, כְּמוֹ סֶרֶט!",
+  "file": "l1505_like_16.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1505_like_17": {
+  "text": "סָמֶךְ, כְּמוֹ סַרְטָן!",
+  "file": "l1505_like_17.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1505_like_18": {
+  "text": "סָמֶךְ, כְּמוֹ סְקִי!",
+  "file": "l1505_like_18.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1505_like_19": {
+  "text": "סָמֶךְ, כְּמוֹ סְפוֹג!",
+  "file": "l1505_like_19.mp3",
+  "source": "generated",
+  "rate": 1.24
+ },
  "l1505_like_2": {
   "text": "סָמֶךְ, כְּמוֹ סְנָאִי!",
   "file": "l1505_like_2.mp3",
@@ -1711,6 +2893,42 @@
   "file": "l1505_like_3.mp3",
   "source": "generated",
   "rate": 1.4
+ },
+ "l1505_like_4": {
+  "text": "סָמֶךְ, כְּמוֹ סַבָּא!",
+  "file": "l1505_like_4.mp3",
+  "source": "generated",
+  "rate": 1.32
+ },
+ "l1505_like_5": {
+  "text": "סָמֶךְ, כְּמוֹ סִירָה!",
+  "file": "l1505_like_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1505_like_6": {
+  "text": "סָמֶךְ, כְּמוֹ סַל!",
+  "file": "l1505_like_6.mp3",
+  "source": "generated",
+  "rate": 1.35
+ },
+ "l1505_like_7": {
+  "text": "סָמֶךְ, כְּמוֹ סָלָט!",
+  "file": "l1505_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1505_like_8": {
+  "text": "סָמֶךְ, כְּמוֹ סֻלָּם!",
+  "file": "l1505_like_8.mp3",
+  "source": "generated",
+  "rate": 1.32
+ },
+ "l1505_like_9": {
+  "text": "סָמֶךְ, כְּמוֹ סְוֶדֶר!",
+  "file": "l1505_like_9.mp3",
+  "source": "generated",
+  "rate": 1.29
  },
  "l1505_like_q": {
   "text": "הָאוֹת סָמֶךְ. סָמֶךְ, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -1777,6 +2995,60 @@
   "source": "generated",
   "rate": 1.32
  },
+ "l1506_like_10": {
+  "text": "עַיִן, כְּמוֹ עַכָּבִישׁ!",
+  "file": "l1506_like_10.mp3",
+  "source": "generated",
+  "rate": 1.31
+ },
+ "l1506_like_11": {
+  "text": "עַיִן, כְּמוֹ עֵז!",
+  "file": "l1506_like_11.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1506_like_12": {
+  "text": "עַיִן, כְּמוֹ עִתּוֹן!",
+  "file": "l1506_like_12.mp3",
+  "source": "generated",
+  "rate": 1.19
+ },
+ "l1506_like_13": {
+  "text": "עַיִן, כְּמוֹ עֲטַלֵּף!",
+  "file": "l1506_like_13.mp3",
+  "source": "generated",
+  "rate": 1.34
+ },
+ "l1506_like_14": {
+  "text": "עַיִן, כְּמוֹ עֵשֶׂב!",
+  "file": "l1506_like_14.mp3",
+  "source": "generated",
+  "rate": 1.26
+ },
+ "l1506_like_15": {
+  "text": "עַיִן, כְּמוֹ עִיר!",
+  "file": "l1506_like_15.mp3",
+  "source": "generated",
+  "rate": 1.2
+ },
+ "l1506_like_16": {
+  "text": "עַיִן, כְּמוֹ עֲנִיבָה!",
+  "file": "l1506_like_16.mp3",
+  "source": "generated",
+  "rate": 1.03
+ },
+ "l1506_like_17": {
+  "text": "עַיִן, כְּמוֹ עִגּוּל!",
+  "file": "l1506_like_17.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1506_like_18": {
+  "text": "עַיִן, כְּמוֹ עַקְרָב!",
+  "file": "l1506_like_18.mp3",
+  "source": "generated",
+  "rate": 1.19
+ },
  "l1506_like_2": {
   "text": "עַיִן, כְּמוֹ עוּגָה!",
   "file": "l1506_like_2.mp3",
@@ -1788,6 +3060,42 @@
   "file": "l1506_like_3.mp3",
   "source": "generated",
   "rate": 1.14
+ },
+ "l1506_like_4": {
+  "text": "עַיִן, כְּמוֹ עוּגִיָּה!",
+  "file": "l1506_like_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "l1506_like_5": {
+  "text": "עַיִן, כְּמוֹ עֲנָבִים!",
+  "file": "l1506_like_5.mp3",
+  "source": "generated",
+  "rate": 1.27
+ },
+ "l1506_like_6": {
+  "text": "עַיִן, כְּמוֹ עַיִן!",
+  "file": "l1506_like_6.mp3",
+  "source": "generated",
+  "rate": 1.26
+ },
+ "l1506_like_7": {
+  "text": "עַיִן, כְּמוֹ עַגְבָנִיָּה!",
+  "file": "l1506_like_7.mp3",
+  "source": "generated",
+  "rate": 1.12
+ },
+ "l1506_like_8": {
+  "text": "עַיִן, כְּמוֹ עֵט!",
+  "file": "l1506_like_8.mp3",
+  "source": "generated",
+  "rate": 1.35
+ },
+ "l1506_like_9": {
+  "text": "עַיִן, כְּמוֹ עִפָּרוֹן!",
+  "file": "l1506_like_9.mp3",
+  "source": "generated",
+  "rate": 1.22
  },
  "l1506_like_q": {
   "text": "הָאוֹת עַיִן. עַיִן, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -1854,6 +3162,66 @@
   "source": "generated",
   "rate": 1.26
  },
+ "l1508_like_10": {
+  "text": "פֵּא, כְּמוֹ פַּעֲמוֹן!",
+  "file": "l1508_like_10.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1508_like_11": {
+  "text": "פֵּא, כְּמוֹ פַּנְקֵייק!",
+  "file": "l1508_like_11.mp3",
+  "source": "generated",
+  "rate": 1.08
+ },
+ "l1508_like_12": {
+  "text": "פֵּא, כְּמוֹ פָּרַת מֹשֶׁה רַבֵּנוּ!",
+  "file": "l1508_like_12.mp3",
+  "source": "generated",
+  "rate": 1.17
+ },
+ "l1508_like_13": {
+  "text": "פֵּא, כְּמוֹ פִּלְפֵּל!",
+  "file": "l1508_like_13.mp3",
+  "source": "generated",
+  "rate": 1.2
+ },
+ "l1508_like_14": {
+  "text": "פֵּא, כְּמוֹ פִּירָט!",
+  "file": "l1508_like_14.mp3",
+  "source": "generated",
+  "rate": 1.38
+ },
+ "l1508_like_15": {
+  "text": "פֵּא, כְּמוֹ פַּנְדָּה!",
+  "file": "l1508_like_15.mp3",
+  "source": "generated",
+  "rate": 1.38
+ },
+ "l1508_like_16": {
+  "text": "פֵּא, כְּמוֹ פּוּדִינְג!",
+  "file": "l1508_like_16.mp3",
+  "source": "generated",
+  "rate": 1.08
+ },
+ "l1508_like_17": {
+  "text": "פֵּא, כְּמוֹ פֶּה!",
+  "file": "l1508_like_17.mp3",
+  "source": "generated",
+  "rate": 1.25
+ },
+ "l1508_like_18": {
+  "text": "פֵּא, כְּמוֹ פַּסְטָה!",
+  "file": "l1508_like_18.mp3",
+  "source": "generated",
+  "rate": 1.26
+ },
+ "l1508_like_19": {
+  "text": "פֵּא, כְּמוֹ פָּאזֶל!",
+  "file": "l1508_like_19.mp3",
+  "source": "generated",
+  "rate": 1.32
+ },
  "l1508_like_2": {
   "text": "פֵּא, כְּמוֹ פִּיצָה!",
   "file": "l1508_like_2.mp3",
@@ -1865,6 +3233,42 @@
   "file": "l1508_like_3.mp3",
   "source": "generated",
   "rate": 1.35
+ },
+ "l1508_like_4": {
+  "text": "פֵּא, כְּמוֹ פִּינְגְּוִין!",
+  "file": "l1508_like_4.mp3",
+  "source": "generated",
+  "rate": 1.08
+ },
+ "l1508_like_5": {
+  "text": "פֵּא, כְּמוֹ פִּטְרִיָּה!",
+  "file": "l1508_like_5.mp3",
+  "source": "generated",
+  "rate": 1.14
+ },
+ "l1508_like_6": {
+  "text": "פֵּא, כְּמוֹ פּוֹפְּקוֹרְן!",
+  "file": "l1508_like_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "l1508_like_7": {
+  "text": "פֵּא, כְּמוֹ פֶּרַח!",
+  "file": "l1508_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1508_like_8": {
+  "text": "פֵּא, כְּמוֹ פָּנָס!",
+  "file": "l1508_like_8.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1508_like_9": {
+  "text": "פֵּא, כְּמוֹ פְּסַנְתֵּר!",
+  "file": "l1508_like_9.mp3",
+  "source": "generated",
+  "rate": 1.34
  },
  "l1508_like_q": {
   "text": "הָאוֹת פֵּא. פֵּא, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -1931,6 +3335,42 @@
   "source": "generated",
   "rate": 1.4
  },
+ "l1510_like_10": {
+  "text": "צָדִי, כְּמוֹ צְרָצַר!",
+  "file": "l1510_like_10.mp3",
+  "source": "generated",
+  "rate": 1.34
+ },
+ "l1510_like_11": {
+  "text": "צָדִי, כְּמוֹ צְחוֹק!",
+  "file": "l1510_like_11.mp3",
+  "source": "generated",
+  "rate": 1.39
+ },
+ "l1510_like_12": {
+  "text": "צָדִי, כְּמוֹ צָעִיף!",
+  "file": "l1510_like_12.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1510_like_13": {
+  "text": "צָדִי, כְּמוֹ צוֹלְלָן!",
+  "file": "l1510_like_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "l1510_like_14": {
+  "text": "צָדִי, כְּמוֹ צֶמַח!",
+  "file": "l1510_like_14.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1510_like_15": {
+  "text": "צָדִי, כְּמוֹ צָהֹב!",
+  "file": "l1510_like_15.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
  "l1510_like_2": {
   "text": "צָדִי, כְּמוֹ צִפּוֹר!",
   "file": "l1510_like_2.mp3",
@@ -1940,6 +3380,42 @@
  "l1510_like_3": {
   "text": "צָדִי, כְּמוֹ צֶבַע!",
   "file": "l1510_like_3.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1510_like_4": {
+  "text": "צָדִי, כְּמוֹ צַלַּחַת!",
+  "file": "l1510_like_4.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1510_like_5": {
+  "text": "צָדִי, כְּמוֹ צְבִי!",
+  "file": "l1510_like_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1510_like_6": {
+  "text": "צָדִי, כְּמוֹ צֶדֶף!",
+  "file": "l1510_like_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1510_like_7": {
+  "text": "צָדִי, כְּמוֹ צַנְחָן!",
+  "file": "l1510_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1510_like_8": {
+  "text": "צָדִי, כְּמוֹ צִיּוּר!",
+  "file": "l1510_like_8.mp3",
+  "source": "generated",
+  "rate": 1.24
+ },
+ "l1510_like_9": {
+  "text": "צָדִי, כְּמוֹ צֶמֶר!",
+  "file": "l1510_like_9.mp3",
   "source": "generated",
   "rate": 1.4
  },
@@ -2008,6 +3484,54 @@
   "source": "generated",
   "rate": 1.2
  },
+ "l1511_like_10": {
+  "text": "קוּף, כְּמוֹ קָרוּסֶלָה!",
+  "file": "l1511_like_10.mp3",
+  "source": "generated",
+  "rate": 1.12
+ },
+ "l1511_like_11": {
+  "text": "קוּף, כְּמוֹ קֻבִּיָּה!",
+  "file": "l1511_like_11.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1511_like_12": {
+  "text": "קוּף, כְּמוֹ קַרְנַף!",
+  "file": "l1511_like_12.mp3",
+  "source": "generated",
+  "rate": 1.24
+ },
+ "l1511_like_13": {
+  "text": "קוּף, כְּמוֹ קִיוִי!",
+  "file": "l1511_like_13.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1511_like_14": {
+  "text": "קוּף, כְּמוֹ קוֹקוּס!",
+  "file": "l1511_like_14.mp3",
+  "source": "generated",
+  "rate": 1.31
+ },
+ "l1511_like_15": {
+  "text": "קוּף, כְּמוֹ קִרְקָס!",
+  "file": "l1511_like_15.mp3",
+  "source": "generated",
+  "rate": 1.34
+ },
+ "l1511_like_16": {
+  "text": "קוּף, כְּמוֹ קְלָפִים!",
+  "file": "l1511_like_16.mp3",
+  "source": "generated",
+  "rate": 1.13
+ },
+ "l1511_like_17": {
+  "text": "קוּף, כְּמוֹ קָאוּבּוֹי!",
+  "file": "l1511_like_17.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
  "l1511_like_2": {
   "text": "קוּף, כְּמוֹ קִפּוֹד!",
   "file": "l1511_like_2.mp3",
@@ -2019,6 +3543,42 @@
   "file": "l1511_like_3.mp3",
   "source": "generated",
   "rate": 1.4
+ },
+ "l1511_like_4": {
+  "text": "קוּף, כְּמוֹ קַקְטוּס!",
+  "file": "l1511_like_4.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1511_like_5": {
+  "text": "קוּף, כְּמוֹ קֶנְגּוּרוּ!",
+  "file": "l1511_like_5.mp3",
+  "source": "generated",
+  "rate": 1.12
+ },
+ "l1511_like_6": {
+  "text": "קוּף, כְּמוֹ קוֹרְקִינֶט!",
+  "file": "l1511_like_6.mp3",
+  "source": "generated",
+  "rate": 1.27
+ },
+ "l1511_like_7": {
+  "text": "קוּף, כְּמוֹ קַסְדָּה!",
+  "file": "l1511_like_7.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1511_like_8": {
+  "text": "קוּף, כְּמוֹ קוֹסֵם!",
+  "file": "l1511_like_8.mp3",
+  "source": "generated",
+  "rate": 1.24
+ },
+ "l1511_like_9": {
+  "text": "קוּף, כְּמוֹ קָפֶה!",
+  "file": "l1511_like_9.mp3",
+  "source": "generated",
+  "rate": 1.32
  },
  "l1511_like_q": {
   "text": "הָאוֹת קוּף. קוּף, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -2085,6 +3645,48 @@
   "source": "generated",
   "rate": 1.22
  },
+ "l1512_like_10": {
+  "text": "רֵישׁ, כְּמוֹ רַכֶּבֶת הָרִים!",
+  "file": "l1512_like_10.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1512_like_11": {
+  "text": "רֵישׁ, כְּמוֹ רִבּוּעַ!",
+  "file": "l1512_like_11.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1512_like_12": {
+  "text": "רֵישׁ, כְּמוֹ רַעַם!",
+  "file": "l1512_like_12.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1512_like_13": {
+  "text": "רֵישׁ, כְּמוֹ רַכֶּבֶל!",
+  "file": "l1512_like_13.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1512_like_14": {
+  "text": "רֵישׁ, כְּמוֹ רָץ!",
+  "file": "l1512_like_14.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1512_like_15": {
+  "text": "רֵישׁ, כְּמוֹ רָקוּן!",
+  "file": "l1512_like_15.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1512_like_16": {
+  "text": "רֵישׁ, כְּמוֹ רוֹכֵב!",
+  "file": "l1512_like_16.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
  "l1512_like_2": {
   "text": "רֵישׁ, כְּמוֹ רָקֵטָה!",
   "file": "l1512_like_2.mp3",
@@ -2096,6 +3698,42 @@
   "file": "l1512_like_3.mp3",
   "source": "generated",
   "rate": 1.29
+ },
+ "l1512_like_4": {
+  "text": "רֵישׁ, כְּמוֹ רֶגֶל!",
+  "file": "l1512_like_4.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1512_like_5": {
+  "text": "רֵישׁ, כְּמוֹ רַמְזוֹר!",
+  "file": "l1512_like_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1512_like_6": {
+  "text": "רֵישׁ, כְּמוֹ רַדְיוֹ!",
+  "file": "l1512_like_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1512_like_7": {
+  "text": "רֵישׁ, כְּמוֹ רוּחַ!",
+  "file": "l1512_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1512_like_8": {
+  "text": "רֵישׁ, כְּמוֹ רַקְדָנִית!",
+  "file": "l1512_like_8.mp3",
+  "source": "generated",
+  "rate": 1.38
+ },
+ "l1512_like_9": {
+  "text": "רֵישׁ, כְּמוֹ רֶשֶׁת!",
+  "file": "l1512_like_9.mp3",
+  "source": "generated",
+  "rate": 1.4
  },
  "l1512_like_q": {
   "text": "הָאוֹת רֵישׁ. רֵישׁ, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -2162,6 +3800,48 @@
   "source": "generated",
   "rate": 1.24
  },
+ "l1513_like_10": {
+  "text": "שִׁין, כְּמוֹ שַׁמְפּוֹ!",
+  "file": "l1513_like_10.mp3",
+  "source": "generated",
+  "rate": 1.24
+ },
+ "l1513_like_11": {
+  "text": "שִׁין, כְּמוֹ שְׁרִימְפְּס!",
+  "file": "l1513_like_11.mp3",
+  "source": "generated",
+  "rate": 1.25
+ },
+ "l1513_like_12": {
+  "text": "שִׁין, כְּמוֹ שִׁיר!",
+  "file": "l1513_like_12.mp3",
+  "source": "generated",
+  "rate": 1.32
+ },
+ "l1513_like_13": {
+  "text": "שִׁין, כְּמוֹ שׁוֹר!",
+  "file": "l1513_like_13.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1513_like_14": {
+  "text": "שִׁין, כְּמוֹ שְׁנִיצֶל!",
+  "file": "l1513_like_14.mp3",
+  "source": "generated",
+  "rate": 1.22
+ },
+ "l1513_like_15": {
+  "text": "שִׁין, כְּמוֹ שֵׁרוּתִים!",
+  "file": "l1513_like_15.mp3",
+  "source": "generated",
+  "rate": 1.2
+ },
+ "l1513_like_16": {
+  "text": "שִׁין, כְּמוֹ שְׁתַּיִם!",
+  "file": "l1513_like_16.mp3",
+  "source": "generated",
+  "rate": 1.24
+ },
  "l1513_like_2": {
   "text": "שִׁין, כְּמוֹ שֵׁן!",
   "file": "l1513_like_2.mp3",
@@ -2173,6 +3853,42 @@
   "file": "l1513_like_3.mp3",
   "source": "generated",
   "rate": 1.16
+ },
+ "l1513_like_4": {
+  "text": "שִׁין, כְּמוֹ שֶׁלֶג!",
+  "file": "l1513_like_4.mp3",
+  "source": "generated",
+  "rate": 1.38
+ },
+ "l1513_like_5": {
+  "text": "שִׁין, כְּמוֹ שׁוּעָל!",
+  "file": "l1513_like_5.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1513_like_6": {
+  "text": "שִׁין, כְּמוֹ שַׁחְמָט!",
+  "file": "l1513_like_6.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1513_like_7": {
+  "text": "שִׁין, כְּמוֹ שׁוֹטֵר!",
+  "file": "l1513_like_7.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "l1513_like_8": {
+  "text": "שִׁין, כְּמוֹ שׁוּם!",
+  "file": "l1513_like_8.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1513_like_9": {
+  "text": "שִׁין, כְּמוֹ שִׁמְשִׁיָּה!",
+  "file": "l1513_like_9.mp3",
+  "source": "generated",
+  "rate": 1.17
  },
  "l1513_like_q": {
   "text": "הָאוֹת שִׁין. שִׁין, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
@@ -2239,6 +3955,48 @@
   "source": "generated",
   "rate": 1.4
  },
+ "l1514_like_10": {
+  "text": "תָּו, כְּמוֹ תִּירָס!",
+  "file": "l1514_like_10.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1514_like_11": {
+  "text": "תָּו, כְּמוֹ תֵּה!",
+  "file": "l1514_like_11.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1514_like_12": {
+  "text": "תָּו, כְּמוֹ תֻּכִּי!",
+  "file": "l1514_like_12.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1514_like_13": {
+  "text": "תָּו, כְּמוֹ תּוֹלַעַת!",
+  "file": "l1514_like_13.mp3",
+  "source": "generated",
+  "rate": 1.24
+ },
+ "l1514_like_14": {
+  "text": "תָּו, כְּמוֹ תִּלְתָּן!",
+  "file": "l1514_like_14.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1514_like_15": {
+  "text": "תָּו, כְּמוֹ תַּחְפֹּשֶׂת!",
+  "file": "l1514_like_15.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1514_like_16": {
+  "text": "תָּו, כְּמוֹ תַּחְתּוֹנִים!",
+  "file": "l1514_like_16.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
  "l1514_like_2": {
   "text": "תָּו, כְּמוֹ תַּרְנְגוֹל!",
   "file": "l1514_like_2.mp3",
@@ -2248,6 +4006,42 @@
  "l1514_like_3": {
   "text": "תָּו, כְּמוֹ תֹּף!",
   "file": "l1514_like_3.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1514_like_4": {
+  "text": "תָּו, כְּמוֹ תִּינוֹק!",
+  "file": "l1514_like_4.mp3",
+  "source": "generated",
+  "rate": 1.14
+ },
+ "l1514_like_5": {
+  "text": "תָּו, כְּמוֹ תְּמָנוּן!",
+  "file": "l1514_like_5.mp3",
+  "source": "generated",
+  "rate": 1.08
+ },
+ "l1514_like_6": {
+  "text": "תָּו, כְּמוֹ תַּנִּין!",
+  "file": "l1514_like_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1514_like_7": {
+  "text": "תָּו, כְּמוֹ תַּפּוּז!",
+  "file": "l1514_like_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1514_like_8": {
+  "text": "תָּו, כְּמוֹ תִּיק!",
+  "file": "l1514_like_8.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "l1514_like_9": {
+  "text": "תָּו, כְּמוֹ תַּפּוּחַ אֲדָמָה!",
+  "file": "l1514_like_9.mp3",
   "source": "generated",
   "rate": 1.4
  },
@@ -3163,6 +4957,12 @@
   "file": "praise_5.mp3",
   "source": "recorded"
  },
+ "puzzle_go": {
+  "text": "בּוֹא נִבְנֶה אֶת הָאוֹת! תִּגְרֹר כָּל חֵלֶק לַמָּקוֹם שֶׁלּוֹ.",
+  "file": "puzzle_go.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "quiz_done": {
   "text": "עַל הָאוֹת הַזֹּאת כְּבָר עָבַרְתָּ בֹּחַן! אֶפְשָׁר לַעֲשׂוֹת שׁוּב. תִּגַּע עוֹד פַּעַם.",
   "file": "quiz_done.mp3",
@@ -3617,6 +5417,18 @@
   "source": "generated",
   "rate": 1.24
  },
+ "sounds_find": {
+  "text": "עַכְשָׁיו תִּמְצָא אֶת:",
+  "file": "sounds_find.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "sounds_go": {
+  "text": "תִּגַּע בְּכָל הַתְּמוּנוֹת, וְתִשְׁמַע אֵיךְ הֵן מַתְחִילוֹת!",
+  "file": "sounds_go.mp3",
+  "source": "generated",
+  "rate": 1.15
+ },
  "sticker_golden": {
   "text": "מַדְבֵּקַת זָהָב!",
   "file": "sticker_golden.mp3",
@@ -3689,6 +5501,66 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1488_10": {
+  "text": "אִמָּא.",
+  "file": "w_l1488_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_11": {
+  "text": "אֵשׁ.",
+  "file": "w_l1488_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_12": {
+  "text": "אֶבֶן.",
+  "file": "w_l1488_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_13": {
+  "text": "אַרְנָב.",
+  "file": "w_l1488_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_14": {
+  "text": "אֹרֶז.",
+  "file": "w_l1488_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_15": {
+  "text": "אֹהֶל.",
+  "file": "w_l1488_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_16": {
+  "text": "אֱגוֹז.",
+  "file": "w_l1488_16.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_17": {
+  "text": "אֻכְמָנִיּוֹת.",
+  "file": "w_l1488_17.mp3",
+  "source": "generated",
+  "rate": 1.03
+ },
+ "w_l1488_18": {
+  "text": "אֲפַרְסֵק.",
+  "file": "w_l1488_18.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_19": {
+  "text": "אָבוֹקָדוֹ.",
+  "file": "w_l1488_19.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1488_2": {
   "text": "אוֹטוֹבּוּס.",
   "file": "w_l1488_2.mp3",
@@ -3701,6 +5573,42 @@
   "source": "generated",
   "rate": 1.4
  },
+ "w_l1488_4": {
+  "text": "אֲנָנָס.",
+  "file": "w_l1488_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_5": {
+  "text": "אַגָּס.",
+  "file": "w_l1488_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_6": {
+  "text": "אֹזֶן.",
+  "file": "w_l1488_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_7": {
+  "text": "אַף.",
+  "file": "w_l1488_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_8": {
+  "text": "אֶצְבַּע.",
+  "file": "w_l1488_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1488_9": {
+  "text": "אַבָּא.",
+  "file": "w_l1488_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1489": {
   "text": "בַּלּוֹן.",
   "file": "w_l1489.mp3",
@@ -3709,6 +5617,66 @@
  "w_l1489_1": {
   "text": "בָּנָנָה.",
   "file": "w_l1489_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_10": {
+  "text": "בְּרוֹקוֹלִי.",
+  "file": "w_l1489_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_11": {
+  "text": "בֵּייגָלֶה.",
+  "file": "w_l1489_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_12": {
+  "text": "בֵּית סֵפֶר.",
+  "file": "w_l1489_12.mp3",
+  "source": "generated",
+  "rate": 1.38
+ },
+ "w_l1489_13": {
+  "text": "בַּטָּרִיָּה.",
+  "file": "w_l1489_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_14": {
+  "text": "בַּרְבּוּר.",
+  "file": "w_l1489_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_15": {
+  "text": "בֶּרֶז.",
+  "file": "w_l1489_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_16": {
+  "text": "בּוּמֶרַנְג.",
+  "file": "w_l1489_16.mp3",
+  "source": "generated",
+  "rate": 1.03
+ },
+ "w_l1489_17": {
+  "text": "בָּטָטָה.",
+  "file": "w_l1489_17.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_18": {
+  "text": "בָּאוּלִינְג.",
+  "file": "w_l1489_18.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1489_19": {
+  "text": "בֻּבָּה.",
+  "file": "w_l1489_19.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -3724,6 +5692,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1489_4": {
+  "text": "בַּקְבּוּק.",
+  "file": "w_l1489_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_5": {
+  "text": "בֵּיצָה.",
+  "file": "w_l1489_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_6": {
+  "text": "בֹּרֶג.",
+  "file": "w_l1489_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_7": {
+  "text": "בּוּם.",
+  "file": "w_l1489_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_8": {
+  "text": "בָּצָל.",
+  "file": "w_l1489_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1489_9": {
+  "text": "בֹּטֶן.",
+  "file": "w_l1489_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1490": {
   "text": "גָּמָל.",
   "file": "w_l1490.mp3",
@@ -3732,6 +5736,60 @@
  "w_l1490_1": {
   "text": "גְּלִידָה.",
   "file": "w_l1490_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_10": {
+  "text": "גַּלְשָׁן.",
+  "file": "w_l1490_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_11": {
+  "text": "גּוֹזָל.",
+  "file": "w_l1490_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_12": {
+  "text": "גַּרְזֶן.",
+  "file": "w_l1490_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_13": {
+  "text": "גַּמְבָּה.",
+  "file": "w_l1490_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_14": {
+  "text": "גְּלוֹבּוּס.",
+  "file": "w_l1490_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_15": {
+  "text": "גַּלְגִּלִּיּוֹת.",
+  "file": "w_l1490_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_16": {
+  "text": "גִּבּוֹר.",
+  "file": "w_l1490_16.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_17": {
+  "text": "גַּנֶּנֶת.",
+  "file": "w_l1490_17.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_18": {
+  "text": "גָּזוֹז.",
+  "file": "w_l1490_18.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -3747,6 +5805,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1490_4": {
+  "text": "גֶּשֶׁם.",
+  "file": "w_l1490_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_5": {
+  "text": "גְּבִינָה.",
+  "file": "w_l1490_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_6": {
+  "text": "גּוֹרִילָה.",
+  "file": "w_l1490_6.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1490_7": {
+  "text": "גֶּרֶב.",
+  "file": "w_l1490_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_8": {
+  "text": "גֶּשֶׁר.",
+  "file": "w_l1490_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1490_9": {
+  "text": "גּוֹלְף.",
+  "file": "w_l1490_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1491": {
   "text": "דָּג.",
   "file": "w_l1491.mp3",
@@ -3758,6 +5852,66 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1491_10": {
+  "text": "דֹּאַר.",
+  "file": "w_l1491_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_11": {
+  "text": "דְּבַשׁ.",
+  "file": "w_l1491_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_12": {
+  "text": "דֶּשֶׁא.",
+  "file": "w_l1491_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_13": {
+  "text": "דַּיָּג.",
+  "file": "w_l1491_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_14": {
+  "text": "דְּלִי.",
+  "file": "w_l1491_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_15": {
+  "text": "דֶּקֶל.",
+  "file": "w_l1491_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_16": {
+  "text": "דַּיְסָה.",
+  "file": "w_l1491_16.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_17": {
+  "text": "דַּג זָהָב.",
+  "file": "w_l1491_17.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_18": {
+  "text": "דֻּבּוֹן.",
+  "file": "w_l1491_18.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_19": {
+  "text": "דְּיוֹנוֹן.",
+  "file": "w_l1491_19.mp3",
+  "source": "generated",
+  "rate": 1.12
+ },
  "w_l1491_2": {
   "text": "דְּבוֹרָה.",
   "file": "w_l1491_2.mp3",
@@ -3767,6 +5921,42 @@
  "w_l1491_3": {
   "text": "דֶּלֶת.",
   "file": "w_l1491_3.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_4": {
+  "text": "דּוֹלְפִין.",
+  "file": "w_l1491_4.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1491_5": {
+  "text": "דִּינוֹזָאוּר.",
+  "file": "w_l1491_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_6": {
+  "text": "דֻּבְדְּבָן.",
+  "file": "w_l1491_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_7": {
+  "text": "דְּלַעַת.",
+  "file": "w_l1491_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_8": {
+  "text": "דֶּגֶל.",
+  "file": "w_l1491_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1491_9": {
+  "text": "דְּרָקוֹן.",
+  "file": "w_l1491_9.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -3781,6 +5971,18 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1492_10": {
+  "text": "הוֹרִים.",
+  "file": "w_l1492_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1492_11": {
+  "text": "הִיבִּיסְקוּס.",
+  "file": "w_l1492_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1492_2": {
   "text": "הִיפּוֹפּוֹטָם.",
   "file": "w_l1492_2.mp3",
@@ -3790,6 +5992,42 @@
  "w_l1492_3": {
   "text": "הַמְבּוּרְגֶּר.",
   "file": "w_l1492_3.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1492_4": {
+  "text": "הֹדוּ.",
+  "file": "w_l1492_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1492_5": {
+  "text": "הַר גַּעַשׁ.",
+  "file": "w_l1492_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1492_6": {
+  "text": "הַפְתָּעָה.",
+  "file": "w_l1492_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1492_7": {
+  "text": "הוֹקִי.",
+  "file": "w_l1492_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1492_8": {
+  "text": "הַצָּגָה.",
+  "file": "w_l1492_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1492_9": {
+  "text": "הַחְלָקָה.",
+  "file": "w_l1492_9.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -3816,6 +6054,30 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1493_4": {
+  "text": "ווֹלִיבּוֹל.",
+  "file": "w_l1493_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1493_5": {
+  "text": "וִי.",
+  "file": "w_l1493_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1493_6": {
+  "text": "וָו.",
+  "file": "w_l1493_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1493_7": {
+  "text": "וָאן.",
+  "file": "w_l1493_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1494": {
   "text": "זֶבְּרָה.",
   "file": "w_l1494.mp3",
@@ -3824,6 +6086,12 @@
  "w_l1494_1": {
   "text": "זְאֵב.",
   "file": "w_l1494_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1494_10": {
+  "text": "זַמָּר.",
+  "file": "w_l1494_10.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -3839,6 +6107,42 @@
   "source": "generated",
   "rate": 1.4
  },
+ "w_l1494_4": {
+  "text": "זְבוּב.",
+  "file": "w_l1494_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1494_5": {
+  "text": "זַחַל.",
+  "file": "w_l1494_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1494_6": {
+  "text": "זָהָב.",
+  "file": "w_l1494_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1494_7": {
+  "text": "זָקָן.",
+  "file": "w_l1494_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1494_8": {
+  "text": "זֵר.",
+  "file": "w_l1494_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1494_9": {
+  "text": "זְרוֹעַ.",
+  "file": "w_l1494_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1495": {
   "text": "חָתוּל.",
   "file": "w_l1495.mp3",
@@ -3847,6 +6151,66 @@
  "w_l1495_1": {
   "text": "חָלָב.",
   "file": "w_l1495_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_10": {
+  "text": "חֲזִיר.",
+  "file": "w_l1495_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_11": {
+  "text": "חַד קֶרֶן.",
+  "file": "w_l1495_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_12": {
+  "text": "חִלָּזוֹן.",
+  "file": "w_l1495_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_13": {
+  "text": "חֶמְאָה.",
+  "file": "w_l1495_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_14": {
+  "text": "חֲנֻכִּיָּה.",
+  "file": "w_l1495_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_15": {
+  "text": "חֲצוֹצְרָה.",
+  "file": "w_l1495_15.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1495_16": {
+  "text": "חֲבִילָה.",
+  "file": "w_l1495_16.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_17": {
+  "text": "חוֹף.",
+  "file": "w_l1495_17.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_18": {
+  "text": "חֲלָלִית.",
+  "file": "w_l1495_18.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_19": {
+  "text": "חֲתֻנָּה.",
+  "file": "w_l1495_19.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -3862,6 +6226,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1495_4": {
+  "text": "חֻלְצָה.",
+  "file": "w_l1495_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_5": {
+  "text": "חַסָּה.",
+  "file": "w_l1495_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_6": {
+  "text": "חֲנוּת.",
+  "file": "w_l1495_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_7": {
+  "text": "חִפּוּשִׁית.",
+  "file": "w_l1495_7.mp3",
+  "source": "generated",
+  "rate": 1.2
+ },
+ "w_l1495_8": {
+  "text": "חַמָּנִיָּה.",
+  "file": "w_l1495_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1495_9": {
+  "text": "חֶבֶל.",
+  "file": "w_l1495_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1496": {
   "text": "טַוָּס.",
   "file": "w_l1496.mp3",
@@ -3870,6 +6270,60 @@
  "w_l1496_1": {
   "text": "טֶלֶפוֹן.",
   "file": "w_l1496_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_10": {
+  "text": "טַקְסִי.",
+  "file": "w_l1496_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_11": {
+  "text": "טוֹרְנָדוֹ.",
+  "file": "w_l1496_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_12": {
+  "text": "טוֹסְט.",
+  "file": "w_l1496_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_13": {
+  "text": "טָאקוֹ.",
+  "file": "w_l1496_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_14": {
+  "text": "טִירָנוֹזָאוּרוּס.",
+  "file": "w_l1496_14.mp3",
+  "source": "generated",
+  "rate": 1.22
+ },
+ "w_l1496_15": {
+  "text": "טֶנְדֶּר.",
+  "file": "w_l1496_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_16": {
+  "text": "טֶנִיס.",
+  "file": "w_l1496_16.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_17": {
+  "text": "טִפּוּס.",
+  "file": "w_l1496_17.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_18": {
+  "text": "טִיסָה.",
+  "file": "w_l1496_18.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -3885,6 +6339,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1496_4": {
+  "text": "טַבַּעַת.",
+  "file": "w_l1496_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_5": {
+  "text": "טֶלֶסְקוֹפּ.",
+  "file": "w_l1496_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1496_6": {
+  "text": "טִירָה.",
+  "file": "w_l1496_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_7": {
+  "text": "טִיגְרִיס.",
+  "file": "w_l1496_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_8": {
+  "text": "טַיָּס.",
+  "file": "w_l1496_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1496_9": {
+  "text": "טַבָּח.",
+  "file": "w_l1496_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1497": {
   "text": "יָד.",
   "file": "w_l1497.mp3",
@@ -3893,6 +6383,48 @@
  "w_l1497_1": {
   "text": "יָרֵחַ.",
   "file": "w_l1497_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_10": {
+  "text": "יָשֵׁן.",
+  "file": "w_l1497_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_11": {
+  "text": "יַאכְטָה.",
+  "file": "w_l1497_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_12": {
+  "text": "יוֹ-יוֹ.",
+  "file": "w_l1497_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_13": {
+  "text": "יַתּוּשׁ.",
+  "file": "w_l1497_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_14": {
+  "text": "יָרֹק.",
+  "file": "w_l1497_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_15": {
+  "text": "יָרִיד.",
+  "file": "w_l1497_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_16": {
+  "text": "יוֹגָה.",
+  "file": "w_l1497_16.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -3908,6 +6440,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1497_4": {
+  "text": "יַנְשׁוּף.",
+  "file": "w_l1497_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_5": {
+  "text": "יַהֲלוֹם.",
+  "file": "w_l1497_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_6": {
+  "text": "יַעַר.",
+  "file": "w_l1497_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_7": {
+  "text": "יֶלֶד.",
+  "file": "w_l1497_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_8": {
+  "text": "יַלְדָּה.",
+  "file": "w_l1497_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1497_9": {
+  "text": "יוֹם הֻלֶּדֶת.",
+  "file": "w_l1497_9.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
  "w_l1499": {
   "text": "כַּדּוּר.",
   "file": "w_l1499.mp3",
@@ -3916,6 +6484,60 @@
  "w_l1499_1": {
   "text": "כֶּלֶב.",
   "file": "w_l1499_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_10": {
+  "text": "כְּפָפָה.",
+  "file": "w_l1499_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_11": {
+  "text": "כַּרְטִיס.",
+  "file": "w_l1499_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_12": {
+  "text": "כַּדּוּרְסַל.",
+  "file": "w_l1499_12.mp3",
+  "source": "generated",
+  "rate": 1.03
+ },
+ "w_l1499_13": {
+  "text": "כַּבָּאִית.",
+  "file": "w_l1499_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_14": {
+  "text": "כָּרִישׁ.",
+  "file": "w_l1499_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_15": {
+  "text": "כַּפְכַּפִּים.",
+  "file": "w_l1499_15.mp3",
+  "source": "generated",
+  "rate": 1.03
+ },
+ "w_l1499_16": {
+  "text": "כַּף רֶגֶל.",
+  "file": "w_l1499_16.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_17": {
+  "text": "כַּפְתּוֹר.",
+  "file": "w_l1499_17.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_18": {
+  "text": "כֶּסֶף.",
+  "file": "w_l1499_18.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -3931,6 +6553,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1499_4": {
+  "text": "כִּסֵּא.",
+  "file": "w_l1499_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_5": {
+  "text": "כַּפִּית.",
+  "file": "w_l1499_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_6": {
+  "text": "כֶּבֶשׂ.",
+  "file": "w_l1499_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_7": {
+  "text": "כִּנּוֹר.",
+  "file": "w_l1499_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_8": {
+  "text": "כֶּתֶר.",
+  "file": "w_l1499_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1499_9": {
+  "text": "כְּבִישׁ.",
+  "file": "w_l1499_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1500": {
   "text": "לִימוֹן.",
   "file": "w_l1500.mp3",
@@ -3941,6 +6599,54 @@
   "file": "w_l1500_1.mp3",
   "source": "generated",
   "rate": 1
+ },
+ "w_l1500_10": {
+  "text": "לַחְמָנִיָּה.",
+  "file": "w_l1500_10.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1500_11": {
+  "text": "לוּטְרָה.",
+  "file": "w_l1500_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1500_12": {
+  "text": "לָאמָה.",
+  "file": "w_l1500_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1500_13": {
+  "text": "לַוְיָן.",
+  "file": "w_l1500_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1500_14": {
+  "text": "לָשׁוֹן.",
+  "file": "w_l1500_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1500_15": {
+  "text": "לָבָן.",
+  "file": "w_l1500_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1500_16": {
+  "text": "לוֹבְּסְטֶר.",
+  "file": "w_l1500_16.mp3",
+  "source": "generated",
+  "rate": 1.03
+ },
+ "w_l1500_17": {
+  "text": "לְהִתְרָאוֹת.",
+  "file": "w_l1500_17.mp3",
+  "source": "generated",
+  "rate": 1.03
  },
  "w_l1500_2": {
   "text": "לְטָאָה.",
@@ -3954,6 +6660,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1500_4": {
+  "text": "לִוְיָתָן.",
+  "file": "w_l1500_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1500_5": {
+  "text": "לֵיצָן.",
+  "file": "w_l1500_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1500_6": {
+  "text": "לְבֵנָה.",
+  "file": "w_l1500_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1500_7": {
+  "text": "לֶפְּטוֹפּ.",
+  "file": "w_l1500_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1500_8": {
+  "text": "לַיְלָה.",
+  "file": "w_l1500_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1500_9": {
+  "text": "לוֹלִיפּוֹפּ.",
+  "file": "w_l1500_9.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
  "w_l1502": {
   "text": "מַיִם.",
   "file": "w_l1502.mp3",
@@ -3965,6 +6707,66 @@
   "source": "generated",
   "rate": 1.4
  },
+ "w_l1502_10": {
+  "text": "מַחְשֵׁב.",
+  "file": "w_l1502_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_11": {
+  "text": "מְנוֹרָה.",
+  "file": "w_l1502_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_12": {
+  "text": "מִבְרֶשֶׁת שִׁנַּיִם.",
+  "file": "w_l1502_12.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1502_13": {
+  "text": "מַצְלֵמָה.",
+  "file": "w_l1502_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_14": {
+  "text": "מַתָּנָה.",
+  "file": "w_l1502_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_15": {
+  "text": "מִכְנָסַיִם.",
+  "file": "w_l1502_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_16": {
+  "text": "מַגְנֵט.",
+  "file": "w_l1502_16.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_17": {
+  "text": "מַזְלֵג.",
+  "file": "w_l1502_17.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_18": {
+  "text": "מִיץ.",
+  "file": "w_l1502_18.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_19": {
+  "text": "מַשָּׂאִית.",
+  "file": "w_l1502_19.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1502_2": {
   "text": "מָטוֹס.",
   "file": "w_l1502_2.mp3",
@@ -3974,6 +6776,42 @@
  "w_l1502_3": {
   "text": "מַפְתֵּחַ.",
   "file": "w_l1502_3.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_4": {
+  "text": "מִטְרִיָּה.",
+  "file": "w_l1502_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_5": {
+  "text": "מְלָפְפוֹן.",
+  "file": "w_l1502_5.mp3",
+  "source": "generated",
+  "rate": 1.2
+ },
+ "w_l1502_6": {
+  "text": "מַנְגּוֹ.",
+  "file": "w_l1502_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_7": {
+  "text": "מִסְפָּרַיִם.",
+  "file": "w_l1502_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1502_8": {
+  "text": "מִטָּה.",
+  "file": "w_l1502_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1502_9": {
+  "text": "מֶלֶךְ.",
+  "file": "w_l1502_9.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -3988,6 +6826,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1504_10": {
+  "text": "נַיֶּדֶת.",
+  "file": "w_l1504_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1504_11": {
+  "text": "נִינְגָ'ה.",
+  "file": "w_l1504_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1504_12": {
+  "text": "נוּדֶלְס.",
+  "file": "w_l1504_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1504_13": {
+  "text": "נַרְקִיס.",
+  "file": "w_l1504_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1504_14": {
+  "text": "נַחַל.",
+  "file": "w_l1504_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1504_15": {
+  "text": "נְיַר טוּאָלֶט.",
+  "file": "w_l1504_15.mp3",
+  "source": "generated",
+  "rate": 1.16
+ },
  "w_l1504_2": {
   "text": "נָמֵר.",
   "file": "w_l1504_2.mp3",
@@ -4000,6 +6874,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1504_4": {
+  "text": "נַעַל.",
+  "file": "w_l1504_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1504_5": {
+  "text": "נוֹצָה.",
+  "file": "w_l1504_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1504_6": {
+  "text": "נַקְנִיקִיָּה.",
+  "file": "w_l1504_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1504_7": {
+  "text": "נְסִיכָה.",
+  "file": "w_l1504_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1504_8": {
+  "text": "נֶשֶׁר.",
+  "file": "w_l1504_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1504_9": {
+  "text": "נָמָל.",
+  "file": "w_l1504_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1505": {
   "text": "סוּס.",
   "file": "w_l1505.mp3",
@@ -4008,6 +6918,66 @@
  "w_l1505_1": {
   "text": "סָבְתָא.",
   "file": "w_l1505_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_10": {
+  "text": "סֻפְגָּנִיָּה.",
+  "file": "w_l1505_10.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1505_11": {
+  "text": "סְקֵייטְבּוֹרְד.",
+  "file": "w_l1505_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_12": {
+  "text": "סֵפֶר.",
+  "file": "w_l1505_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_13": {
+  "text": "סַפָּה.",
+  "file": "w_l1505_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_14": {
+  "text": "סִיר.",
+  "file": "w_l1505_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_15": {
+  "text": "סַבּוֹן.",
+  "file": "w_l1505_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_16": {
+  "text": "סֶרֶט.",
+  "file": "w_l1505_16.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_17": {
+  "text": "סַרְטָן.",
+  "file": "w_l1505_17.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_18": {
+  "text": "סְקִי.",
+  "file": "w_l1505_18.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_19": {
+  "text": "סְפוֹג.",
+  "file": "w_l1505_19.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -4023,6 +6993,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1505_4": {
+  "text": "סַבָּא.",
+  "file": "w_l1505_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_5": {
+  "text": "סִירָה.",
+  "file": "w_l1505_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_6": {
+  "text": "סַל.",
+  "file": "w_l1505_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_7": {
+  "text": "סָלָט.",
+  "file": "w_l1505_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_8": {
+  "text": "סֻלָּם.",
+  "file": "w_l1505_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1505_9": {
+  "text": "סְוֶדֶר.",
+  "file": "w_l1505_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1506": {
   "text": "עֵץ.",
   "file": "w_l1506.mp3",
@@ -4031,6 +7037,60 @@
  "w_l1506_1": {
   "text": "עָנָן.",
   "file": "w_l1506_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_10": {
+  "text": "עַכָּבִישׁ.",
+  "file": "w_l1506_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_11": {
+  "text": "עֵז.",
+  "file": "w_l1506_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_12": {
+  "text": "עִתּוֹן.",
+  "file": "w_l1506_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_13": {
+  "text": "עֲטַלֵּף.",
+  "file": "w_l1506_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_14": {
+  "text": "עֵשֶׂב.",
+  "file": "w_l1506_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_15": {
+  "text": "עִיר.",
+  "file": "w_l1506_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_16": {
+  "text": "עֲנִיבָה.",
+  "file": "w_l1506_16.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_17": {
+  "text": "עִגּוּל.",
+  "file": "w_l1506_17.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_18": {
+  "text": "עַקְרָב.",
+  "file": "w_l1506_18.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -4046,6 +7106,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1506_4": {
+  "text": "עוּגִיָּה.",
+  "file": "w_l1506_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_5": {
+  "text": "עֲנָבִים.",
+  "file": "w_l1506_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_6": {
+  "text": "עַיִן.",
+  "file": "w_l1506_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_7": {
+  "text": "עַגְבָנִיָּה.",
+  "file": "w_l1506_7.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1506_8": {
+  "text": "עֵט.",
+  "file": "w_l1506_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1506_9": {
+  "text": "עִפָּרוֹן.",
+  "file": "w_l1506_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1508": {
   "text": "פִּיל.",
   "file": "w_l1508.mp3",
@@ -4054,6 +7150,66 @@
  "w_l1508_1": {
   "text": "פַּרְפַּר.",
   "file": "w_l1508_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_10": {
+  "text": "פַּעֲמוֹן.",
+  "file": "w_l1508_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_11": {
+  "text": "פַּנְקֵייק.",
+  "file": "w_l1508_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_12": {
+  "text": "פָּרַת מֹשֶׁה רַבֵּנוּ.",
+  "file": "w_l1508_12.mp3",
+  "source": "generated",
+  "rate": 1.34
+ },
+ "w_l1508_13": {
+  "text": "פִּלְפֵּל.",
+  "file": "w_l1508_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_14": {
+  "text": "פִּירָט.",
+  "file": "w_l1508_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_15": {
+  "text": "פַּנְדָּה.",
+  "file": "w_l1508_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_16": {
+  "text": "פּוּדִינְג.",
+  "file": "w_l1508_16.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1508_17": {
+  "text": "פֶּה.",
+  "file": "w_l1508_17.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_18": {
+  "text": "פַּסְטָה.",
+  "file": "w_l1508_18.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_19": {
+  "text": "פָּאזֶל.",
+  "file": "w_l1508_19.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -4069,6 +7225,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1508_4": {
+  "text": "פִּינְגְּוִין.",
+  "file": "w_l1508_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_5": {
+  "text": "פִּטְרִיָּה.",
+  "file": "w_l1508_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_6": {
+  "text": "פּוֹפְּקוֹרְן.",
+  "file": "w_l1508_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_7": {
+  "text": "פֶּרַח.",
+  "file": "w_l1508_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_8": {
+  "text": "פָּנָס.",
+  "file": "w_l1508_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1508_9": {
+  "text": "פְּסַנְתֵּר.",
+  "file": "w_l1508_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1510": {
   "text": "צָב.",
   "file": "w_l1510.mp3",
@@ -4077,6 +7269,42 @@
  "w_l1510_1": {
   "text": "צְפַרְדֵּעַ.",
   "file": "w_l1510_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1510_10": {
+  "text": "צְרָצַר.",
+  "file": "w_l1510_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1510_11": {
+  "text": "צְחוֹק.",
+  "file": "w_l1510_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1510_12": {
+  "text": "צָעִיף.",
+  "file": "w_l1510_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1510_13": {
+  "text": "צוֹלְלָן.",
+  "file": "w_l1510_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1510_14": {
+  "text": "צֶמַח.",
+  "file": "w_l1510_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1510_15": {
+  "text": "צָהֹב.",
+  "file": "w_l1510_15.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -4092,6 +7320,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1510_4": {
+  "text": "צַלַּחַת.",
+  "file": "w_l1510_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1510_5": {
+  "text": "צְבִי.",
+  "file": "w_l1510_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1510_6": {
+  "text": "צֶדֶף.",
+  "file": "w_l1510_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1510_7": {
+  "text": "צַנְחָן.",
+  "file": "w_l1510_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1510_8": {
+  "text": "צִיּוּר.",
+  "file": "w_l1510_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1510_9": {
+  "text": "צֶמֶר.",
+  "file": "w_l1510_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1511": {
   "text": "קוֹף.",
   "file": "w_l1511.mp3",
@@ -4100,6 +7364,54 @@
  "w_l1511_1": {
   "text": "קֶשֶׁת.",
   "file": "w_l1511_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_10": {
+  "text": "קָרוּסֶלָה.",
+  "file": "w_l1511_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_11": {
+  "text": "קֻבִּיָּה.",
+  "file": "w_l1511_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_12": {
+  "text": "קַרְנַף.",
+  "file": "w_l1511_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_13": {
+  "text": "קִיוִי.",
+  "file": "w_l1511_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_14": {
+  "text": "קוֹקוּס.",
+  "file": "w_l1511_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_15": {
+  "text": "קִרְקָס.",
+  "file": "w_l1511_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_16": {
+  "text": "קְלָפִים.",
+  "file": "w_l1511_16.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_17": {
+  "text": "קָאוּבּוֹי.",
+  "file": "w_l1511_17.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -4115,6 +7427,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1511_4": {
+  "text": "קַקְטוּס.",
+  "file": "w_l1511_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_5": {
+  "text": "קֶנְגּוּרוּ.",
+  "file": "w_l1511_5.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1511_6": {
+  "text": "קוֹרְקִינֶט.",
+  "file": "w_l1511_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_7": {
+  "text": "קַסְדָּה.",
+  "file": "w_l1511_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_8": {
+  "text": "קוֹסֵם.",
+  "file": "w_l1511_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1511_9": {
+  "text": "קָפֶה.",
+  "file": "w_l1511_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1512": {
   "text": "רַכֶּבֶת.",
   "file": "w_l1512.mp3",
@@ -4123,6 +7471,48 @@
  "w_l1512_1": {
   "text": "רוֹבּוֹט.",
   "file": "w_l1512_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1512_10": {
+  "text": "רַכֶּבֶת הָרִים.",
+  "file": "w_l1512_10.mp3",
+  "source": "generated",
+  "rate": 1.29
+ },
+ "w_l1512_11": {
+  "text": "רִבּוּעַ.",
+  "file": "w_l1512_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1512_12": {
+  "text": "רַעַם.",
+  "file": "w_l1512_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1512_13": {
+  "text": "רַכֶּבֶל.",
+  "file": "w_l1512_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1512_14": {
+  "text": "רָץ.",
+  "file": "w_l1512_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1512_15": {
+  "text": "רָקוּן.",
+  "file": "w_l1512_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1512_16": {
+  "text": "רוֹכֵב.",
+  "file": "w_l1512_16.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -4138,6 +7528,42 @@
   "source": "generated",
   "rate": 1
  },
+ "w_l1512_4": {
+  "text": "רֶגֶל.",
+  "file": "w_l1512_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1512_5": {
+  "text": "רַמְזוֹר.",
+  "file": "w_l1512_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1512_6": {
+  "text": "רַדְיוֹ.",
+  "file": "w_l1512_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1512_7": {
+  "text": "רוּחַ.",
+  "file": "w_l1512_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1512_8": {
+  "text": "רַקְדָנִית.",
+  "file": "w_l1512_8.mp3",
+  "source": "generated",
+  "rate": 1.03
+ },
+ "w_l1512_9": {
+  "text": "רֶשֶׁת.",
+  "file": "w_l1512_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1513": {
   "text": "שֶׁמֶשׁ.",
   "file": "w_l1513.mp3",
@@ -4146,6 +7572,48 @@
  "w_l1513_1": {
   "text": "שָׁעוֹן.",
   "file": "w_l1513_1.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1513_10": {
+  "text": "שַׁמְפּוֹ.",
+  "file": "w_l1513_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1513_11": {
+  "text": "שְׁרִימְפְּס.",
+  "file": "w_l1513_11.mp3",
+  "source": "generated",
+  "rate": 1.2
+ },
+ "w_l1513_12": {
+  "text": "שִׁיר.",
+  "file": "w_l1513_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1513_13": {
+  "text": "שׁוֹר.",
+  "file": "w_l1513_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1513_14": {
+  "text": "שְׁנִיצֶל.",
+  "file": "w_l1513_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1513_15": {
+  "text": "שֵׁרוּתִים.",
+  "file": "w_l1513_15.mp3",
+  "source": "generated",
+  "rate": 1.4
+ },
+ "w_l1513_16": {
+  "text": "שְׁתַּיִם.",
+  "file": "w_l1513_16.mp3",
   "source": "generated",
   "rate": 1
  },
@@ -4161,6 +7629,42 @@
   "source": "generated",
   "rate": 1.12
  },
+ "w_l1513_4": {
+  "text": "שֶׁלֶג.",
+  "file": "w_l1513_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1513_5": {
+  "text": "שׁוּעָל.",
+  "file": "w_l1513_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1513_6": {
+  "text": "שַׁחְמָט.",
+  "file": "w_l1513_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1513_7": {
+  "text": "שׁוֹטֵר.",
+  "file": "w_l1513_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1513_8": {
+  "text": "שׁוּם.",
+  "file": "w_l1513_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1513_9": {
+  "text": "שִׁמְשִׁיָּה.",
+  "file": "w_l1513_9.mp3",
+  "source": "generated",
+  "rate": 1
+ },
  "w_l1514": {
   "text": "תַּפּוּחַ.",
   "file": "w_l1514.mp3",
@@ -4171,6 +7675,48 @@
   "file": "w_l1514_1.mp3",
   "source": "generated",
   "rate": 1
+ },
+ "w_l1514_10": {
+  "text": "תִּירָס.",
+  "file": "w_l1514_10.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1514_11": {
+  "text": "תֵּה.",
+  "file": "w_l1514_11.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1514_12": {
+  "text": "תֻּכִּי.",
+  "file": "w_l1514_12.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1514_13": {
+  "text": "תּוֹלַעַת.",
+  "file": "w_l1514_13.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1514_14": {
+  "text": "תִּלְתָּן.",
+  "file": "w_l1514_14.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1514_15": {
+  "text": "תַּחְפֹּשֶׂת.",
+  "file": "w_l1514_15.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1514_16": {
+  "text": "תַּחְתּוֹנִים.",
+  "file": "w_l1514_16.mp3",
+  "source": "generated",
+  "rate": 1.33
  },
  "w_l1514_2": {
   "text": "תַּרְנְגוֹל.",
@@ -4183,6 +7729,42 @@
   "file": "w_l1514_3.mp3",
   "source": "generated",
   "rate": 1
+ },
+ "w_l1514_4": {
+  "text": "תִּינוֹק.",
+  "file": "w_l1514_4.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1514_5": {
+  "text": "תְּמָנוּן.",
+  "file": "w_l1514_5.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1514_6": {
+  "text": "תַּנִּין.",
+  "file": "w_l1514_6.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1514_7": {
+  "text": "תַּפּוּז.",
+  "file": "w_l1514_7.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1514_8": {
+  "text": "תִּיק.",
+  "file": "w_l1514_8.mp3",
+  "source": "generated",
+  "rate": 1
+ },
+ "w_l1514_9": {
+  "text": "תַּפּוּחַ אֲדָמָה.",
+  "file": "w_l1514_9.mp3",
+  "source": "generated",
+  "rate": 1.16
  },
  "w_num": {
   "text": "מִסְפָּרִים! אֵיזֶה מִשְׂחָק?",

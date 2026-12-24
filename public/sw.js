@@ -1,6 +1,6 @@
 // Offline: the page is network-first (updates arrive), code and recordings are cache-first.
 // Progress lives in IndexedDB, never in this cache, so an update never erases it.
-const CACHE = "rani-heroes-v2";
+const CACHE = "rani-heroes-v3";
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);

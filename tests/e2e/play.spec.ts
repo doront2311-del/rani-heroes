@@ -26,7 +26,7 @@ test("city → letters world → mission → ברקים → buy in the shop", as
   const reward = page.getByLabel("reward");
   await expect(reward).toHaveAttribute("data-stars", "3");
   await expect(reward).toHaveAttribute("data-coins", "6"); // golden mission: double
-  await page.getByLabel("next").click();
+  await page.getByLabel("next", { exact: true }).click();
   await page.getByLabel("back").click(); // world → city
   await expect(page.getByLabel("coins")).toHaveAttribute("data-coins", "6");
 
@@ -107,7 +107,7 @@ test("level quiz: pick a practiced letter, play 8 stages, pass → ✓ on the le
   // One mission with ו makes it "practicing", so it opens in the quiz.
   await tap2(page, "game-catch");
   for (let i = 0; i < 5; i++) { await page.getByLabel("bubble-ו").click({ force: true }); await page.waitForTimeout(1400); }
-  await page.getByLabel("next").click();
+  await page.getByLabel("next", { exact: true }).click();
   await tap2(page, "game-quiz");
   await expect(page.getByLabel("quiz-letter-ר")).toHaveAttribute("data-locked", "true");
   await shot("1-pick");
@@ -127,7 +127,8 @@ test("level quiz: pick a practiced letter, play 8 stages, pass → ✓ on the le
     }
   }
   await start("letterToPic");
-  for (let i = 0; i < 3; i++) { if (i === 0) await shot("stage-letterToPic"); await page.getByLabel("pic-ו").click(); await page.waitForTimeout(2300); }
+  for (let i = 0; i < 3; i++) { if (i === 0) await shot("stage-letterToPic"); await expect(page.getByLabel("picture-game")).toHaveAttribute("data-round", String(i), { timeout: 10_000 }); await page.getByLabel("pic-ו").click(); }
+  await expect(page.getByLabel("picture-game")).toHaveCount(0, { timeout: 10_000 });
   await start("bubbles");
   for (let i = 0; i < 3; i++) { await page.getByLabel("bubble-ו").click({ force: true }); await page.waitForTimeout(1400); }
   await start("findAll");
@@ -174,7 +175,7 @@ test("level quiz: pick a practiced letter, play 8 stages, pass → ✓ on the le
   await expect(page.getByLabel("quiz-sticker")).toBeVisible();
   await expect(reward).toHaveAttribute("data-coins", "6");
   await shot("reward");
-  await page.getByLabel("next").click();
+  await page.getByLabel("next", { exact: true }).click();
   await expect(page.getByLabel("quiz-letter-ו").locator("[data-passed]")).toBeVisible();
   await shot("pick-passed");
 });

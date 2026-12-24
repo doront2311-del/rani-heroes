@@ -9,6 +9,7 @@ import { logEvent } from "@/lib/storage";
 import type { ItemOutcome } from "@/lib/game/state";
 import { useGame } from "../GameContext";
 import type { GameProps } from "../Mission";
+import { writeWords } from "@/lib/game/pick";
 import { likeKey, mistake, praise, wordKey } from "./ladder";
 
 type Stage = "dots" | "faint" | "blank";
@@ -36,13 +37,16 @@ export function WriteGame({ item, level, onDone, onAnswer, cheer, setProgress, r
   const busy = useRef(false);
 
   const stage: Stage = blank ? "blank" : attempt >= 2 ? "faint" : CONFIG.trace.stagesByLevel[level][rep] ?? "faint";
-  const word = letter.words[rep % letter.words.length];
+  // A different picture each round; round 1 keeps the word in the recorded "_intro" line.
+  const [words] = useState(() => writeWords(letter.words.length));
+  const wi = words[rep % words.length];
+  const word = letter.words[wi];
 
   useEffect(() => { setProgress(rep, reps); }, [rep, reps, setProgress]);
 
   // Each round: name, sound and a different example word (its name, then "X, like Y"), playing while he writes.
   const roundLines = (r: number) => {
-    const i = r % letter.words.length;
+    const i = words[r % words.length];
     return r === 0 ? [`${k}_intro`, `${k}_sound`] : [`${k}_say`, `${k}_sound`, wordKey(k, i), likeKey(k, i)];
   };
   useEffect(() => { say(roundLines(rep)); }, [rep, k]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -182,7 +186,7 @@ export function WriteGame({ item, level, onDone, onAnswer, cheer, setProgress, r
   return (
     <div className="flex h-full items-center justify-center gap-[3vw]" data-stage={stage} data-rep={rep}>
       <div className="flex flex-col items-center gap-3">
-        <button type="button" aria-label="word-picture" onClick={() => say([wordKey(k, rep % letter.words.length), likeKey(k, rep % letter.words.length)])}
+        <button type="button" aria-label="word-picture" onClick={() => say([wordKey(k, wi), likeKey(k, wi)])}
           className="flex h-[22vh] w-[22vh] items-center justify-center rounded-3xl bg-white/90 text-[15vh] shadow-xl active:scale-95">{word.pic}</button>
         <button type="button" aria-label="replay" onClick={() => say(roundLines(rep))}
           className="flex h-20 w-20 items-center justify-center rounded-full bg-white/25 text-4xl ring-4 ring-white/50 active:scale-95">🔊</button>

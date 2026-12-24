@@ -8,7 +8,7 @@ import {
 } from "../learning/index.ts";
 
 export type World = "letters";
-export type GameId = "write" | "catch" | "picture" | "memory";
+export type GameId = "write" | "catch" | "picture" | "memory" | "puzzle" | "sounds" | "drag";
 
 export type Settings = {
   softLimitMin: 15 | 20 | 25;

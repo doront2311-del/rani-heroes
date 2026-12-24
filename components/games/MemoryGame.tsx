@@ -7,15 +7,18 @@ import { CONFIG } from "@/lib/config";
 import { LETTER_BY_CH, lk } from "@/lib/content/letters";
 import type { GameProps } from "../Mission";
 import { distractorLetters } from "@/lib/game/pick";
-import { shuffle } from "./ladder";
+import { likeKey, randInt, shuffle, wordKey } from "./ladder";
 
-type Card = { id: number; ch: string; face: "letter" | "pic" };
+type Card = { id: number; ch: string; face: "letter" | "pic"; word: number };
 
 export function MemoryGame({ item, level, onDone, onAnswer, cheer, setProgress }: GameProps) {
   const pairs = CONFIG.memory.pairsByLevel[level];
   const cards = useMemo<Card[]>(() => {
     const letters = [item, ...distractorLetters(item, pairs - 1)];
-    return shuffle(letters.flatMap((ch, i) => [{ id: i * 2, ch, face: "letter" as const }, { id: i * 2 + 1, ch, face: "pic" as const }]));
+    return shuffle(letters.flatMap((ch, i) => {
+      const word = randInt(LETTER_BY_CH[ch].words.length);
+      return [{ id: i * 2, ch, word, face: "letter" as const }, { id: i * 2 + 1, ch, word, face: "pic" as const }];
+    }));
   }, [item, pairs]);
   const [open, setOpen] = useState<number[]>([]);
   const [matched, setMatched] = useState<string[]>([]);
@@ -28,7 +31,7 @@ export function MemoryGame({ item, level, onDone, onAnswer, cheer, setProgress }
     if (open.length >= 2 || open.includes(c.id) || matched.includes(c.ch)) return;
     sfx.tap();
     const k = lk(c.ch);
-    say(c.face === "letter" ? `${k}_say` : `w_${k}`);
+    say(c.face === "letter" ? `${k}_say` : wordKey(k, c.word));
     const next = [...open, c.id];
     setOpen(next);
     if (next.length < 2) return;
@@ -40,7 +43,7 @@ export function MemoryGame({ item, level, onDone, onAnswer, cheer, setProgress }
       setTimeout(() => {
         sfx.coin();
         cheer();
-        say(`${k}_like`);
+        say(likeKey(k, c.word));
         const m = [...matched, a.ch];
         setMatched(m);
         setOpen([]);
@@ -61,7 +64,7 @@ export function MemoryGame({ item, level, onDone, onAnswer, cheer, setProgress }
           return (
             <button key={c.id} type="button" aria-label={`card-${c.face}-${c.ch}`} onClick={() => flip(c)}
               className={`flex h-[26vh] w-[20vh] items-center justify-center rounded-2xl text-[14vh] font-black shadow-xl transition ${up ? "bg-white text-indigo-900" : "bg-gradient-to-b from-indigo-400 to-indigo-700 text-white/30"} ${matched.includes(c.ch) ? "ring-4 ring-green-400" : ""}`}>
-              {up ? (c.face === "letter" ? <LetterGlyph ch={l.ch} size="15vh" /> : l.words[0].pic) : "⚡"}
+              {up ? (c.face === "letter" ? <LetterGlyph ch={l.ch} size="15vh" /> : l.words[c.word].pic) : "⚡"}
             </button>
           );
         })}

@@ -53,6 +53,7 @@ body {
 .bubble-pop { animation: pop 0.6s ease-out forwards !important; }
 @keyframes pop { 60% { transform: scale(1.4); opacity: 1; } to { transform: scale(0); opacity: 0; } }
 .wiggle { animation-name: rise, wiggle; }
+.shake { animation: wiggle 0.25s ease-in-out 2; } /* like .wiggle, for things that do not float */
 @keyframes wiggle { 25% { rotate: -10deg; } 75% { rotate: 10deg; } }
 
 .star-pop { display: inline-block; animation: starpop 0.5s ease-out; }

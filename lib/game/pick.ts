@@ -47,3 +47,32 @@ export function connectPictures(item: string, wordsOf: (ch: string) => number, t
   const others = distractorLetters(item, total - own.length).map((ch) => ({ ch, word: Math.floor(rnd() * wordsOf(ch)) }));
   return shuffle([...own, ...others], rnd);
 }
+
+export type DragRound = { pic: PicRef; letters: string[]; slot: number };
+
+/**
+ * "Drag the picture to its letter": `own` rounds show different words of the letter, the rest a
+ * picture of another letter. Today's letter is always one of the choices. The other letters change
+ * every round, and the right one never stays in the same place twice in a row.
+ */
+export function dragRounds(item: string, wordsOf: (ch: string) => number, total: number, own: number, choices: number): DragRound[] {
+  const pics = connectPictures(item, wordsOf, total, own);
+  let last: number | null = null;
+  return pics.map((pic) => {
+    const wrong = pic.ch === item
+      ? distractorLetters(item, Math.max(2, choices - 1)).slice(0, choices - 1) // also with 2 letters: near and far ones
+      : [item, ...distractorLetters(item, choices).filter((c) => c !== pic.ch).slice(0, choices - 2)];
+    const all = [pic.ch, ...wrong];
+    const pos = layout(choices, 0, last);
+    const letters: string[] = Array(choices);
+    all.forEach((ch, i) => { letters[pos[i].slot] = ch; });
+    last = pos[0].slot;
+    return { pic, letters, slot: last };
+  });
+}
+
+/** Which words to look for on the sound board: random, all different. */
+export const findOrder = (words: readonly number[], n: number) => shuffle(words).slice(0, n);
+
+/** Word indexes for the rounds of a writing mission: the first is the recorded one, then others at random. */
+export const writeWords = (count: number) => [0, ...shuffle(Array.from({ length: Math.max(0, count - 1) }, (_, i) => i + 1))];

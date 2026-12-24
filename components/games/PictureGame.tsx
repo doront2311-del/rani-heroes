@@ -7,7 +7,7 @@ import { CONFIG } from "@/lib/config";
 import { LETTERS, LETTER_BY_CH, lk } from "@/lib/content/letters";
 import type { ItemOutcome } from "@/lib/game/state";
 import type { GameProps } from "../Mission";
-import { likeKey, randInt, shuffle, wordKey } from "./ladder";
+import { likeKey, randInt, sayThen, shuffle, wordKey } from "./ladder";
 
 export function PictureGame({ item, level, onDone, onAnswer, cheer, setProgress, rounds }: GameProps) {
   const letter = LETTER_BY_CH[item];
@@ -42,13 +42,12 @@ export function PictureGame({ item, level, onDone, onAnswer, cheer, setProgress,
       sfx.coin();
       sfx.success();
       // The picture's name first, then "X, like <word>!".
-      say([wordKey(k, wi), likeKey(k, wi)]);
-      setTimeout(() => {
+      sayThen([wordKey(k, wi), likeKey(k, wi)], () => {
         setRight(false);
         setAttempt(0);
         if (n + 1 >= total) onDone({ accuracy: firstTries.current / total, outcomes: outcomes.current });
         else setN(n + 1);
-      }, 2200);
+      });
       return;
     }
     setAttempt(a);
@@ -58,7 +57,7 @@ export function PictureGame({ item, level, onDone, onAnswer, cheer, setProgress,
   }
 
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-[5vh]">
+    <div className="flex h-full flex-col items-center justify-center gap-[5vh]" aria-label="picture-game" data-round={n}>
       <button type="button" aria-label="letter" onClick={() => say([`${k}_say`, `${k}_sound`])}
         className="flex h-[30vh] w-[30vh] items-center justify-center rounded-3xl bg-white text-indigo-900 shadow-xl"><LetterGlyph ch={letter.ch} size="24vh" /></button>
       <div className="flex gap-[3vw]">

@@ -15,6 +15,9 @@ const GAMES: { id: GameId; icon: string; voice: string; color: string }[] = [
   { id: "catch", icon: "🫧", voice: "game_catch", color: "from-cyan-300 to-teal-600" },
   { id: "picture", icon: "🖼️", voice: "game_picture", color: "from-lime-300 to-green-700" },
   { id: "memory", icon: "🃏", voice: "game_memory", color: "from-rose-300 to-pink-700" },
+  { id: "puzzle", icon: "🧩", voice: "game_puzzle", color: "from-violet-300 to-purple-700" },
+  { id: "drag", icon: "👉", voice: "game_drag", color: "from-orange-300 to-red-600" },
+  { id: "sounds", icon: "🎵", voice: "game_sounds", color: "from-emerald-300 to-emerald-700" },
 ];
 const TILE = "relative flex h-[24vh] w-[24vh] items-center justify-center rounded-3xl bg-gradient-to-b text-[12vh] shadow-xl ring-4 ring-white/40";
 
