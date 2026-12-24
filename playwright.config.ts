@@ -1,4 +1,4 @@
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig } from "@playwright/test";
 
 const PORT = Number(process.env.PORT ?? 3000);
 
@@ -7,7 +7,7 @@ export default defineConfig({
   use: {
     baseURL: process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`,
     // Galaxy Tab S6 in landscape (CSS pixels).
-    ...devices["Galaxy Tab S4 landscape"],
+    hasTouch: true,
     viewport: { width: 1280, height: 800 },
   },
   webServer: process.env.E2E_BASE_URL

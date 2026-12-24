@@ -1,1 +1,1992 @@
-["buy_no","buy_ok","demo_barkan","demo_shavit","demo_turbo","demo_zik","en_apple","en_apple_teach","en_apple_where","en_ball","en_ball_teach","en_ball_where","en_banana","en_banana_teach","en_banana_where","en_bird","en_bird_teach","en_bird_where","en_blue","en_blue_teach","en_blue_where","en_car","en_car_teach","en_car_where","en_cat","en_cat_teach","en_cat_where","en_dog","en_dog_teach","en_dog_where","en_fish","en_fish_teach","en_fish_where","en_red","en_red_teach","en_red_where","en_sun","en_sun_teach","en_sun_where","en_yellow","en_yellow_teach","en_yellow_where","en_your_turn","hello_barkan","hello_shavit","hello_turbo","hello_zik","hero_barkan","hero_shavit","hero_turbo","hero_zik","herobuy_shavit","herobuy_turbo","hint","how_many","hub_q","item_cape","item_crown","item_goggles","item_mask","item_shoes","item_sparks","item_wings","l1488_again","l1488_find","l1488_intro","l1488_like","l1488_like_q","l1488_name","l1488_show","l1489_again","l1489_find","l1489_intro","l1489_like","l1489_like_q","l1489_name","l1489_show","l1490_again","l1490_find","l1490_intro","l1490_like","l1490_like_q","l1490_name","l1490_show","l1491_again","l1491_find","l1491_intro","l1491_like","l1491_like_q","l1491_name","l1491_show","l1492_again","l1492_find","l1492_intro","l1492_like","l1492_like_q","l1492_name","l1492_show","l1493_again","l1493_find","l1493_intro","l1493_like","l1493_like_q","l1493_name","l1493_show","l1494_again","l1494_find","l1494_intro","l1494_like","l1494_like_q","l1494_name","l1494_show","l1495_again","l1495_find","l1495_intro","l1495_like","l1495_like_q","l1495_name","l1495_show","l1496_again","l1496_find","l1496_intro","l1496_like","l1496_like_q","l1496_name","l1496_show","l1497_again","l1497_find","l1497_intro","l1497_like","l1497_like_q","l1497_name","l1497_show","l1499_again","l1499_find","l1499_intro","l1499_like","l1499_like_q","l1499_name","l1499_show","l1500_again","l1500_find","l1500_intro","l1500_like","l1500_like_q","l1500_name","l1500_show","l1502_again","l1502_find","l1502_intro","l1502_like","l1502_like_q","l1502_name","l1502_show","l1504_again","l1504_find","l1504_intro","l1504_like","l1504_like_q","l1504_name","l1504_show","l1505_again","l1505_find","l1505_intro","l1505_like","l1505_like_q","l1505_name","l1505_show","l1506_again","l1506_find","l1506_intro","l1506_like","l1506_like_q","l1506_name","l1506_show","l1508_again","l1508_find","l1508_intro","l1508_like","l1508_like_q","l1508_name","l1508_show","l1510_again","l1510_find","l1510_intro","l1510_like","l1510_like_q","l1510_name","l1510_show","l1511_again","l1511_find","l1511_intro","l1511_like","l1511_like_q","l1511_name","l1511_show","l1512_again","l1512_find","l1512_intro","l1512_like","l1512_like_q","l1512_name","l1512_show","l1513_again","l1513_find","l1513_intro","l1513_like","l1513_like_q","l1513_name","l1513_show","l1514_again","l1514_find","l1514_intro","l1514_like","l1514_like_q","l1514_name","l1514_show","n10_again","n10_group","n10_intro","n10_say","n10_there_are","n1_again","n1_group","n1_intro","n1_say","n1_there_are","n2_again","n2_group","n2_intro","n2_say","n2_there_are","n3_again","n3_group","n3_intro","n3_say","n3_there_are","n4_again","n4_group","n4_intro","n4_say","n4_there_are","n5_again","n5_group","n5_intro","n5_say","n5_there_are","n6_again","n6_group","n6_intro","n6_say","n6_there_are","n7_again","n7_group","n7_intro","n7_say","n7_there_are","n8_again","n8_group","n8_intro","n8_say","n8_there_are","n9_again","n9_group","n9_intro","n9_say","n9_there_are","p_1_1","p_1_1_ans","p_1_2","p_1_2_ans","p_1_3","p_1_3_ans","p_1_4","p_1_4_ans","p_1_5","p_1_5_ans","p_1_6","p_1_6_ans","p_1_7","p_1_7_ans","p_1_8","p_1_8_ans","p_1_9","p_1_9_ans","p_2_1","p_2_1_ans","p_2_2","p_2_2_ans","p_2_3","p_2_3_ans","p_2_4","p_2_4_ans","p_2_5","p_2_5_ans","p_2_6","p_2_6_ans","p_2_7","p_2_7_ans","p_2_8","p_2_8_ans","p_3_1","p_3_1_ans","p_3_2","p_3_2_ans","p_3_3","p_3_3_ans","p_3_4","p_3_4_ans","p_3_5","p_3_5_ans","p_3_6","p_3_6_ans","p_3_7","p_3_7_ans","p_4_1","p_4_1_ans","p_4_2","p_4_2_ans","p_4_3","p_4_3_ans","p_4_4","p_4_4_ans","p_4_5","p_4_5_ans","p_4_6","p_4_6_ans","p_5_1","p_5_1_ans","p_5_2","p_5_2_ans","p_5_3","p_5_3_ans","p_5_4","p_5_4_ans","p_5_5","p_5_5_ans","p_6_1","p_6_1_ans","p_6_2","p_6_2_ans","p_6_3","p_6_3_ans","p_6_4","p_6_4_ans","p_7_1","p_7_1_ans","p_7_2","p_7_2_ans","p_7_3","p_7_3_ans","p_8_1","p_8_1_ans","p_8_2","p_8_2_ans","p_9_1","p_9_1_ans","pick_hero","praise_0","praise_1","praise_2","praise_3","praise_4","praise_5","session_end","shop_hi","task_done","task_done_star","try_again","w_en","w_he","w_l1488","w_l1489","w_l1490","w_l1491","w_l1492","w_l1493","w_l1494","w_l1495","w_l1496","w_l1497","w_l1499","w_l1500","w_l1502","w_l1504","w_l1505","w_l1506","w_l1508","w_l1510","w_l1511","w_l1512","w_l1513","w_l1514","w_num","w_trip","wear_off","wear_on","your_turn"]
+{
+ "buy_no": {
+  "text": "עוֹד אֵין מַסְפִּיק בְּרָקִים. בּוֹא נְשַׂחֵק וְנַרְוִיחַ עוֹד!",
+  "file": "buy_no.mp3",
+  "source": "recorded"
+ },
+ "buy_ok": {
+  "text": "יֵשׁ! זֶה שֶׁלְּךָ!",
+  "file": "buy_ok.mp3",
+  "source": "recorded"
+ },
+ "demo_barkan": {
+  "text": "תִּרְאֶה אֵיךְ בָּרְקָן עוֹשֶׂה אֶת זֶה.",
+  "file": "demo_barkan.mp3",
+  "source": "recorded"
+ },
+ "demo_shavit": {
+  "text": "תִּרְאֶה אֵיךְ שָׁבִיט עוֹשֶׂה אֶת זֶה.",
+  "file": "demo_shavit.mp3",
+  "source": "recorded"
+ },
+ "demo_turbo": {
+  "text": "תִּרְאֶה אֵיךְ טוּרְבּוֹ עוֹשֶׂה אֶת זֶה.",
+  "file": "demo_turbo.mp3",
+  "source": "recorded"
+ },
+ "demo_zik": {
+  "text": "תִּרְאֶה אֵיךְ זִיק עוֹשֶׂה אֶת זֶה.",
+  "file": "demo_zik.mp3",
+  "source": "recorded"
+ },
+ "en_apple": {
+  "text": "apple!",
+  "file": "en_apple.mp3",
+  "source": "recorded"
+ },
+ "en_apple_teach": {
+  "text": "זֶה תַּפּוּחַ. בְּאַנְגְּלִית אוֹמְרִים: apple!",
+  "file": "en_apple_teach.mp3",
+  "source": "recorded"
+ },
+ "en_apple_where": {
+  "text": "Where is the apple?",
+  "file": "en_apple_where.mp3",
+  "source": "recorded"
+ },
+ "en_ball": {
+  "text": "ball!",
+  "file": "en_ball.mp3",
+  "source": "recorded"
+ },
+ "en_ball_teach": {
+  "text": "זֶה כַּדּוּר. בְּאַנְגְּלִית אוֹמְרִים: ball!",
+  "file": "en_ball_teach.mp3",
+  "source": "recorded"
+ },
+ "en_ball_where": {
+  "text": "Where is the ball?",
+  "file": "en_ball_where.mp3",
+  "source": "recorded"
+ },
+ "en_banana": {
+  "text": "banana!",
+  "file": "en_banana.mp3",
+  "source": "recorded"
+ },
+ "en_banana_teach": {
+  "text": "זֹאת בָּנָנָה. בְּאַנְגְּלִית אוֹמְרִים: banana!",
+  "file": "en_banana_teach.mp3",
+  "source": "recorded"
+ },
+ "en_banana_where": {
+  "text": "Where is the banana?",
+  "file": "en_banana_where.mp3",
+  "source": "recorded"
+ },
+ "en_bird": {
+  "text": "bird!",
+  "file": "en_bird.mp3",
+  "source": "recorded"
+ },
+ "en_bird_teach": {
+  "text": "זֹאת צִפּוֹר. בְּאַנְגְּלִית אוֹמְרִים: bird!",
+  "file": "en_bird_teach.mp3",
+  "source": "recorded"
+ },
+ "en_bird_where": {
+  "text": "Where is the bird?",
+  "file": "en_bird_where.mp3",
+  "source": "recorded"
+ },
+ "en_blue": {
+  "text": "blue!",
+  "file": "en_blue.mp3",
+  "source": "recorded"
+ },
+ "en_blue_teach": {
+  "text": "זֶה כָּחֹל. בְּאַנְגְּלִית אוֹמְרִים: blue!",
+  "file": "en_blue_teach.mp3",
+  "source": "recorded"
+ },
+ "en_blue_where": {
+  "text": "Where is blue?",
+  "file": "en_blue_where.mp3",
+  "source": "recorded"
+ },
+ "en_car": {
+  "text": "car!",
+  "file": "en_car.mp3",
+  "source": "recorded"
+ },
+ "en_car_teach": {
+  "text": "זֹאת מְכוֹנִית. בְּאַנְגְּלִית אוֹמְרִים: car!",
+  "file": "en_car_teach.mp3",
+  "source": "recorded"
+ },
+ "en_car_where": {
+  "text": "Where is the car?",
+  "file": "en_car_where.mp3",
+  "source": "recorded"
+ },
+ "en_cat": {
+  "text": "cat!",
+  "file": "en_cat.mp3",
+  "source": "recorded"
+ },
+ "en_cat_teach": {
+  "text": "זֶה חָתוּל. בְּאַנְגְּלִית אוֹמְרִים: cat!",
+  "file": "en_cat_teach.mp3",
+  "source": "recorded"
+ },
+ "en_cat_where": {
+  "text": "Where is the cat?",
+  "file": "en_cat_where.mp3",
+  "source": "recorded"
+ },
+ "en_dog": {
+  "text": "dog!",
+  "file": "en_dog.mp3",
+  "source": "recorded"
+ },
+ "en_dog_teach": {
+  "text": "זֶה כֶּלֶב. בְּאַנְגְּלִית אוֹמְרִים: dog!",
+  "file": "en_dog_teach.mp3",
+  "source": "recorded"
+ },
+ "en_dog_where": {
+  "text": "Where is the dog?",
+  "file": "en_dog_where.mp3",
+  "source": "recorded"
+ },
+ "en_fish": {
+  "text": "fish!",
+  "file": "en_fish.mp3",
+  "source": "recorded"
+ },
+ "en_fish_teach": {
+  "text": "זֶה דָּג. בְּאַנְגְּלִית אוֹמְרִים: fish!",
+  "file": "en_fish_teach.mp3",
+  "source": "recorded"
+ },
+ "en_fish_where": {
+  "text": "Where is the fish?",
+  "file": "en_fish_where.mp3",
+  "source": "recorded"
+ },
+ "en_red": {
+  "text": "red!",
+  "file": "en_red.mp3",
+  "source": "recorded"
+ },
+ "en_red_teach": {
+  "text": "זֶה אָדֹם. בְּאַנְגְּלִית אוֹמְרִים: red!",
+  "file": "en_red_teach.mp3",
+  "source": "recorded"
+ },
+ "en_red_where": {
+  "text": "Where is red?",
+  "file": "en_red_where.mp3",
+  "source": "recorded"
+ },
+ "en_sun": {
+  "text": "sun!",
+  "file": "en_sun.mp3",
+  "source": "recorded"
+ },
+ "en_sun_teach": {
+  "text": "זֹאת שֶׁמֶשׁ. בְּאַנְגְּלִית אוֹמְרִים: sun!",
+  "file": "en_sun_teach.mp3",
+  "source": "recorded"
+ },
+ "en_sun_where": {
+  "text": "Where is the sun?",
+  "file": "en_sun_where.mp3",
+  "source": "recorded"
+ },
+ "en_yellow": {
+  "text": "yellow!",
+  "file": "en_yellow.mp3",
+  "source": "recorded"
+ },
+ "en_yellow_teach": {
+  "text": "זֶה צָהֹב. בְּאַנְגְּלִית אוֹמְרִים: yellow!",
+  "file": "en_yellow_teach.mp3",
+  "source": "recorded"
+ },
+ "en_yellow_where": {
+  "text": "Where is yellow?",
+  "file": "en_yellow_where.mp3",
+  "source": "recorded"
+ },
+ "en_your_turn": {
+  "text": "עַכְשָׁיו אַתָּה! תַּגִּיד בְּאַנְגְּלִית!",
+  "file": "en_your_turn.mp3",
+  "source": "recorded"
+ },
+ "hello_barkan": {
+  "text": "הַיי רָנִי! זֶה בָּרְקָן. בּוֹא נִתְאַמֵּן בְּיַחַד!",
+  "file": "hello_barkan.mp3",
+  "source": "recorded"
+ },
+ "hello_shavit": {
+  "text": "הַיי רָנִי! זֶה שָׁבִיט. בּוֹא נִתְאַמֵּן בְּיַחַד!",
+  "file": "hello_shavit.mp3",
+  "source": "recorded"
+ },
+ "hello_turbo": {
+  "text": "הַיי רָנִי! זֶה טוּרְבּוֹ. בּוֹא נִתְאַמֵּן בְּיַחַד!",
+  "file": "hello_turbo.mp3",
+  "source": "recorded"
+ },
+ "hello_zik": {
+  "text": "הַיי רָנִי! זֶה זִיק. בּוֹא נִתְאַמֵּן בְּיַחַד!",
+  "file": "hello_zik.mp3",
+  "source": "recorded"
+ },
+ "hero_barkan": {
+  "text": "זֶה בָּרְקָן! הַכֹּחַ שֶׁלּוֹ: חַשְׁמַל וּבְרָקִים. לִבְחֹר בּוֹ? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "hero_barkan.mp3",
+  "source": "recorded"
+ },
+ "hero_shavit": {
+  "text": "זֶה שָׁבִיט! הַכֹּחַ שֶׁלּוֹ: אוֹר כּוֹכָבִים. לִבְחֹר בּוֹ? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "hero_shavit.mp3",
+  "source": "recorded"
+ },
+ "hero_turbo": {
+  "text": "זֶה טוּרְבּוֹ! הַכֹּחַ שֶׁלּוֹ: רוּחַ סְעָרָה. לִבְחֹר בּוֹ? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "hero_turbo.mp3",
+  "source": "recorded"
+ },
+ "hero_zik": {
+  "text": "זֶה זִיק! הַכֹּחַ שֶׁלּוֹ: מְהִירוּת עַל. לִבְחֹר בּוֹ? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "hero_zik.mp3",
+  "source": "recorded"
+ },
+ "herobuy_shavit": {
+  "text": "שָׁבִיט! הַכֹּחַ שֶׁלּוֹ: אוֹר כּוֹכָבִים. מֵאָה וַחֲמִשִּׁים בְּרָקִים. לִקְנוֹת? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "herobuy_shavit.mp3",
+  "source": "recorded"
+ },
+ "herobuy_turbo": {
+  "text": "טוּרְבּוֹ! הַכֹּחַ שֶׁלּוֹ: רוּחַ סְעָרָה. מֵאָה וַחֲמִשִּׁים בְּרָקִים. לִקְנוֹת? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "herobuy_turbo.mp3",
+  "source": "recorded"
+ },
+ "hint": {
+  "text": "תִּסְתַּכֵּל, אֲנִי מַרְאֶה לְךָ אֶת הַדֶּרֶךְ.",
+  "file": "hint.mp3",
+  "source": "recorded"
+ },
+ "how_many": {
+  "text": "כַּמָּה בְּרָקִים יֵשׁ? בּוֹא נִסְפֹּר! תִּגַּע בְּכׇל בָּרָק.",
+  "file": "how_many.mp3",
+  "source": "recorded"
+ },
+ "hub_q": {
+  "text": "רָנִי, מָה נְשַׂחֵק? עִבְרִית, אַנְגְּלִית אוֹ מִסְפָּרִים?",
+  "file": "hub_q.mp3",
+  "source": "recorded"
+ },
+ "item_cape": {
+  "text": "גְּלִימַת גִּבּוֹר! שְׁלוֹשִׁים בְּרָקִים. לִקְנוֹת? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "item_cape.mp3",
+  "source": "recorded"
+ },
+ "item_crown": {
+  "text": "כֶּתֶר שֶׁל מֶלֶךְ! מֵאָה וְעֶשְׂרִים בְּרָקִים. לִקְנוֹת? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "item_crown.mp3",
+  "source": "recorded"
+ },
+ "item_goggles": {
+  "text": "מִשְׁקְפֵי מְהִירוּת! חֲמִשִּׁים בְּרָקִים. לִקְנוֹת? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "item_goggles.mp3",
+  "source": "recorded"
+ },
+ "item_mask": {
+  "text": "מַסֵּכַת גִּבּוֹר! אַרְבָּעִים בְּרָקִים. לִקְנוֹת? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "item_mask.mp3",
+  "source": "recorded"
+ },
+ "item_shoes": {
+  "text": "נַעֲלֵי טוּרְבּוֹ! שִׁשִּׁים בְּרָקִים. לִקְנוֹת? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "item_shoes.mp3",
+  "source": "recorded"
+ },
+ "item_sparks": {
+  "text": "נִיצוֹצוֹת בָּרָק! שִׁבְעִים בְּרָקִים. לִקְנוֹת? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "item_sparks.mp3",
+  "source": "recorded"
+ },
+ "item_wings": {
+  "text": "כַּנְפֵי בָּרָק! מֵאָה בְּרָקִים. לִקְנוֹת? תִּלְחַץ עוֹד פַּעַם!",
+  "file": "item_wings.mp3",
+  "source": "recorded"
+ },
+ "l1488_again": {
+  "text": "עוֹד פַּעַם אָלֶף!",
+  "file": "l1488_again.mp3",
+  "source": "recorded"
+ },
+ "l1488_find": {
+  "text": "אֵיפֹה הָאוֹת אָלֶף?",
+  "file": "l1488_find.mp3",
+  "source": "recorded"
+ },
+ "l1488_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת אָלֶף! אָלֶף, כְּמוֹ אַרְיֵה. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1488_intro.mp3",
+  "source": "recorded"
+ },
+ "l1488_like": {
+  "text": "אָלֶף, כְּמוֹ אַרְיֵה!",
+  "file": "l1488_like.mp3",
+  "source": "recorded"
+ },
+ "l1488_like_q": {
+  "text": "הָאוֹת אָלֶף. אָלֶף, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1488_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1488_name": {
+  "text": "זֹאת אָלֶף.",
+  "file": "l1488_name.mp3",
+  "source": "recorded"
+ },
+ "l1488_show": {
+  "text": "הִנֵּה הָאוֹת אָלֶף! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1488_show.mp3",
+  "source": "recorded"
+ },
+ "l1489_again": {
+  "text": "עוֹד פַּעַם בֵּית!",
+  "file": "l1489_again.mp3",
+  "source": "recorded"
+ },
+ "l1489_find": {
+  "text": "אֵיפֹה הָאוֹת בֵּית?",
+  "file": "l1489_find.mp3",
+  "source": "recorded"
+ },
+ "l1489_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת בֵּית! בֵּית, כְּמוֹ בַּלּוֹן. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1489_intro.mp3",
+  "source": "recorded"
+ },
+ "l1489_like": {
+  "text": "בֵּית, כְּמוֹ בַּלּוֹן!",
+  "file": "l1489_like.mp3",
+  "source": "recorded"
+ },
+ "l1489_like_q": {
+  "text": "הָאוֹת בֵּית. בֵּית, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1489_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1489_name": {
+  "text": "זֹאת בֵּית.",
+  "file": "l1489_name.mp3",
+  "source": "recorded"
+ },
+ "l1489_show": {
+  "text": "הִנֵּה הָאוֹת בֵּית! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1489_show.mp3",
+  "source": "recorded"
+ },
+ "l1490_again": {
+  "text": "עוֹד פַּעַם גִּימֶל!",
+  "file": "l1490_again.mp3",
+  "source": "recorded"
+ },
+ "l1490_find": {
+  "text": "אֵיפֹה הָאוֹת גִּימֶל?",
+  "file": "l1490_find.mp3",
+  "source": "recorded"
+ },
+ "l1490_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת גִּימֶל! גִּימֶל, כְּמוֹ גָּמָל. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1490_intro.mp3",
+  "source": "recorded"
+ },
+ "l1490_like": {
+  "text": "גִּימֶל, כְּמוֹ גָּמָל!",
+  "file": "l1490_like.mp3",
+  "source": "recorded"
+ },
+ "l1490_like_q": {
+  "text": "הָאוֹת גִּימֶל. גִּימֶל, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1490_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1490_name": {
+  "text": "זֹאת גִּימֶל.",
+  "file": "l1490_name.mp3",
+  "source": "recorded"
+ },
+ "l1490_show": {
+  "text": "הִנֵּה הָאוֹת גִּימֶל! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1490_show.mp3",
+  "source": "recorded"
+ },
+ "l1491_again": {
+  "text": "עוֹד פַּעַם דָּלֶת!",
+  "file": "l1491_again.mp3",
+  "source": "recorded"
+ },
+ "l1491_find": {
+  "text": "אֵיפֹה הָאוֹת דָּלֶת?",
+  "file": "l1491_find.mp3",
+  "source": "recorded"
+ },
+ "l1491_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת דָּלֶת! דָּלֶת, כְּמוֹ דָּג. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1491_intro.mp3",
+  "source": "recorded"
+ },
+ "l1491_like": {
+  "text": "דָּלֶת, כְּמוֹ דָּג!",
+  "file": "l1491_like.mp3",
+  "source": "recorded"
+ },
+ "l1491_like_q": {
+  "text": "הָאוֹת דָּלֶת. דָּלֶת, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1491_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1491_name": {
+  "text": "זֹאת דָּלֶת.",
+  "file": "l1491_name.mp3",
+  "source": "recorded"
+ },
+ "l1491_show": {
+  "text": "הִנֵּה הָאוֹת דָּלֶת! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1491_show.mp3",
+  "source": "recorded"
+ },
+ "l1492_again": {
+  "text": "עוֹד פַּעַם הֵא!",
+  "file": "l1492_again.mp3",
+  "source": "recorded"
+ },
+ "l1492_find": {
+  "text": "אֵיפֹה הָאוֹת הֵא?",
+  "file": "l1492_find.mp3",
+  "source": "recorded"
+ },
+ "l1492_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת הֵא! הֵא, כְּמוֹ הַר. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1492_intro.mp3",
+  "source": "recorded"
+ },
+ "l1492_like": {
+  "text": "הֵא, כְּמוֹ הַר!",
+  "file": "l1492_like.mp3",
+  "source": "recorded"
+ },
+ "l1492_like_q": {
+  "text": "הָאוֹת הֵא. הֵא, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1492_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1492_name": {
+  "text": "זֹאת הֵא.",
+  "file": "l1492_name.mp3",
+  "source": "recorded"
+ },
+ "l1492_show": {
+  "text": "הִנֵּה הָאוֹת הֵא! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1492_show.mp3",
+  "source": "recorded"
+ },
+ "l1493_again": {
+  "text": "עוֹד פַּעַם וָו!",
+  "file": "l1493_again.mp3",
+  "source": "recorded"
+ },
+ "l1493_find": {
+  "text": "אֵיפֹה הָאוֹת וָו?",
+  "file": "l1493_find.mp3",
+  "source": "recorded"
+ },
+ "l1493_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת וָו! וָו, כְּמוֹ וֶרֶד. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1493_intro.mp3",
+  "source": "recorded"
+ },
+ "l1493_like": {
+  "text": "וָו, כְּמוֹ וֶרֶד!",
+  "file": "l1493_like.mp3",
+  "source": "recorded"
+ },
+ "l1493_like_q": {
+  "text": "הָאוֹת וָו. וָו, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1493_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1493_name": {
+  "text": "זֹאת וָו.",
+  "file": "l1493_name.mp3",
+  "source": "recorded"
+ },
+ "l1493_show": {
+  "text": "הִנֵּה הָאוֹת וָו! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1493_show.mp3",
+  "source": "recorded"
+ },
+ "l1494_again": {
+  "text": "עוֹד פַּעַם זַיִן!",
+  "file": "l1494_again.mp3",
+  "source": "recorded"
+ },
+ "l1494_find": {
+  "text": "אֵיפֹה הָאוֹת זַיִן?",
+  "file": "l1494_find.mp3",
+  "source": "recorded"
+ },
+ "l1494_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת זַיִן! זַיִן, כְּמוֹ זֶבְּרָה. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1494_intro.mp3",
+  "source": "recorded"
+ },
+ "l1494_like": {
+  "text": "זַיִן, כְּמוֹ זֶבְּרָה!",
+  "file": "l1494_like.mp3",
+  "source": "recorded"
+ },
+ "l1494_like_q": {
+  "text": "הָאוֹת זַיִן. זַיִן, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1494_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1494_name": {
+  "text": "זֹאת זַיִן.",
+  "file": "l1494_name.mp3",
+  "source": "recorded"
+ },
+ "l1494_show": {
+  "text": "הִנֵּה הָאוֹת זַיִן! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1494_show.mp3",
+  "source": "recorded"
+ },
+ "l1495_again": {
+  "text": "עוֹד פַּעַם חֵית!",
+  "file": "l1495_again.mp3",
+  "source": "recorded"
+ },
+ "l1495_find": {
+  "text": "אֵיפֹה הָאוֹת חֵית?",
+  "file": "l1495_find.mp3",
+  "source": "recorded"
+ },
+ "l1495_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת חֵית! חֵית, כְּמוֹ חָתוּל. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1495_intro.mp3",
+  "source": "recorded"
+ },
+ "l1495_like": {
+  "text": "חֵית, כְּמוֹ חָתוּל!",
+  "file": "l1495_like.mp3",
+  "source": "recorded"
+ },
+ "l1495_like_q": {
+  "text": "הָאוֹת חֵית. חֵית, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1495_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1495_name": {
+  "text": "זֹאת חֵית.",
+  "file": "l1495_name.mp3",
+  "source": "recorded"
+ },
+ "l1495_show": {
+  "text": "הִנֵּה הָאוֹת חֵית! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1495_show.mp3",
+  "source": "recorded"
+ },
+ "l1496_again": {
+  "text": "עוֹד פַּעַם טֵית!",
+  "file": "l1496_again.mp3",
+  "source": "recorded"
+ },
+ "l1496_find": {
+  "text": "אֵיפֹה הָאוֹת טֵית?",
+  "file": "l1496_find.mp3",
+  "source": "recorded"
+ },
+ "l1496_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת טֵית! טֵית, כְּמוֹ טַוָּס. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1496_intro.mp3",
+  "source": "recorded"
+ },
+ "l1496_like": {
+  "text": "טֵית, כְּמוֹ טַוָּס!",
+  "file": "l1496_like.mp3",
+  "source": "recorded"
+ },
+ "l1496_like_q": {
+  "text": "הָאוֹת טֵית. טֵית, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1496_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1496_name": {
+  "text": "זֹאת טֵית.",
+  "file": "l1496_name.mp3",
+  "source": "recorded"
+ },
+ "l1496_show": {
+  "text": "הִנֵּה הָאוֹת טֵית! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1496_show.mp3",
+  "source": "recorded"
+ },
+ "l1497_again": {
+  "text": "עוֹד פַּעַם יוּד!",
+  "file": "l1497_again.mp3",
+  "source": "recorded"
+ },
+ "l1497_find": {
+  "text": "אֵיפֹה הָאוֹת יוּד?",
+  "file": "l1497_find.mp3",
+  "source": "recorded"
+ },
+ "l1497_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת יוּד! יוּד, כְּמוֹ יָד. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1497_intro.mp3",
+  "source": "recorded"
+ },
+ "l1497_like": {
+  "text": "יוּד, כְּמוֹ יָד!",
+  "file": "l1497_like.mp3",
+  "source": "recorded"
+ },
+ "l1497_like_q": {
+  "text": "הָאוֹת יוּד. יוּד, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1497_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1497_name": {
+  "text": "זֹאת יוּד.",
+  "file": "l1497_name.mp3",
+  "source": "recorded"
+ },
+ "l1497_show": {
+  "text": "הִנֵּה הָאוֹת יוּד! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1497_show.mp3",
+  "source": "recorded"
+ },
+ "l1499_again": {
+  "text": "עוֹד פַּעַם כַּף!",
+  "file": "l1499_again.mp3",
+  "source": "recorded"
+ },
+ "l1499_find": {
+  "text": "אֵיפֹה הָאוֹת כַּף?",
+  "file": "l1499_find.mp3",
+  "source": "recorded"
+ },
+ "l1499_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת כַּף! כַּף, כְּמוֹ כַּדּוּר. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1499_intro.mp3",
+  "source": "recorded"
+ },
+ "l1499_like": {
+  "text": "כַּף, כְּמוֹ כַּדּוּר!",
+  "file": "l1499_like.mp3",
+  "source": "recorded"
+ },
+ "l1499_like_q": {
+  "text": "הָאוֹת כַּף. כַּף, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1499_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1499_name": {
+  "text": "זֹאת כַּף.",
+  "file": "l1499_name.mp3",
+  "source": "recorded"
+ },
+ "l1499_show": {
+  "text": "הִנֵּה הָאוֹת כַּף! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1499_show.mp3",
+  "source": "recorded"
+ },
+ "l1500_again": {
+  "text": "עוֹד פַּעַם לָמֶד!",
+  "file": "l1500_again.mp3",
+  "source": "recorded"
+ },
+ "l1500_find": {
+  "text": "אֵיפֹה הָאוֹת לָמֶד?",
+  "file": "l1500_find.mp3",
+  "source": "recorded"
+ },
+ "l1500_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת לָמֶד! לָמֶד, כְּמוֹ לִימוֹן. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1500_intro.mp3",
+  "source": "recorded"
+ },
+ "l1500_like": {
+  "text": "לָמֶד, כְּמוֹ לִימוֹן!",
+  "file": "l1500_like.mp3",
+  "source": "recorded"
+ },
+ "l1500_like_q": {
+  "text": "הָאוֹת לָמֶד. לָמֶד, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1500_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1500_name": {
+  "text": "זֹאת לָמֶד.",
+  "file": "l1500_name.mp3",
+  "source": "recorded"
+ },
+ "l1500_show": {
+  "text": "הִנֵּה הָאוֹת לָמֶד! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1500_show.mp3",
+  "source": "recorded"
+ },
+ "l1502_again": {
+  "text": "עוֹד פַּעַם מֵם!",
+  "file": "l1502_again.mp3",
+  "source": "recorded"
+ },
+ "l1502_find": {
+  "text": "אֵיפֹה הָאוֹת מֵם?",
+  "file": "l1502_find.mp3",
+  "source": "recorded"
+ },
+ "l1502_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת מֵם! מֵם, כְּמוֹ מַיִם. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1502_intro.mp3",
+  "source": "recorded"
+ },
+ "l1502_like": {
+  "text": "מֵם, כְּמוֹ מַיִם!",
+  "file": "l1502_like.mp3",
+  "source": "recorded"
+ },
+ "l1502_like_q": {
+  "text": "הָאוֹת מֵם. מֵם, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1502_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1502_name": {
+  "text": "זֹאת מֵם.",
+  "file": "l1502_name.mp3",
+  "source": "recorded"
+ },
+ "l1502_show": {
+  "text": "הִנֵּה הָאוֹת מֵם! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1502_show.mp3",
+  "source": "recorded"
+ },
+ "l1504_again": {
+  "text": "עוֹד פַּעַם נוּן!",
+  "file": "l1504_again.mp3",
+  "source": "recorded"
+ },
+ "l1504_find": {
+  "text": "אֵיפֹה הָאוֹת נוּן?",
+  "file": "l1504_find.mp3",
+  "source": "recorded"
+ },
+ "l1504_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת נוּן! נוּן, כְּמוֹ נָחָשׁ. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1504_intro.mp3",
+  "source": "recorded"
+ },
+ "l1504_like": {
+  "text": "נוּן, כְּמוֹ נָחָשׁ!",
+  "file": "l1504_like.mp3",
+  "source": "recorded"
+ },
+ "l1504_like_q": {
+  "text": "הָאוֹת נוּן. נוּן, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1504_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1504_name": {
+  "text": "זֹאת נוּן.",
+  "file": "l1504_name.mp3",
+  "source": "recorded"
+ },
+ "l1504_show": {
+  "text": "הִנֵּה הָאוֹת נוּן! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1504_show.mp3",
+  "source": "recorded"
+ },
+ "l1505_again": {
+  "text": "עוֹד פַּעַם סָמֶךְ!",
+  "file": "l1505_again.mp3",
+  "source": "recorded"
+ },
+ "l1505_find": {
+  "text": "אֵיפֹה הָאוֹת סָמֶךְ?",
+  "file": "l1505_find.mp3",
+  "source": "recorded"
+ },
+ "l1505_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת סָמֶךְ! סָמֶךְ, כְּמוֹ סוּס. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1505_intro.mp3",
+  "source": "recorded"
+ },
+ "l1505_like": {
+  "text": "סָמֶךְ, כְּמוֹ סוּס!",
+  "file": "l1505_like.mp3",
+  "source": "recorded"
+ },
+ "l1505_like_q": {
+  "text": "הָאוֹת סָמֶךְ. סָמֶךְ, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1505_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1505_name": {
+  "text": "זֹאת סָמֶךְ.",
+  "file": "l1505_name.mp3",
+  "source": "recorded"
+ },
+ "l1505_show": {
+  "text": "הִנֵּה הָאוֹת סָמֶךְ! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1505_show.mp3",
+  "source": "recorded"
+ },
+ "l1506_again": {
+  "text": "עוֹד פַּעַם עַיִן!",
+  "file": "l1506_again.mp3",
+  "source": "recorded"
+ },
+ "l1506_find": {
+  "text": "אֵיפֹה הָאוֹת עַיִן?",
+  "file": "l1506_find.mp3",
+  "source": "recorded"
+ },
+ "l1506_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת עַיִן! עַיִן, כְּמוֹ עֵץ. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1506_intro.mp3",
+  "source": "recorded"
+ },
+ "l1506_like": {
+  "text": "עַיִן, כְּמוֹ עֵץ!",
+  "file": "l1506_like.mp3",
+  "source": "recorded"
+ },
+ "l1506_like_q": {
+  "text": "הָאוֹת עַיִן. עַיִן, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1506_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1506_name": {
+  "text": "זֹאת עַיִן.",
+  "file": "l1506_name.mp3",
+  "source": "recorded"
+ },
+ "l1506_show": {
+  "text": "הִנֵּה הָאוֹת עַיִן! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1506_show.mp3",
+  "source": "recorded"
+ },
+ "l1508_again": {
+  "text": "עוֹד פַּעַם פֵּא!",
+  "file": "l1508_again.mp3",
+  "source": "recorded"
+ },
+ "l1508_find": {
+  "text": "אֵיפֹה הָאוֹת פֵּא?",
+  "file": "l1508_find.mp3",
+  "source": "recorded"
+ },
+ "l1508_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת פֵּא! פֵּא, כְּמוֹ פִּיל. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1508_intro.mp3",
+  "source": "recorded"
+ },
+ "l1508_like": {
+  "text": "פֵּא, כְּמוֹ פִּיל!",
+  "file": "l1508_like.mp3",
+  "source": "recorded"
+ },
+ "l1508_like_q": {
+  "text": "הָאוֹת פֵּא. פֵּא, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1508_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1508_name": {
+  "text": "זֹאת פֵּא.",
+  "file": "l1508_name.mp3",
+  "source": "recorded"
+ },
+ "l1508_show": {
+  "text": "הִנֵּה הָאוֹת פֵּא! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1508_show.mp3",
+  "source": "recorded"
+ },
+ "l1510_again": {
+  "text": "עוֹד פַּעַם צָדִי!",
+  "file": "l1510_again.mp3",
+  "source": "recorded"
+ },
+ "l1510_find": {
+  "text": "אֵיפֹה הָאוֹת צָדִי?",
+  "file": "l1510_find.mp3",
+  "source": "recorded"
+ },
+ "l1510_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת צָדִי! צָדִי, כְּמוֹ צָב. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1510_intro.mp3",
+  "source": "recorded"
+ },
+ "l1510_like": {
+  "text": "צָדִי, כְּמוֹ צָב!",
+  "file": "l1510_like.mp3",
+  "source": "recorded"
+ },
+ "l1510_like_q": {
+  "text": "הָאוֹת צָדִי. צָדִי, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1510_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1510_name": {
+  "text": "זֹאת צָדִי.",
+  "file": "l1510_name.mp3",
+  "source": "recorded"
+ },
+ "l1510_show": {
+  "text": "הִנֵּה הָאוֹת צָדִי! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1510_show.mp3",
+  "source": "recorded"
+ },
+ "l1511_again": {
+  "text": "עוֹד פַּעַם קוּף!",
+  "file": "l1511_again.mp3",
+  "source": "recorded"
+ },
+ "l1511_find": {
+  "text": "אֵיפֹה הָאוֹת קוּף?",
+  "file": "l1511_find.mp3",
+  "source": "recorded"
+ },
+ "l1511_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת קוּף! קוּף, כְּמוֹ קוֹף. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1511_intro.mp3",
+  "source": "recorded"
+ },
+ "l1511_like": {
+  "text": "קוּף, כְּמוֹ קוֹף!",
+  "file": "l1511_like.mp3",
+  "source": "recorded"
+ },
+ "l1511_like_q": {
+  "text": "הָאוֹת קוּף. קוּף, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1511_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1511_name": {
+  "text": "זֹאת קוּף.",
+  "file": "l1511_name.mp3",
+  "source": "recorded"
+ },
+ "l1511_show": {
+  "text": "הִנֵּה הָאוֹת קוּף! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1511_show.mp3",
+  "source": "recorded"
+ },
+ "l1512_again": {
+  "text": "עוֹד פַּעַם רֵישׁ!",
+  "file": "l1512_again.mp3",
+  "source": "recorded"
+ },
+ "l1512_find": {
+  "text": "אֵיפֹה הָאוֹת רֵישׁ?",
+  "file": "l1512_find.mp3",
+  "source": "recorded"
+ },
+ "l1512_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת רֵישׁ! רֵישׁ, כְּמוֹ רַכֶּבֶת. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1512_intro.mp3",
+  "source": "recorded"
+ },
+ "l1512_like": {
+  "text": "רֵישׁ, כְּמוֹ רַכֶּבֶת!",
+  "file": "l1512_like.mp3",
+  "source": "recorded"
+ },
+ "l1512_like_q": {
+  "text": "הָאוֹת רֵישׁ. רֵישׁ, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1512_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1512_name": {
+  "text": "זֹאת רֵישׁ.",
+  "file": "l1512_name.mp3",
+  "source": "recorded"
+ },
+ "l1512_show": {
+  "text": "הִנֵּה הָאוֹת רֵישׁ! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1512_show.mp3",
+  "source": "recorded"
+ },
+ "l1513_again": {
+  "text": "עוֹד פַּעַם שִׁין!",
+  "file": "l1513_again.mp3",
+  "source": "recorded"
+ },
+ "l1513_find": {
+  "text": "אֵיפֹה הָאוֹת שִׁין?",
+  "file": "l1513_find.mp3",
+  "source": "recorded"
+ },
+ "l1513_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת שִׁין! שִׁין, כְּמוֹ שֶׁמֶשׁ. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1513_intro.mp3",
+  "source": "recorded"
+ },
+ "l1513_like": {
+  "text": "שִׁין, כְּמוֹ שֶׁמֶשׁ!",
+  "file": "l1513_like.mp3",
+  "source": "recorded"
+ },
+ "l1513_like_q": {
+  "text": "הָאוֹת שִׁין. שִׁין, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1513_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1513_name": {
+  "text": "זֹאת שִׁין.",
+  "file": "l1513_name.mp3",
+  "source": "recorded"
+ },
+ "l1513_show": {
+  "text": "הִנֵּה הָאוֹת שִׁין! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1513_show.mp3",
+  "source": "recorded"
+ },
+ "l1514_again": {
+  "text": "עוֹד פַּעַם תָּו!",
+  "file": "l1514_again.mp3",
+  "source": "recorded"
+ },
+ "l1514_find": {
+  "text": "אֵיפֹה הָאוֹת תָּו?",
+  "file": "l1514_find.mp3",
+  "source": "recorded"
+ },
+ "l1514_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הָאוֹת תָּו! תָּו, כְּמוֹ תַּפּוּחַ. מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "l1514_intro.mp3",
+  "source": "recorded"
+ },
+ "l1514_like": {
+  "text": "תָּו, כְּמוֹ תַּפּוּחַ!",
+  "file": "l1514_like.mp3",
+  "source": "recorded"
+ },
+ "l1514_like_q": {
+  "text": "הָאוֹת תָּו. תָּו, כְּמוֹ מָה? תִּמְצָא אֶת הַתְּמוּנָה!",
+  "file": "l1514_like_q.mp3",
+  "source": "recorded"
+ },
+ "l1514_name": {
+  "text": "זֹאת תָּו.",
+  "file": "l1514_name.mp3",
+  "source": "recorded"
+ },
+ "l1514_show": {
+  "text": "הִנֵּה הָאוֹת תָּו! תִּלְחַץ עָלֶיהָ.",
+  "file": "l1514_show.mp3",
+  "source": "recorded"
+ },
+ "n10_again": {
+  "text": "עוֹד פַּעַם עֶשֶׂר!",
+  "file": "n10_again.mp3",
+  "source": "recorded"
+ },
+ "n10_group": {
+  "text": "אֵיפֹה יֵשׁ עֶשֶׂר?",
+  "file": "n10_group.mp3",
+  "source": "recorded"
+ },
+ "n10_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הַמִּסְפָּר עֶשֶׂר! מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "n10_intro.mp3",
+  "source": "recorded"
+ },
+ "n10_say": {
+  "text": "עֶשֶׂר!",
+  "file": "n10_say.mp3",
+  "source": "recorded"
+ },
+ "n10_there_are": {
+  "text": "יֵשׁ עֶשֶׂר!",
+  "file": "n10_there_are.mp3",
+  "source": "recorded"
+ },
+ "n1_again": {
+  "text": "עוֹד פַּעַם אַחַת!",
+  "file": "n1_again.mp3",
+  "source": "recorded"
+ },
+ "n1_group": {
+  "text": "אֵיפֹה יֵשׁ אַחַת?",
+  "file": "n1_group.mp3",
+  "source": "recorded"
+ },
+ "n1_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הַמִּסְפָּר אַחַת! מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "n1_intro.mp3",
+  "source": "recorded"
+ },
+ "n1_say": {
+  "text": "אַחַת!",
+  "file": "n1_say.mp3",
+  "source": "recorded"
+ },
+ "n1_there_are": {
+  "text": "יֵשׁ אַחַת!",
+  "file": "n1_there_are.mp3",
+  "source": "recorded"
+ },
+ "n2_again": {
+  "text": "עוֹד פַּעַם שְׁתַּיִם!",
+  "file": "n2_again.mp3",
+  "source": "recorded"
+ },
+ "n2_group": {
+  "text": "אֵיפֹה יֵשׁ שְׁתַּיִם?",
+  "file": "n2_group.mp3",
+  "source": "recorded"
+ },
+ "n2_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הַמִּסְפָּר שְׁתַּיִם! מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "n2_intro.mp3",
+  "source": "recorded"
+ },
+ "n2_say": {
+  "text": "שְׁתַּיִם!",
+  "file": "n2_say.mp3",
+  "source": "recorded"
+ },
+ "n2_there_are": {
+  "text": "יֵשׁ שְׁתַּיִם!",
+  "file": "n2_there_are.mp3",
+  "source": "recorded"
+ },
+ "n3_again": {
+  "text": "עוֹד פַּעַם שָׁלוֹשׁ!",
+  "file": "n3_again.mp3",
+  "source": "recorded"
+ },
+ "n3_group": {
+  "text": "אֵיפֹה יֵשׁ שָׁלוֹשׁ?",
+  "file": "n3_group.mp3",
+  "source": "recorded"
+ },
+ "n3_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הַמִּסְפָּר שָׁלוֹשׁ! מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "n3_intro.mp3",
+  "source": "recorded"
+ },
+ "n3_say": {
+  "text": "שָׁלוֹשׁ!",
+  "file": "n3_say.mp3",
+  "source": "recorded"
+ },
+ "n3_there_are": {
+  "text": "יֵשׁ שָׁלוֹשׁ!",
+  "file": "n3_there_are.mp3",
+  "source": "recorded"
+ },
+ "n4_again": {
+  "text": "עוֹד פַּעַם אַרְבַּע!",
+  "file": "n4_again.mp3",
+  "source": "recorded"
+ },
+ "n4_group": {
+  "text": "אֵיפֹה יֵשׁ אַרְבַּע?",
+  "file": "n4_group.mp3",
+  "source": "recorded"
+ },
+ "n4_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הַמִּסְפָּר אַרְבַּע! מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "n4_intro.mp3",
+  "source": "recorded"
+ },
+ "n4_say": {
+  "text": "אַרְבַּע!",
+  "file": "n4_say.mp3",
+  "source": "recorded"
+ },
+ "n4_there_are": {
+  "text": "יֵשׁ אַרְבַּע!",
+  "file": "n4_there_are.mp3",
+  "source": "recorded"
+ },
+ "n5_again": {
+  "text": "עוֹד פַּעַם חָמֵשׁ!",
+  "file": "n5_again.mp3",
+  "source": "recorded"
+ },
+ "n5_group": {
+  "text": "אֵיפֹה יֵשׁ חָמֵשׁ?",
+  "file": "n5_group.mp3",
+  "source": "recorded"
+ },
+ "n5_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הַמִּסְפָּר חָמֵשׁ! מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "n5_intro.mp3",
+  "source": "recorded"
+ },
+ "n5_say": {
+  "text": "חָמֵשׁ!",
+  "file": "n5_say.mp3",
+  "source": "recorded"
+ },
+ "n5_there_are": {
+  "text": "יֵשׁ חָמֵשׁ!",
+  "file": "n5_there_are.mp3",
+  "source": "recorded"
+ },
+ "n6_again": {
+  "text": "עוֹד פַּעַם שֵׁשׁ!",
+  "file": "n6_again.mp3",
+  "source": "recorded"
+ },
+ "n6_group": {
+  "text": "אֵיפֹה יֵשׁ שֵׁשׁ?",
+  "file": "n6_group.mp3",
+  "source": "recorded"
+ },
+ "n6_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הַמִּסְפָּר שֵׁשׁ! מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "n6_intro.mp3",
+  "source": "recorded"
+ },
+ "n6_say": {
+  "text": "שֵׁשׁ!",
+  "file": "n6_say.mp3",
+  "source": "recorded"
+ },
+ "n6_there_are": {
+  "text": "יֵשׁ שֵׁשׁ!",
+  "file": "n6_there_are.mp3",
+  "source": "recorded"
+ },
+ "n7_again": {
+  "text": "עוֹד פַּעַם שֶׁבַע!",
+  "file": "n7_again.mp3",
+  "source": "recorded"
+ },
+ "n7_group": {
+  "text": "אֵיפֹה יֵשׁ שֶׁבַע?",
+  "file": "n7_group.mp3",
+  "source": "recorded"
+ },
+ "n7_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הַמִּסְפָּר שֶׁבַע! מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "n7_intro.mp3",
+  "source": "recorded"
+ },
+ "n7_say": {
+  "text": "שֶׁבַע!",
+  "file": "n7_say.mp3",
+  "source": "recorded"
+ },
+ "n7_there_are": {
+  "text": "יֵשׁ שֶׁבַע!",
+  "file": "n7_there_are.mp3",
+  "source": "recorded"
+ },
+ "n8_again": {
+  "text": "עוֹד פַּעַם שְׁמוֹנֶה!",
+  "file": "n8_again.mp3",
+  "source": "recorded"
+ },
+ "n8_group": {
+  "text": "אֵיפֹה יֵשׁ שְׁמוֹנֶה?",
+  "file": "n8_group.mp3",
+  "source": "recorded"
+ },
+ "n8_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הַמִּסְפָּר שְׁמוֹנֶה! מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "n8_intro.mp3",
+  "source": "recorded"
+ },
+ "n8_say": {
+  "text": "שְׁמוֹנֶה!",
+  "file": "n8_say.mp3",
+  "source": "recorded"
+ },
+ "n8_there_are": {
+  "text": "יֵשׁ שְׁמוֹנֶה!",
+  "file": "n8_there_are.mp3",
+  "source": "recorded"
+ },
+ "n9_again": {
+  "text": "עוֹד פַּעַם תֵּשַׁע!",
+  "file": "n9_again.mp3",
+  "source": "recorded"
+ },
+ "n9_group": {
+  "text": "אֵיפֹה יֵשׁ תֵּשַׁע?",
+  "file": "n9_group.mp3",
+  "source": "recorded"
+ },
+ "n9_intro": {
+  "text": "בּוֹא נְצַיֵּר אֶת הַמִּסְפָּר תֵּשַׁע! מַתְחִילִים מֵהַנְּקֻדָּה הַיְּרֻקָּה.",
+  "file": "n9_intro.mp3",
+  "source": "recorded"
+ },
+ "n9_say": {
+  "text": "תֵּשַׁע!",
+  "file": "n9_say.mp3",
+  "source": "recorded"
+ },
+ "n9_there_are": {
+  "text": "יֵשׁ תֵּשַׁע!",
+  "file": "n9_there_are.mp3",
+  "source": "recorded"
+ },
+ "p_1_1": {
+  "text": "אַחַת וְעוֹד אַחַת, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_1_1.mp3",
+  "source": "recorded"
+ },
+ "p_1_1_ans": {
+  "text": "אַחַת וְעוֹד אַחַת זֶה שְׁתַּיִם!",
+  "file": "p_1_1_ans.mp3",
+  "source": "recorded"
+ },
+ "p_1_2": {
+  "text": "אַחַת וְעוֹד שְׁתַּיִם, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_1_2.mp3",
+  "source": "recorded"
+ },
+ "p_1_2_ans": {
+  "text": "אַחַת וְעוֹד שְׁתַּיִם זֶה שָׁלוֹשׁ!",
+  "file": "p_1_2_ans.mp3",
+  "source": "recorded"
+ },
+ "p_1_3": {
+  "text": "אַחַת וְעוֹד שָׁלוֹשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_1_3.mp3",
+  "source": "recorded"
+ },
+ "p_1_3_ans": {
+  "text": "אַחַת וְעוֹד שָׁלוֹשׁ זֶה אַרְבַּע!",
+  "file": "p_1_3_ans.mp3",
+  "source": "recorded"
+ },
+ "p_1_4": {
+  "text": "אַחַת וְעוֹד אַרְבַּע, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_1_4.mp3",
+  "source": "recorded"
+ },
+ "p_1_4_ans": {
+  "text": "אַחַת וְעוֹד אַרְבַּע זֶה חָמֵשׁ!",
+  "file": "p_1_4_ans.mp3",
+  "source": "recorded"
+ },
+ "p_1_5": {
+  "text": "אַחַת וְעוֹד חָמֵשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_1_5.mp3",
+  "source": "recorded"
+ },
+ "p_1_5_ans": {
+  "text": "אַחַת וְעוֹד חָמֵשׁ זֶה שֵׁשׁ!",
+  "file": "p_1_5_ans.mp3",
+  "source": "recorded"
+ },
+ "p_1_6": {
+  "text": "אַחַת וְעוֹד שֵׁשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_1_6.mp3",
+  "source": "recorded"
+ },
+ "p_1_6_ans": {
+  "text": "אַחַת וְעוֹד שֵׁשׁ זֶה שֶׁבַע!",
+  "file": "p_1_6_ans.mp3",
+  "source": "recorded"
+ },
+ "p_1_7": {
+  "text": "אַחַת וְעוֹד שֶׁבַע, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_1_7.mp3",
+  "source": "recorded"
+ },
+ "p_1_7_ans": {
+  "text": "אַחַת וְעוֹד שֶׁבַע זֶה שְׁמוֹנֶה!",
+  "file": "p_1_7_ans.mp3",
+  "source": "recorded"
+ },
+ "p_1_8": {
+  "text": "אַחַת וְעוֹד שְׁמוֹנֶה, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_1_8.mp3",
+  "source": "recorded"
+ },
+ "p_1_8_ans": {
+  "text": "אַחַת וְעוֹד שְׁמוֹנֶה זֶה תֵּשַׁע!",
+  "file": "p_1_8_ans.mp3",
+  "source": "recorded"
+ },
+ "p_1_9": {
+  "text": "אַחַת וְעוֹד תֵּשַׁע, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_1_9.mp3",
+  "source": "recorded"
+ },
+ "p_1_9_ans": {
+  "text": "אַחַת וְעוֹד תֵּשַׁע זֶה עֶשֶׂר!",
+  "file": "p_1_9_ans.mp3",
+  "source": "recorded"
+ },
+ "p_2_1": {
+  "text": "שְׁתַּיִם וְעוֹד אַחַת, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_2_1.mp3",
+  "source": "recorded"
+ },
+ "p_2_1_ans": {
+  "text": "שְׁתַּיִם וְעוֹד אַחַת זֶה שָׁלוֹשׁ!",
+  "file": "p_2_1_ans.mp3",
+  "source": "recorded"
+ },
+ "p_2_2": {
+  "text": "שְׁתַּיִם וְעוֹד שְׁתַּיִם, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_2_2.mp3",
+  "source": "recorded"
+ },
+ "p_2_2_ans": {
+  "text": "שְׁתַּיִם וְעוֹד שְׁתַּיִם זֶה אַרְבַּע!",
+  "file": "p_2_2_ans.mp3",
+  "source": "recorded"
+ },
+ "p_2_3": {
+  "text": "שְׁתַּיִם וְעוֹד שָׁלוֹשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_2_3.mp3",
+  "source": "recorded"
+ },
+ "p_2_3_ans": {
+  "text": "שְׁתַּיִם וְעוֹד שָׁלוֹשׁ זֶה חָמֵשׁ!",
+  "file": "p_2_3_ans.mp3",
+  "source": "recorded"
+ },
+ "p_2_4": {
+  "text": "שְׁתַּיִם וְעוֹד אַרְבַּע, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_2_4.mp3",
+  "source": "recorded"
+ },
+ "p_2_4_ans": {
+  "text": "שְׁתַּיִם וְעוֹד אַרְבַּע זֶה שֵׁשׁ!",
+  "file": "p_2_4_ans.mp3",
+  "source": "recorded"
+ },
+ "p_2_5": {
+  "text": "שְׁתַּיִם וְעוֹד חָמֵשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_2_5.mp3",
+  "source": "recorded"
+ },
+ "p_2_5_ans": {
+  "text": "שְׁתַּיִם וְעוֹד חָמֵשׁ זֶה שֶׁבַע!",
+  "file": "p_2_5_ans.mp3",
+  "source": "recorded"
+ },
+ "p_2_6": {
+  "text": "שְׁתַּיִם וְעוֹד שֵׁשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_2_6.mp3",
+  "source": "recorded"
+ },
+ "p_2_6_ans": {
+  "text": "שְׁתַּיִם וְעוֹד שֵׁשׁ זֶה שְׁמוֹנֶה!",
+  "file": "p_2_6_ans.mp3",
+  "source": "recorded"
+ },
+ "p_2_7": {
+  "text": "שְׁתַּיִם וְעוֹד שֶׁבַע, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_2_7.mp3",
+  "source": "recorded"
+ },
+ "p_2_7_ans": {
+  "text": "שְׁתַּיִם וְעוֹד שֶׁבַע זֶה תֵּשַׁע!",
+  "file": "p_2_7_ans.mp3",
+  "source": "recorded"
+ },
+ "p_2_8": {
+  "text": "שְׁתַּיִם וְעוֹד שְׁמוֹנֶה, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_2_8.mp3",
+  "source": "recorded"
+ },
+ "p_2_8_ans": {
+  "text": "שְׁתַּיִם וְעוֹד שְׁמוֹנֶה זֶה עֶשֶׂר!",
+  "file": "p_2_8_ans.mp3",
+  "source": "recorded"
+ },
+ "p_3_1": {
+  "text": "שָׁלוֹשׁ וְעוֹד אַחַת, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_3_1.mp3",
+  "source": "recorded"
+ },
+ "p_3_1_ans": {
+  "text": "שָׁלוֹשׁ וְעוֹד אַחַת זֶה אַרְבַּע!",
+  "file": "p_3_1_ans.mp3",
+  "source": "recorded"
+ },
+ "p_3_2": {
+  "text": "שָׁלוֹשׁ וְעוֹד שְׁתַּיִם, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_3_2.mp3",
+  "source": "recorded"
+ },
+ "p_3_2_ans": {
+  "text": "שָׁלוֹשׁ וְעוֹד שְׁתַּיִם זֶה חָמֵשׁ!",
+  "file": "p_3_2_ans.mp3",
+  "source": "recorded"
+ },
+ "p_3_3": {
+  "text": "שָׁלוֹשׁ וְעוֹד שָׁלוֹשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_3_3.mp3",
+  "source": "recorded"
+ },
+ "p_3_3_ans": {
+  "text": "שָׁלוֹשׁ וְעוֹד שָׁלוֹשׁ זֶה שֵׁשׁ!",
+  "file": "p_3_3_ans.mp3",
+  "source": "recorded"
+ },
+ "p_3_4": {
+  "text": "שָׁלוֹשׁ וְעוֹד אַרְבַּע, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_3_4.mp3",
+  "source": "recorded"
+ },
+ "p_3_4_ans": {
+  "text": "שָׁלוֹשׁ וְעוֹד אַרְבַּע זֶה שֶׁבַע!",
+  "file": "p_3_4_ans.mp3",
+  "source": "recorded"
+ },
+ "p_3_5": {
+  "text": "שָׁלוֹשׁ וְעוֹד חָמֵשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_3_5.mp3",
+  "source": "recorded"
+ },
+ "p_3_5_ans": {
+  "text": "שָׁלוֹשׁ וְעוֹד חָמֵשׁ זֶה שְׁמוֹנֶה!",
+  "file": "p_3_5_ans.mp3",
+  "source": "recorded"
+ },
+ "p_3_6": {
+  "text": "שָׁלוֹשׁ וְעוֹד שֵׁשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_3_6.mp3",
+  "source": "recorded"
+ },
+ "p_3_6_ans": {
+  "text": "שָׁלוֹשׁ וְעוֹד שֵׁשׁ זֶה תֵּשַׁע!",
+  "file": "p_3_6_ans.mp3",
+  "source": "recorded"
+ },
+ "p_3_7": {
+  "text": "שָׁלוֹשׁ וְעוֹד שֶׁבַע, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_3_7.mp3",
+  "source": "recorded"
+ },
+ "p_3_7_ans": {
+  "text": "שָׁלוֹשׁ וְעוֹד שֶׁבַע זֶה עֶשֶׂר!",
+  "file": "p_3_7_ans.mp3",
+  "source": "recorded"
+ },
+ "p_4_1": {
+  "text": "אַרְבַּע וְעוֹד אַחַת, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_4_1.mp3",
+  "source": "recorded"
+ },
+ "p_4_1_ans": {
+  "text": "אַרְבַּע וְעוֹד אַחַת זֶה חָמֵשׁ!",
+  "file": "p_4_1_ans.mp3",
+  "source": "recorded"
+ },
+ "p_4_2": {
+  "text": "אַרְבַּע וְעוֹד שְׁתַּיִם, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_4_2.mp3",
+  "source": "recorded"
+ },
+ "p_4_2_ans": {
+  "text": "אַרְבַּע וְעוֹד שְׁתַּיִם זֶה שֵׁשׁ!",
+  "file": "p_4_2_ans.mp3",
+  "source": "recorded"
+ },
+ "p_4_3": {
+  "text": "אַרְבַּע וְעוֹד שָׁלוֹשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_4_3.mp3",
+  "source": "recorded"
+ },
+ "p_4_3_ans": {
+  "text": "אַרְבַּע וְעוֹד שָׁלוֹשׁ זֶה שֶׁבַע!",
+  "file": "p_4_3_ans.mp3",
+  "source": "recorded"
+ },
+ "p_4_4": {
+  "text": "אַרְבַּע וְעוֹד אַרְבַּע, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_4_4.mp3",
+  "source": "recorded"
+ },
+ "p_4_4_ans": {
+  "text": "אַרְבַּע וְעוֹד אַרְבַּע זֶה שְׁמוֹנֶה!",
+  "file": "p_4_4_ans.mp3",
+  "source": "recorded"
+ },
+ "p_4_5": {
+  "text": "אַרְבַּע וְעוֹד חָמֵשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_4_5.mp3",
+  "source": "recorded"
+ },
+ "p_4_5_ans": {
+  "text": "אַרְבַּע וְעוֹד חָמֵשׁ זֶה תֵּשַׁע!",
+  "file": "p_4_5_ans.mp3",
+  "source": "recorded"
+ },
+ "p_4_6": {
+  "text": "אַרְבַּע וְעוֹד שֵׁשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_4_6.mp3",
+  "source": "recorded"
+ },
+ "p_4_6_ans": {
+  "text": "אַרְבַּע וְעוֹד שֵׁשׁ זֶה עֶשֶׂר!",
+  "file": "p_4_6_ans.mp3",
+  "source": "recorded"
+ },
+ "p_5_1": {
+  "text": "חָמֵשׁ וְעוֹד אַחַת, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_5_1.mp3",
+  "source": "recorded"
+ },
+ "p_5_1_ans": {
+  "text": "חָמֵשׁ וְעוֹד אַחַת זֶה שֵׁשׁ!",
+  "file": "p_5_1_ans.mp3",
+  "source": "recorded"
+ },
+ "p_5_2": {
+  "text": "חָמֵשׁ וְעוֹד שְׁתַּיִם, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_5_2.mp3",
+  "source": "recorded"
+ },
+ "p_5_2_ans": {
+  "text": "חָמֵשׁ וְעוֹד שְׁתַּיִם זֶה שֶׁבַע!",
+  "file": "p_5_2_ans.mp3",
+  "source": "recorded"
+ },
+ "p_5_3": {
+  "text": "חָמֵשׁ וְעוֹד שָׁלוֹשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_5_3.mp3",
+  "source": "recorded"
+ },
+ "p_5_3_ans": {
+  "text": "חָמֵשׁ וְעוֹד שָׁלוֹשׁ זֶה שְׁמוֹנֶה!",
+  "file": "p_5_3_ans.mp3",
+  "source": "recorded"
+ },
+ "p_5_4": {
+  "text": "חָמֵשׁ וְעוֹד אַרְבַּע, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_5_4.mp3",
+  "source": "recorded"
+ },
+ "p_5_4_ans": {
+  "text": "חָמֵשׁ וְעוֹד אַרְבַּע זֶה תֵּשַׁע!",
+  "file": "p_5_4_ans.mp3",
+  "source": "recorded"
+ },
+ "p_5_5": {
+  "text": "חָמֵשׁ וְעוֹד חָמֵשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_5_5.mp3",
+  "source": "recorded"
+ },
+ "p_5_5_ans": {
+  "text": "חָמֵשׁ וְעוֹד חָמֵשׁ זֶה עֶשֶׂר!",
+  "file": "p_5_5_ans.mp3",
+  "source": "recorded"
+ },
+ "p_6_1": {
+  "text": "שֵׁשׁ וְעוֹד אַחַת, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_6_1.mp3",
+  "source": "recorded"
+ },
+ "p_6_1_ans": {
+  "text": "שֵׁשׁ וְעוֹד אַחַת זֶה שֶׁבַע!",
+  "file": "p_6_1_ans.mp3",
+  "source": "recorded"
+ },
+ "p_6_2": {
+  "text": "שֵׁשׁ וְעוֹד שְׁתַּיִם, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_6_2.mp3",
+  "source": "recorded"
+ },
+ "p_6_2_ans": {
+  "text": "שֵׁשׁ וְעוֹד שְׁתַּיִם זֶה שְׁמוֹנֶה!",
+  "file": "p_6_2_ans.mp3",
+  "source": "recorded"
+ },
+ "p_6_3": {
+  "text": "שֵׁשׁ וְעוֹד שָׁלוֹשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_6_3.mp3",
+  "source": "recorded"
+ },
+ "p_6_3_ans": {
+  "text": "שֵׁשׁ וְעוֹד שָׁלוֹשׁ זֶה תֵּשַׁע!",
+  "file": "p_6_3_ans.mp3",
+  "source": "recorded"
+ },
+ "p_6_4": {
+  "text": "שֵׁשׁ וְעוֹד אַרְבַּע, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_6_4.mp3",
+  "source": "recorded"
+ },
+ "p_6_4_ans": {
+  "text": "שֵׁשׁ וְעוֹד אַרְבַּע זֶה עֶשֶׂר!",
+  "file": "p_6_4_ans.mp3",
+  "source": "recorded"
+ },
+ "p_7_1": {
+  "text": "שֶׁבַע וְעוֹד אַחַת, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_7_1.mp3",
+  "source": "recorded"
+ },
+ "p_7_1_ans": {
+  "text": "שֶׁבַע וְעוֹד אַחַת זֶה שְׁמוֹנֶה!",
+  "file": "p_7_1_ans.mp3",
+  "source": "recorded"
+ },
+ "p_7_2": {
+  "text": "שֶׁבַע וְעוֹד שְׁתַּיִם, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_7_2.mp3",
+  "source": "recorded"
+ },
+ "p_7_2_ans": {
+  "text": "שֶׁבַע וְעוֹד שְׁתַּיִם זֶה תֵּשַׁע!",
+  "file": "p_7_2_ans.mp3",
+  "source": "recorded"
+ },
+ "p_7_3": {
+  "text": "שֶׁבַע וְעוֹד שָׁלוֹשׁ, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_7_3.mp3",
+  "source": "recorded"
+ },
+ "p_7_3_ans": {
+  "text": "שֶׁבַע וְעוֹד שָׁלוֹשׁ זֶה עֶשֶׂר!",
+  "file": "p_7_3_ans.mp3",
+  "source": "recorded"
+ },
+ "p_8_1": {
+  "text": "שְׁמוֹנֶה וְעוֹד אַחַת, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_8_1.mp3",
+  "source": "recorded"
+ },
+ "p_8_1_ans": {
+  "text": "שְׁמוֹנֶה וְעוֹד אַחַת זֶה תֵּשַׁע!",
+  "file": "p_8_1_ans.mp3",
+  "source": "recorded"
+ },
+ "p_8_2": {
+  "text": "שְׁמוֹנֶה וְעוֹד שְׁתַּיִם, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_8_2.mp3",
+  "source": "recorded"
+ },
+ "p_8_2_ans": {
+  "text": "שְׁמוֹנֶה וְעוֹד שְׁתַּיִם זֶה עֶשֶׂר!",
+  "file": "p_8_2_ans.mp3",
+  "source": "recorded"
+ },
+ "p_9_1": {
+  "text": "תֵּשַׁע וְעוֹד אַחַת, כַּמָּה זֶה בְּיַחַד?",
+  "file": "p_9_1.mp3",
+  "source": "recorded"
+ },
+ "p_9_1_ans": {
+  "text": "תֵּשַׁע וְעוֹד אַחַת זֶה עֶשֶׂר!",
+  "file": "p_9_1_ans.mp3",
+  "source": "recorded"
+ },
+ "pick_hero": {
+  "text": "רָנִי, אֵיזֶה גִּבּוֹר אַתָּה רוֹצֶה?",
+  "file": "pick_hero.mp3",
+  "source": "recorded"
+ },
+ "praise_0": {
+  "text": "וָאוּ רָנִי, זֶה הָיָה מָהִיר כְּמוֹ בָּרָק!",
+  "file": "praise_0.mp3",
+  "source": "recorded"
+ },
+ "praise_1": {
+  "text": "כׇּל הַכָּבוֹד רָנִי!",
+  "file": "praise_1.mp3",
+  "source": "recorded"
+ },
+ "praise_2": {
+  "text": "מְעֻלֶּה! אַתָּה גִּבּוֹר אֲמִתִּי!",
+  "file": "praise_2.mp3",
+  "source": "recorded"
+ },
+ "praise_3": {
+  "text": "יֵשׁ! עוֹד בָּרָק בִּשְׁבִילְךָ!",
+  "file": "praise_3.mp3",
+  "source": "recorded"
+ },
+ "praise_4": {
+  "text": "אֵיזֶה יוֹפִי! מַמְשִׁיכִים!",
+  "file": "praise_4.mp3",
+  "source": "recorded"
+ },
+ "praise_5": {
+  "text": "בּוּם! הִצְלַחְתָּ!",
+  "file": "praise_5.mp3",
+  "source": "recorded"
+ },
+ "session_end": {
+  "text": "רָנִי, אַתָּה גִּבּוֹר-עַל! נִתְרָאֶה מָחָר!",
+  "file": "session_end.mp3",
+  "source": "recorded"
+ },
+ "shop_hi": {
+  "text": "בָּרוּךְ הַבָּא לַחֲנוּת שֶׁל הַגִּבּוֹרִים! מָה נִקְנֶה הַיּוֹם?",
+  "file": "shop_hi.mp3",
+  "source": "recorded"
+ },
+ "task_done": {
+  "text": "כׇּל הַכָּבוֹד! הִרְוַחְתָּ עוֹד בְּרָקִים!",
+  "file": "task_done.mp3",
+  "source": "recorded"
+ },
+ "task_done_star": {
+  "text": "וָאוּ! עָשִׂיתָ אֶת זֶה לְבַד! קִבַּלְתָּ כּוֹכָב וְהַרְבֵּה בְּרָקִים!",
+  "file": "task_done_star.mp3",
+  "source": "recorded"
+ },
+ "try_again": {
+  "text": "כִּמְעַט! בּוֹא נְנַסֶּה שׁוּב.",
+  "file": "try_again.mp3",
+  "source": "recorded"
+ },
+ "w_en": {
+  "text": "אַנְגְּלִית! אֵיזֶה מִשְׂחָק?",
+  "file": "w_en.mp3",
+  "source": "recorded"
+ },
+ "w_he": {
+  "text": "עִבְרִית! אֵיזֶה מִשְׂחָק?",
+  "file": "w_he.mp3",
+  "source": "recorded"
+ },
+ "w_l1488": {
+  "text": "אַרְיֵה.",
+  "file": "w_l1488.mp3",
+  "source": "recorded"
+ },
+ "w_l1489": {
+  "text": "בַּלּוֹן.",
+  "file": "w_l1489.mp3",
+  "source": "recorded"
+ },
+ "w_l1490": {
+  "text": "גָּמָל.",
+  "file": "w_l1490.mp3",
+  "source": "recorded"
+ },
+ "w_l1491": {
+  "text": "דָּג.",
+  "file": "w_l1491.mp3",
+  "source": "recorded"
+ },
+ "w_l1492": {
+  "text": "הַר.",
+  "file": "w_l1492.mp3",
+  "source": "recorded"
+ },
+ "w_l1493": {
+  "text": "וֶרֶד.",
+  "file": "w_l1493.mp3",
+  "source": "recorded"
+ },
+ "w_l1494": {
+  "text": "זֶבְּרָה.",
+  "file": "w_l1494.mp3",
+  "source": "recorded"
+ },
+ "w_l1495": {
+  "text": "חָתוּל.",
+  "file": "w_l1495.mp3",
+  "source": "recorded"
+ },
+ "w_l1496": {
+  "text": "טַוָּס.",
+  "file": "w_l1496.mp3",
+  "source": "recorded"
+ },
+ "w_l1497": {
+  "text": "יָד.",
+  "file": "w_l1497.mp3",
+  "source": "recorded"
+ },
+ "w_l1499": {
+  "text": "כַּדּוּר.",
+  "file": "w_l1499.mp3",
+  "source": "recorded"
+ },
+ "w_l1500": {
+  "text": "לִימוֹן.",
+  "file": "w_l1500.mp3",
+  "source": "recorded"
+ },
+ "w_l1502": {
+  "text": "מַיִם.",
+  "file": "w_l1502.mp3",
+  "source": "recorded"
+ },
+ "w_l1504": {
+  "text": "נָחָשׁ.",
+  "file": "w_l1504.mp3",
+  "source": "recorded"
+ },
+ "w_l1505": {
+  "text": "סוּס.",
+  "file": "w_l1505.mp3",
+  "source": "recorded"
+ },
+ "w_l1506": {
+  "text": "עֵץ.",
+  "file": "w_l1506.mp3",
+  "source": "recorded"
+ },
+ "w_l1508": {
+  "text": "פִּיל.",
+  "file": "w_l1508.mp3",
+  "source": "recorded"
+ },
+ "w_l1510": {
+  "text": "צָב.",
+  "file": "w_l1510.mp3",
+  "source": "recorded"
+ },
+ "w_l1511": {
+  "text": "קוֹף.",
+  "file": "w_l1511.mp3",
+  "source": "recorded"
+ },
+ "w_l1512": {
+  "text": "רַכֶּבֶת.",
+  "file": "w_l1512.mp3",
+  "source": "recorded"
+ },
+ "w_l1513": {
+  "text": "שֶׁמֶשׁ.",
+  "file": "w_l1513.mp3",
+  "source": "recorded"
+ },
+ "w_l1514": {
+  "text": "תַּפּוּחַ.",
+  "file": "w_l1514.mp3",
+  "source": "recorded"
+ },
+ "w_num": {
+  "text": "מִסְפָּרִים! אֵיזֶה מִשְׂחָק?",
+  "file": "w_num.mp3",
+  "source": "recorded"
+ },
+ "w_trip": {
+  "text": "מַסַּע גִּבּוֹרִים! יוֹצְאִים לַדֶּרֶךְ!",
+  "file": "w_trip.mp3",
+  "source": "recorded"
+ },
+ "wear_off": {
+  "text": "מוֹרִידִים.",
+  "file": "wear_off.mp3",
+  "source": "recorded"
+ },
+ "wear_on": {
+  "text": "לוֹבְשִׁים!",
+  "file": "wear_on.mp3",
+  "source": "recorded"
+ },
+ "your_turn": {
+  "text": "עַכְשָׁיו אַתָּה!",
+  "file": "your_turn.mp3",
+  "source": "recorded"
+ }
+}

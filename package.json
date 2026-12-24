@@ -10,11 +10,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "voice": "node scripts/voice.ts",
+    "voice:generate": "node scripts/voice.ts --generate"
   },
   "dependencies": {
-    "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.120.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -31,5 +31,6 @@
     "typescript": "^5",
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@12.11.2"
+  "packageManager": "pnpm@12.11.2",
+  "type": "module"
 }

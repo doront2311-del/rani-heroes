@@ -1,0 +1,63 @@
+"use client";
+import { LetterGlyph } from "@/components/LetterGlyph";
+import { useEffect, useMemo } from "react";
+import { say } from "@/lib/audio";
+import { CONFIG } from "@/lib/config";
+import { LETTER_BY_CH, lk } from "@/lib/content/letters";
+import { pickItem } from "@/lib/learning";
+import type { GameId } from "@/lib/game/state";
+import { useGame } from "./GameContext";
+import { Coins, HomeButton } from "./Chrome";
+import { TapTarget } from "./TapTarget";
+
+const GAMES: { id: GameId; icon: string; voice: string; color: string }[] = [
+  { id: "write", icon: "✏️", voice: "game_write", color: "from-sky-400 to-blue-700" },
+  { id: "catch", icon: "🫧", voice: "game_catch", color: "from-cyan-300 to-teal-600" },
+  { id: "picture", icon: "🖼️", voice: "game_picture", color: "from-lime-300 to-green-700" },
+  { id: "memory", icon: "🃏", voice: "game_memory", color: "from-rose-300 to-pink-700" },
+];
+
+/** Inside the letters world: the app picks the letter, Rani picks the game (SPEC S3, S10). */
+export function LettersWorld() {
+  const { state, go, today, session, maybeAnnounceLast } = useGame();
+  const golden = state.golden.letters;
+  const goldenOpen = !!golden && !golden.done && golden.day === today();
+  const last = session.practiced[session.practiced.length - 1];
+  const item = useMemo(
+    () => (goldenOpen ? golden!.item : pickItem(CONFIG.letters.order, state.letters, today(), CONFIG.letters.maxPracticing, last, state.settings.closedLetters)),
+    // Pick once per visit to the world.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+  const letter = LETTER_BY_CH[item];
+  const k = lk(item);
+  useEffect(() => {
+    const last = maybeAnnounceLast(false);
+    say([...(last ? ["last_mission"] : []), `${k}_today`, ...(goldenOpen ? ["golden"] : [])]);
+  }, [k, goldenOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+  const recommendWrite = state.lastWriteDay !== today();
+
+  return (
+    <div className="world-bg relative flex h-full w-full items-center justify-center gap-[5vw] px-10">
+      <div className="absolute right-4 top-4"><Coins /></div>
+      <div className="absolute left-4 top-4"><HomeButton /></div>
+
+      <button type="button" aria-label="today-letter" onClick={() => say([`${k}_say`, `${k}_sound`])}
+        className={`flex h-[52vh] w-[52vh] items-center justify-center rounded-[3rem] bg-white text-indigo-900 shadow-2xl ${goldenOpen ? "golden-glow" : ""}`}
+        data-letter={item}>
+        <LetterGlyph ch={letter.ch} size="40vh" />
+      </button>
+
+      <div className="grid grid-cols-2 gap-6">
+        {GAMES.map((g) => (
+          <TapTarget key={g.id} label={`game-${g.id}`} voice={g.voice} glow={goldenOpen}
+            onEnter={() => go({ name: "mission", game: g.id, item, golden: goldenOpen })}
+            className={`flex h-[26vh] w-[26vh] items-center justify-center rounded-3xl bg-gradient-to-b ${g.color} text-[13vh] shadow-xl ring-4 ring-white/40`}>
+            {g.icon}
+            {g.id === "write" && recommendWrite && <span className="absolute -right-3 -top-3 rounded-full bg-yellow-300 px-3 py-1 text-4xl shadow">⭐</span>}
+          </TapTarget>
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,51 @@
+import { describe, expect, it } from "vitest";
+import { buy, isUnlocked, levelFromStars, levelProgress, missionReward, starsFor, starsForLevel, visualStage } from "@/lib/economy";
+import { SHOP_BY_ID } from "@/lib/content/heroes";
+import { CONFIG } from "@/lib/config";
+
+const L = CONFIG.levels;
+const wallet = (o: Partial<Parameters<typeof buy>[1]> = {}) => ({ coins: 100, owned: [], maxHeroLevel: 10, knownLetters: 22, ...o });
+
+describe("stars and levels", () => {
+  it("stars by accuracy, at least one", () => {
+    expect(starsFor(0, CONFIG.stars)).toBe(1);
+    expect(starsFor(0.8, CONFIG.stars)).toBe(2);
+    expect(starsFor(0.9, CONFIG.stars)).toBe(3);
+  });
+  it("golden mission doubles coins and adds 2 hero stars", () => {
+    expect(missionReward(1, false, CONFIG.stars, CONFIG.economy.coinsByStars, 2)).toEqual({ stars: 3, heroStars: 3, coins: 3 });
+    expect(missionReward(1, true, CONFIG.stars, CONFIG.economy.coinsByStars, 2)).toEqual({ stars: 3, heroStars: 5, coins: 6 });
+  });
+  it("level thresholds follow appendix E", () => {
+    expect([1, 2, 3, 4, 5, 8].map((l) => starsForLevel(l, L))).toEqual([0, 30, 120, 210, 300, 570]);
+    expect(levelFromStars(29, L)).toBe(1);
+    expect(levelFromStars(30, L)).toBe(2);
+    expect(levelFromStars(119, L)).toBe(2);
+    expect(levelFromStars(120, L)).toBe(3);
+    expect(levelProgress(75, L)).toBeCloseTo(0.5);
+  });
+  it("visual change every 5 levels", () => {
+    expect([1, 4, 5, 9, 10].map((l) => visualStage(l, L))).toEqual([0, 0, 1, 1, 2]);
+  });
+});
+
+describe("shop", () => {
+  it("buys and lowers the balance", () => {
+    expect(buy(SHOP_BY_ID.cape, wallet({ coins: 10 }))).toEqual({ ok: true, coins: 0, owned: ["cape"] });
+  });
+  it("cannot buy without enough coins; balance never below zero", () => {
+    expect(buy(SHOP_BY_ID.cape, wallet({ coins: 9 }))).toEqual({ ok: false, reason: "coins" });
+  });
+  it("cannot buy a level-locked item", () => {
+    expect(buy(SHOP_BY_ID.wings, wallet({ maxHeroLevel: 4 }))).toEqual({ ok: false, reason: "locked" });
+  });
+  it("cannot buy a milestone-locked item", () => {
+    expect(buy(SHOP_BY_ID.crown, wallet({ knownLetters: 10 }))).toEqual({ ok: false, reason: "locked" });
+    expect(isUnlocked(SHOP_BY_ID.crown.lock, wallet({ knownLetters: 11 }))).toBe(true);
+  });
+  it("cannot buy the same item twice", () => {
+    const first = buy(SHOP_BY_ID.cape, wallet());
+    if (!first.ok) throw new Error();
+    expect(buy(SHOP_BY_ID.cape, wallet({ coins: first.coins, owned: first.owned }))).toEqual({ ok: false, reason: "owned" });
+  });
+});
